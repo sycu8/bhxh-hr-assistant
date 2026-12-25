@@ -1,6 +1,17 @@
-# Cổng HR & tra cứu bảo hiểm — FPT Telecom
+# Cổng HR & tra cứu bảo hiểm · FPT Telecom
 
-Ứng dụng web nội bộ: **Cổng HR self-service** (hồ sơ, nghỉ phép, phiếu lương, giấy tờ, ticket) và **kho kiến thức BHXH/BHYT/BHTN** theo nguồn đã duyệt, có trích dẫn, mức tin cậy và lối chuyển sang HR khi thiếu căn cứ.
+[**Mở trang tra cứu**](https://bhxh.orangecloud.vn/) &nbsp; · &nbsp; [Tra cứu bảo hiểm bằng tiếng Việt](#tra-cứu-bảo-hiểm-bằng-tiếng-việt) · [Tính năng chính](#tính-năng-chính) · [Cài đặt local](#cài-đặt-local)
+
+Tra cứu BHXH, BHYT và BHTN theo tình huống. Mỗi câu trả lời có căn cứ giúp người đọc kiểm tra lại và biết khi nào cần hỏi HR.
+
+Vietnamese HR self-service and source-linked search for social, health and unemployment insurance policies.
+
+> **Bắt đầu** · Thử hỏi về một tình huống cụ thể, sau đó mở trích dẫn để đối chiếu điều khoản và thời điểm áp dụng.
+
+Cổng nhân viên hỗ trợ tra cứu hồ sơ, nghỉ phép, phiếu lương và yêu cầu hỗ trợ. Chuyển các trường hợp chưa đủ căn cứ cho bộ phận HR.
+
+<details>
+<summary>Ghi chú triển khai tháng 6 và tháng 7 năm 2026</summary>
 
 **Production / UAT:** https://bhxh.orangecloud.vn/ (Workers: `vn-insurance-fti.sycu-lee.workers.dev`)
 
@@ -12,9 +23,7 @@
 
 **SEO note:** `/sitemap.xml` hardened for 200 responses; canonical site URL `https://bhxh.orangecloud.vn`.
 
-Repository: [github.com/sycu8/bhxh-hr-assistant](https://github.com/sycu8/bhxh-hr-assistant)
-
----
+</details>
 
 ## Tìm điều luật theo tình huống · 25/12/2026
 
