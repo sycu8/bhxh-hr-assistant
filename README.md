@@ -20,7 +20,7 @@ Repository: [github.com/sycu8/bhxh-hr-assistant](https://github.com/sycu8/bhxh-h
 
 - Trang chủ và `/search` gợi ý câu hỏi khi gõ. Có thể dùng phím lên, xuống và Enter. Trang `/hoi-dap` lọc ngay trên danh sách hiện có.
 - Thử `nghi ko luong 14 ngay` để chọn giữa BHXH và BHYT, `ho so bao hiem that nghiep` để xem giấy tờ, hoặc `sinh con thu 2 nghi may thang` để xem điều kiện. Có thể lọc theo chủ đề và dùng nút Quay lại của trình duyệt.
-- `POST /api/search` và `POST /api/ask` dùng chung quy trình xếp hạng. Kết quả có thể thêm `answer.matchedTitle`, `hits[].href` và `hits[].referenceOnly`. Đoạn trích bị cắt chỉ dẫn đến nguồn. Câu hỏi chung hoặc chưa khớp không tạo kết luận cá nhân. Khi lọc chủ đề, chỉ tìm trong các câu hỏi có chủ đề tương ứng.
+- `POST /api/search` và `POST /api/ask` dùng chung quy trình xếp hạng và ghi lịch sử qua Prisma. Nếu ghi lịch sử bị lỗi, cả hai API vẫn trả lại câu trả lời đã tìm thấy. Kết quả có thể thêm `answer.matchedTitle`, `hits[].href` và `hits[].referenceOnly`. Đoạn trích bị cắt chỉ dẫn đến nguồn. Câu hỏi chung hoặc chưa khớp không tạo kết luận cá nhân. Khi lọc chủ đề, chỉ tìm trong các câu hỏi có chủ đề tương ứng.
 - Khi chưa cấu hình PostgreSQL, hai API vẫn dùng được bộ câu hỏi có nguồn đi kèm ứng dụng. Không cần dịch vụ AI, biến môi trường, migration hay Cloudflare binding mới. Cấu hình cron giữ nguyên.
 - Kiểm tra hồi quy bằng `pnpm test`, gồm các tình huống tại `tests/insurance-search.test.ts`. Các câu trả lời đã biên tập về thai sản, ốm đau, thử việc, nghỉ không lương và trợ cấp thất nghiệp dẫn tới điều khoản hoặc hướng dẫn cụ thể. Đây chưa phải rà soát pháp lý toàn bộ kho tài liệu.
 

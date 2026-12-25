@@ -27,4 +27,29 @@ describe("logSearchQuery", () => {
       }),
     );
   });
+
+  it("preserves the lookup if the history write fails", async () => {
+    const { recordLookup } = await import("@/lib/services/search-analytics.service");
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+    createMock.mockRejectedValueOnce(new Error("unavailable"));
+    try {
+      await expect(recordLookup({
+        query: "ho so thai san",
+        hits: [],
+        answer: {
+          shortAnswer: "Hỏi thêm",
+          detailedAnswer: "",
+          confidenceLevel: "LOW",
+          needsHrReview: true,
+          citations: [],
+          warnings: [],
+          suggestedFollowUpQuestions: [],
+        },
+      })).resolves.toBeUndefined();
+      expect(createMock).toHaveBeenCalledOnce();
+      expect(warning).toHaveBeenCalledWith("[search/log] Could not save lookup");
+    } finally {
+      warning.mockRestore();
+    }
+  });
 });
