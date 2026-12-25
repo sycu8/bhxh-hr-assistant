@@ -17,6 +17,7 @@ import {
   isTurnstileRequiredOnClient,
   type TurnstileWidgetHandle,
 } from "@/components/security/turnstile-widget";
+import { catalogLookup } from "@/lib/faq/catalog-lookup";
 import { TOPICS } from "@/lib/data/topics";
 import { containsPrivateValue } from "@/lib/ai/sensitivity";
 import type { SearchResponseDto } from "@/lib/types/answer-card";
@@ -67,11 +68,15 @@ function Lookup({
     const controller = new AbortController();
     const signal = controller.signal;
     async function lookup() {
+      const request = new AbortController();
+      const cancel = () => request.abort();
+      signal.addEventListener("abort", cancel, { once: true });
+      const timer = window.setTimeout(cancel, 8000);
       try {
         const res = await fetch("/api/search", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          signal,
+          signal: request.signal,
           body: JSON.stringify({
             query: pending,
             categorySlug: category || undefined,
@@ -79,14 +84,27 @@ function Lookup({
             turnstileToken: token || undefined,
           }),
         });
+        if (res.status >= 500) throw new Error("Search unavailable");
         const json = await res.json();
         if (signal.aborted) return;
         if (json.success) setData(json.data);
         else setError(json.error.message);
       } catch {
-        if (!signal.aborted)
-          setError("Chưa kết nối được với trang tra cứu. Bạn thử lại nhé.");
+        if (signal.aborted) return;
+        // Public articles remain readable if the connection drops after page load.
+        const result = await catalogLookup().searchService.search({
+          query: pending,
+          categorySlug: category || undefined,
+          hitLimit: 12,
+        });
+        if (signal.aborted) return;
+        result.answer.warnings.push(
+          "Kết nối đang gián đoạn. Kết quả này chỉ dựa trên mục Hỏi đáp công khai. Bạn có thể bấm Tra cứu để thử lại.",
+        );
+        setData(result);
       } finally {
+        window.clearTimeout(timer);
+        signal.removeEventListener("abort", cancel);
         if (!signal.aborted) {
           setPending("");
           if (needsToken) {

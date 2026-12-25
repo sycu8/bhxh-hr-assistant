@@ -79,6 +79,21 @@ test.describe("Major capability scenarios (E2E layer)", () => {
     expect((await ask.json()).data.answer).toEqual(expected);
   });
 
+  test("public FAQ answers survive a dropped connection and recover on retry", async ({ page }) => {
+    await gotoStable(page, "/search");
+    await page.route("**/api/search", (route) => route.abort("failed"), { times: 1 });
+    const input = page.getByLabel("Từ khóa tra cứu");
+    await input.fill("ho so thai san");
+    await input.press("Enter");
+    const card = page.getByLabel("Kết quả trả lời");
+    await expect(card).toContainText("Kết nối đang gián đoạn");
+    await expect(card).toContainText("giấy khai sinh");
+    await expect(card.getByRole("link", { name: "Xem câu trả lời đầy đủ" })).toHaveAttribute("href", "/hoi-dap/ho-so-thai-san-sinh-con");
+    await page.getByRole("button", { name: "Tra cứu", exact: true }).click();
+    await expect(card).toContainText("giấy khai sinh");
+    await expect(card).not.toContainText("Kết nối đang gián đoạn");
+  });
+
   test("search suggestions, repeated lookups and topic changes on mobile", async ({page}) => {
     await page.setViewportSize({width:390, height:844});
     await gotoStable(page, "/search");
