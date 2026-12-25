@@ -5,6 +5,16 @@ export async function sendOtpEmail(params: {
   code: string;
   name: string;
 }) {
+  // Local Playwright uses a seeded account and a fixed code. Never send it by email.
+  if (
+    process.env.E2E_TEST_MODE === "1" &&
+    process.env.E2E_FIXED_OTP?.trim() &&
+    process.env.HR_EMAIL_FROM === "noreply@example.com" &&
+    /^postgres(?:ql)?:\/\/[^/]*@(?:127\.0\.0\.1|localhost)(?::\d+)?\/vn_insurance_fti_qa(?:\?|$)/.test(
+      process.env.DATABASE_URL ?? "",
+    )
+  ) return;
+
   const subject = "Mã đăng nhập Cổng HR FPT Telecom";
   const text =
     `Xin chào ${params.name},\n\n` +
