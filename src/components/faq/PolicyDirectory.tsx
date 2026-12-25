@@ -1,23 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import type { policyReferences } from "@/lib/faq/policy-directory";
+import { useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { sources } from "@/lib/data/policy-sources";
-import { normalizeSearch } from "@/lib/faq/search-text";
+import { filterPolicies, indexPolicies } from "@/lib/faq/policy-filter";
 
-const catalog = Object.values(sources).map((item) => ({
-  ...item,
-  text: normalizeSearch([item.group, item.title, item.topics].join(" ")),
-}));
-const groups = [...new Set(catalog.map((item) => item.group))];
+const groups = [...new Set(Object.values(sources).map((item) => item.group))];
 
-export function PolicyDirectory() {
+export function PolicyDirectory({ references }: { references: ReturnType<typeof policyReferences> }) {
+  const indexed = useMemo(() => indexPolicies(references), [references]);
   const [filter, setFilter] = useState("");
   const [group, setGroup] = useState("");
-  const terms = normalizeSearch(filter).split(" ").filter(Boolean);
-  const matches = catalog.filter((item) =>
-    (!group || group === item.group) && terms.every((term) => item.text.includes(term)),
-  );
+  const matches = filterPolicies(indexed, filter, group);
 
   return (
     <div className="mt-7">
@@ -46,10 +41,10 @@ export function PolicyDirectory() {
           <section key={g} className="mb-8">
             <h2 className="mb-3 text-lg font-semibold">{g}</h2>
             <ul className="grid gap-3 sm:grid-cols-2">
-              {rows.map(({ title, topics, sourceUrl }) => (
-                <li key={sourceUrl} className="min-w-0">
+              {rows.map(({ title, topics, sourceUrl, questions }) => (
+                <li key={sourceUrl} className="min-w-0 self-start rounded-xl border bg-card hover:border-primary">
                   <a href={sourceUrl} target="_blank" rel="noreferrer"
-                    className="block h-full rounded-xl border bg-card p-4 hover:border-primary focus-visible:ring-2">
+                    className="block rounded-xl p-4 focus-visible:ring-2">
                     <span className="flex items-start justify-between gap-2 font-semibold text-accent">
                       {title}<ArrowUpRight aria-hidden className="shrink-0" size={18} />
                     </span>
@@ -59,6 +54,23 @@ export function PolicyDirectory() {
                       {sourceUrl.endsWith(".pdf") && " · PDF"}
                     </span>
                   </a>
+                  {questions.length > 0 && (
+                    <details className="border-t px-4 text-sm" key={filter}>
+                      <summary className="cursor-pointer py-3 font-medium text-accent">
+                        {questions.length} câu hỏi liên quan
+                      </summary>
+                      <ul className="divide-y">
+                        {questions.map(({ slug, question, article }) => (
+                          <li key={slug}>
+                            <a className="block py-3 hover:underline" href={"/hoi-dap/" + slug}>
+                              {article && <span className="block text-xs text-muted-foreground">{article}</span>}
+                              {question}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
                 </li>
               ))}
             </ul>

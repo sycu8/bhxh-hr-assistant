@@ -44,3 +44,17 @@ test("footer credits author with LinkedIn", async ({ page }) => {
   await expect(authorLink).toBeVisible({ timeout: 15_000 });
   await expect(authorLink).toHaveAttribute("href", "https://www.linkedin.com/in/sycule/");
 });
+
+test("finds the cited article by scenario and opens the matching answer", async ({ page }) => {
+  await gotoStable(page, "/nguon-phap-luat");
+  const input = page.getByRole("searchbox", { name: "Tìm văn bản" });
+  await input.fill("nghỉ chuyển ca");
+  await expect(page.locator("details summary").filter({ hasText: "câu hỏi liên quan" })).toHaveCount(1);
+  await input.fill("dieu 110");
+  await page.getByText("1 câu hỏi liên quan", { exact: true }).click();
+  const link = page.locator('a[href="/hoi-dap/nghi-chuyen-ca"]');
+  await expect(link).toContainText("Điều 110");
+  await link.click();
+  await expect(page).toHaveURL(/\/hoi-dap\/nghi-chuyen-ca$/);
+  await expect(page.locator("body")).toContainText("ít nhất 12 giờ");
+});
