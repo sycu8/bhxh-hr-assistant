@@ -1,5 +1,5 @@
 /**
- * Thêm FAQ trích từ tổng hợp Thư viện Pháp Luật (bài 20866) — bỏ qua nếu câu hỏi đã tồn tại.
+ * Thêm FAQ bảo hiểm từ kho đã biên tập — bỏ qua nếu câu hỏi đã tồn tại.
  *
  *   pnpm run faq:import-thuvien
  */

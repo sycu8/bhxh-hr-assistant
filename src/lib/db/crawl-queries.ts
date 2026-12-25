@@ -383,13 +383,17 @@ export async function getPublishedLegalUpdates(): Promise<
       );
     },
   );
-  return publishedFromJson(boxed).sort(compareByIssuanceDesc);
+  // Keep the same reviewed documents on database and static deployments.
+  const curated = publishedFromJson(curatedPublishedRows);
+  const slugs = new Set(curated.map(row => row.slug));
+  return [...curated, ...publishedFromJson(boxed).filter(row => !slugs.has(row.slug))]
+    .sort(compareByIssuanceDesc);
 }
 
 export async function getPublishedLegalUpdateBySlug(
   slug: string,
 ): Promise<PublishedLegalUpdateRow | null> {
-  if (!isDatabaseConfigured()) {
+  if (!isDatabaseConfigured() || curatedPublishedRows.some(row => row.slug === slug)) {
     const staticRow = loadStaticPublishedLegalUpdateDetailBySlug(slug);
     if (!staticRow) return null;
     const { body: _body, ...meta } = staticRow;
@@ -426,7 +430,7 @@ export async function getPublishedLegalUpdateBySlug(
 export async function getPublishedLegalUpdateDetailBySlug(
   slug: string,
 ): Promise<PublishedLegalUpdateDetailRow | null> {
-  if (!isDatabaseConfigured()) {
+  if (!isDatabaseConfigured() || curatedPublishedRows.some(row => row.slug === slug)) {
     return loadStaticPublishedLegalUpdateDetailBySlug(slug);
   }
   const boxed = await withKvJsonCache<

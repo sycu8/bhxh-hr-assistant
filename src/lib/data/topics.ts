@@ -1,5 +1,6 @@
 import {
   Baby,
+  Scale,
   BookHeart,
   Briefcase,
   FileText,
@@ -22,7 +23,7 @@ export type TopicItem = {
 export const TOPICS: TopicItem[] = [
   {
     slug: "bhxh",
-    title: "BHXH bắt buộc",
+    title: "BHXH bắt buộc và tự nguyện",
     description: "Đối tượng, mức đóng, quyền lợi và thủ tục liên quan.",
     icon: Landmark,
   },
@@ -52,6 +53,12 @@ export const TOPICS: TopicItem[] = [
     icon: Shield,
   },
   {
+    slug: "quyen-loi",
+    title: "Quyền lợi người lao động",
+    description: "Tiền lương, thử việc, tăng ca, nghỉ phép và nghỉ việc riêng.",
+    icon: Scale,
+  },
+  {
     slug: "nghi-viec",
     title: "Nghỉ việc",
     description: "Chấm dứt HĐLĐ, quyền lợi và thời điểm chốt BH.",
@@ -77,7 +84,7 @@ export const TOPICS: TopicItem[] = [
   },
   {
     slug: "nguoi-phu-thuoc",
-    title: "Người phụ thuộc",
+    title: "Người phụ thuộc và thuế TNCN",
     description: "Đăng ký giảm trừ gia cảnh, giấy tờ và quyền lợi liên quan.",
     icon: UsersRound,
   },

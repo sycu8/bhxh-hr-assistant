@@ -34,7 +34,7 @@ export function FaqDetailView({ faq, topicTitle }: Props) {
   const excerpt = faq.referenceOnly;
   const sourceLabel =
     faq.sourceLabel ?? (excerpt ? "REFERENCE_ARTICLE" : "HR_APPROVED");
-  const related = faq.relatedSlugs ?? [];
+  const related = (faq.relatedSlugs ?? []).filter(getCuratedFaqBySlug);
 
   return (
     <article className="w-full min-w-0 space-y-8 break-words">
@@ -128,6 +128,7 @@ export function FaqDetailView({ faq, topicTitle }: Props) {
               className="rounded-xl border border-sky-100 bg-sky-50/50 px-3 py-2.5"
             >
               <p className="text-sm font-medium text-foreground">{c.title}</p>
+              {c.legalArticle && <p className="text-sm text-muted-foreground">{[c.legalArticle, c.legalClause].filter(Boolean).join(" · ")}</p>}
               {c.sourceUrl ? (
                 <a
                   href={c.sourceUrl}
@@ -135,7 +136,7 @@ export function FaqDetailView({ faq, topicTitle }: Props) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Mở liên kết nguồn
+                  {c.sourceUrl.includes(".pdf") ? "Đọc bản PDF" : "Mở nguồn"}
                 </a>
               ) : null}
             </li>

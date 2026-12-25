@@ -17,6 +17,7 @@
     "test:all": "pnpm test && pnpm build && pnpm test:e2e",
     "test:scenarios": "node scripts/run-scenario-suite.mjs",
     "bench:pages": "node scripts/measure-page-load.mjs",
+    "audit:policy-links": "tsx scripts/check-policy-links.ts",
     "audit:seo-geo": "tsx scripts/run-seo-geo-audit.ts",
     "preview": "prisma generate && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "node scripts/with-cf-token.mjs \"node scripts/generate-wrangler-local.mjs && prisma generate && opennextjs-cloudflare build && opennextjs-cloudflare deploy -- --config wrangler.local.jsonc\"",

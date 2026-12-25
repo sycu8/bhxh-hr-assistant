@@ -1,3 +1,4 @@
+import { sources } from "@/lib/data/policy-sources";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -87,7 +88,7 @@ export default function ExemptionPolicyPage() {
                 const from = prev ? prev.upTo + 1 : 0;
                 const toLabel =
                   bracket.upTo === Number.POSITIVE_INFINITY
-                    ? `Trên ${from.toLocaleString("vi-VN")} đ`
+                    ? `Trên ${(from - 1).toLocaleString("vi-VN")} đ`
                     : `${from.toLocaleString("vi-VN")} – ${bracket.upTo.toLocaleString("vi-VN")} đ`;
                 return (
                   <li
@@ -108,15 +109,20 @@ export default function ExemptionPolicyPage() {
         <Card className="border-dashed border-sky-200/80 bg-sky-50/40">
           <CardContent className="space-y-3 pt-6">
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Miễn giảm khác (BHXH, chế độ ốm đau, thai sản…) xem theo từng trường hợp trong FAQ
-              và cập nhật pháp luật.
+              Với hai người phụ thuộc đủ điều kiện, tổng giảm trừ của bạn là{" "}
+              {formatVnd(personalDeduction + 2 * dependentDeduction)}/tháng. Với cha mẹ hoặc con đang học đại học,
+              hãy kiểm tra thêm <Link className="underline" href="/hoi-dap/thu-nhap-npt">điều kiện về thu nhập</Link>.
+            </p>
+            <p className="text-sm">
+              <a className="text-accent underline" href={sources.tax.sourceUrl} target="_blank" rel="noreferrer">Điều 8–10 Luật Thuế TNCN (PDF)</a>
+              {" · "}<a className="text-accent underline" href={sources.registration.sourceUrl} target="_blank" rel="noreferrer">Hướng dẫn đăng ký giảm trừ</a>
             </p>
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="cta" size="touch">
-                <Link href="/legal-updates?q=miễn+giảm">Văn bản miễn giảm</Link>
+                <Link href="/nguon-phap-luat">Văn bản miễn giảm</Link>
               </Button>
               <Button asChild variant="secondary" size="touch">
-                <Link href="/search?q=giảm+trừ+gia+cảnh">Tra cứu FAQ</Link>
+                <Link href="/topics/nguoi-phu-thuoc">Tra cứu FAQ</Link>
               </Button>
               <Button asChild variant="outline" size="touch">
                 <Link href="/cong-cu-luong-thue?mode=take-home">

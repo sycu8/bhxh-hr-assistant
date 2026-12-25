@@ -1,3 +1,4 @@
+import { publicSource } from "@/lib/faq/public-source";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -104,9 +105,9 @@ export default async function LegalUpdateDetailPage({ params }: Props) {
                 : ""}
             </p>
             <Button variant="outline" size="sm" asChild className="w-fit rounded-xl">
-              <Link href={update.sourceUrl} target="_blank" rel="noopener noreferrer">
+              <Link href={publicSource(update.sourceUrl) ?? "/nguon-phap-luat"} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="mr-2 h-4 w-4" />
-                Mở văn bản gốc
+                {publicSource(update.sourceUrl) ? "Mở văn bản gốc" : "Tra cứu theo số hiệu"}
               </Link>
             </Button>
           </div>

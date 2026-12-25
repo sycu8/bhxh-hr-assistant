@@ -1,3 +1,5 @@
+import { sources } from "./policy-sources";
+
 /**
  * Văn bản và tóm tắt được HR duyệt — ưu tiên hiển thị trước kho BHXH crawl.
  * Gồm nghị định/luật mới và chính sách nội bộ FPT Telecom.
@@ -25,15 +27,32 @@ export type CuratedLegalUpdate = {
 
 export const CURATED_LEGAL_UPDATES: CuratedLegalUpdate[] = [
   {
+    id: "curated-giam-tru-gia-canh-2026",
+    title: "Giảm trừ gia cảnh năm 2026 cho người hưởng lương",
+    slug: "giam-tru-gia-canh-2026",
+    summary: "Từ kỳ tính thuế 2026, cá nhân cư trú được giảm trừ 15,5 triệu đồng/tháng cho bản thân và 6,2 triệu đồng/tháng cho mỗi người phụ thuộc đủ điều kiện.",
+    sourceUrl: sources.resolution.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
+    legalDocumentType: "RESOLUTION",
+    documentNumber: "110/2025/UBTVQH15",
+    issuedDate: "2025-10-17T00:00:00.000Z",
+    effectiveDate: "2026-01-01T00:00:00.000Z",
+    impactLevel: "HIGH",
+    affectedGroups: ["CBNV", "HR"],
+    hrActionRequired: false,
+    hrActionSummary: null,
+    publishedAt: "2026-12-25T00:00:00.000Z",
+    body: "Mức giảm trừ bản thân là 186 triệu đồng nếu được tính đủ năm. Với hai người phụ thuộc đủ điều kiện trong cả năm, bạn được trừ thêm 148,8 triệu đồng. Tổng cộng là 334,8 triệu đồng trước khi tính thuế thu nhập cá nhân trên tiền lương, tiền công.",
+  },
+  {
     id: "curated-nd-168-2026",
     title:
       "Nghị định 168/2026/NĐ-CP — Chi tiết Luật Dân số (hiệu lực 01/7/2026)",
     slug: "nghi-dinh-168-2026-nd-cp-luat-dan-so",
     summary:
       "Quy định chi tiết Luật Dân số 2025: nghỉ thai sản khi sinh con thứ hai, thủ tục hưởng BHXH; từ 01/01/2027 hỗ trợ sàng lọc thai nghén tối đa 900.000 đồng/trường hợp.",
-    sourceUrl:
-      "https://luatvietnam.vn/tim-van-ban.html?keywords=Nghị%20định%20168%2F2026",
-    sourceName: "LuatVietnam.vn",
+    sourceUrl: sources.second.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
     legalDocumentType: "DECREE",
     documentNumber: "168/2026/NĐ-CP",
     issuedDate: null,
@@ -46,9 +65,9 @@ export const CURATED_LEGAL_UPDATES: CuratedLegalUpdate[] = [
     publishedAt: "2026-05-31T00:00:00.000Z",
     body: `Nghị định 168/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều và biện pháp tổ chức, hướng dẫn thi hành Luật Dân số (hiệu lực từ 01/7/2026).
 
-Luật Dân số 2025 (113/2025/QH15):
-• Lao động nữ: nghỉ 07 tháng khi sinh con.
-• Lao động nam: nghỉ 10 ngày làm việc khi vợ sinh con.
+Khi sinh con thứ hai và đủ điều kiện theo Khi đủ điều kiện sinh con thứ hai theo Luật Dân số 2025 (113/2025/QH15)
+• Lao động nữ: nghỉ 07 tháng khi sinh con thứ hai.
+• Lao động nam: nghỉ 10 ngày làm việc khi vợ sinh con thứ hai.
 
 Nghị định 168 — Điều kiện hưởng chế độ nghỉ thai sản khi sinh con thứ hai:
 • Lao động nữ khi sinh con mà tại thời điểm sinh có một con đẻ còn sống.
@@ -68,9 +87,8 @@ Tất cả phụ nữ mang thai và trẻ sơ sinh được hưởng hỗ trợ 
     slug: "tang-luong-co-so-2-53-trieu-2026",
     summary:
       "Từ 01/7/2026 mức lương cơ sở 2,53 triệu đồng/tháng (Nghị định 161/2026/NĐ-CP). Trần căn cứ đóng BHXH bắt buộc = 20 lần mức tham chiếu (50,6 triệu đồng/tháng). Công cụ tính lương đã áp dụng mức mới.",
-    sourceUrl:
-      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-161-2026-ND-CP-quy-dinh-muc-luong-co-so-doi-voi-can-bo-cong-chuc-vien-chuc-va-luc-luong-vu-trang-706892.aspx",
-    sourceName: "Thư viện Pháp Luật",
+    sourceUrl: sources.base.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
     legalDocumentType: "DECREE",
     documentNumber: "161/2026/NĐ-CP",
     issuedDate: null,
@@ -130,9 +148,8 @@ Luôn đối chiếu văn bản gốc trên Công báo khi áp dụng cho từng
     slug: "nghi-dinh-337-hop-dong-lao-dong-dien-tu",
     summary:
       "Từ 01/7/2026 nền tảng HĐLĐ điện tử vận hành chính thức. Doanh nghiệp được khuyến khích sử dụng; không bắt buộc chuyển đổi toàn bộ HĐLĐ giấy hiện có.",
-    sourceUrl:
-      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-337-2025-ND-CP-quy-dinh-chi-tiet-mot-so-dieu-cua-Bo-luat-Lao-dong-ve-hop-dong-lao-dong-dien-tu-648507.aspx",
-    sourceName: "Thư viện Pháp Luật",
+    sourceUrl: sources.contract.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
     legalDocumentType: "DECREE",
     documentNumber: "337/2025/NĐ-CP",
     issuedDate: null,
@@ -242,10 +259,9 @@ Tra cứu thêm trên Foxpro: Chức năng → Quy định và chính sách → 
     title: "Luật Bảo hiểm y tế 2008 (14/2008/QH12) — khung BHYT",
     slug: "luat-bao-hiem-y-te-2008",
     summary:
-      "Luật nền về đối tượng tham gia BHYT, quyền và nghĩa vụ, thẻ BHYT, mức đóng và KCB. Đã được sửa đổi, bổ sung nhiều lần — áp dụng kèm Nghị định 146/2018.",
-    sourceUrl:
-      "https://thuvienphapluat.vn/van-ban/Y-te-Lao-dong-Tien-luong/Luat-Bao-hiem-y-te-2008-so-14-2008-QH12-497.aspx",
-    sourceName: "Thư viện Pháp Luật",
+      "Luật nền về đối tượng tham gia BHYT, quyền và nghĩa vụ, thẻ BHYT, mức đóng và KCB. Đã được sửa đổi, bổ sung nhiều lần — đối chiếu Nghị định 188/2025/NĐ-CP.",
+    sourceUrl: sources.health.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
     legalDocumentType: "LAW",
     documentNumber: "14/2008/QH12",
     issuedDate: "2008-11-14T00:00:00.000Z",
@@ -265,54 +281,50 @@ HR/C&B: đảm bảo kê khai đúng, cập nhật nơi đăng ký KCB ban đầ
   },
   {
     id: "curated-nd-146-2018-bhyt",
-    title: "Nghị định 146/2018/NĐ-CP — chi tiết KCB BHYT",
+    title: "Nghị định 188/2025/NĐ-CP về khám chữa bệnh BHYT",
     slug: "nghi-dinh-146-2018-bhyt-kcb",
     summary:
       "Quy định thủ tục khám chữa bệnh BHYT: đăng ký ban đầu, chuyển tuyến, mức đồng chi trả, thanh toán trực tiếp và danh mục dịch vụ.",
-    sourceUrl:
-      "https://thuvienphapluat.vn/van-ban/Y-te-Lao-dong-Tien-luong/Nghi-dinh-146-2018-ND-CP-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-Luat-bao-hiem-y-te-359682.aspx",
-    sourceName: "Thư viện Pháp Luật",
+    sourceUrl: sources.medical.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
     legalDocumentType: "DECREE",
-    documentNumber: "146/2018/NĐ-CP",
-    issuedDate: "2018-10-17T00:00:00.000Z",
-    effectiveDate: "2018-12-01T00:00:00.000Z",
+    documentNumber: "188/2025/NĐ-CP",
+    issuedDate: "2025-07-01T00:00:00.000Z",
+    effectiveDate: "2025-08-15T00:00:00.000Z",
     impactLevel: "HIGH",
     affectedGroups: ["CBNV"],
     hrActionRequired: false,
     hrActionSummary: null,
     publishedAt: "2026-06-22T00:00:00.000Z",
-    body: `Nghị định 146/2018 là căn cứ thường dùng khi NLĐ hỏi về:
+    body: `Nghị định 188/2025/NĐ-CP thay thế Nghị định 146/2018/NĐ-CP. Khi đi khám, hãy kiểm tra các mục sau.
 • Nơi đăng ký KCB ban đầu và khám trái tuyến.
 • Giấy chuyển tuyến, tái khám.
-• Mức hưởng 80%/100% chi phí KCB theo từng trường hợp.
+• Mức hưởng 80%, 95% hoặc 100% chi phí KCB theo từng trường hợp.
 
-Khi trả lời nhân viên, luôn nhắc mang thẻ BHYT + giấy tờ tùy thân và tuân thủ quy trình chuyển tuyến.`,
+Khi cấp cứu, bạn có thể bổ sung thông tin thẻ và giấy tờ trước khi kết thúc đợt điều trị.`,
   },
   {
     id: "curated-luat-viec-lam-bhtn",
     title: "Luật Việc làm — trợ cấp thất nghiệp (BHTN)",
     slug: "luat-viec-lam-tro-cap-that-nghiep",
     summary:
-      "Điều 52–55 Luật Việc làm: điều kiện, mức trợ cấp, thời gian hưởng, học nghề và trách nhiệm báo cáo tìm việc khi hưởng BHTN.",
-    sourceUrl:
-      "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Luat-Viec-lam-2013-38-2013-QH13-183193.aspx",
-    sourceName: "Thư viện Pháp Luật",
+      "Điều 37–41 Luật Việc làm 2025 quy định về điều kiện, mức trợ cấp, thời gian hưởng, học nghề và trách nhiệm báo cáo tìm việc khi hưởng BHTN.",
+    sourceUrl: sources.jobs.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
     legalDocumentType: "LAW",
-    documentNumber: "38/2013/QH13",
-    issuedDate: "2013-11-16T00:00:00.000Z",
-    effectiveDate: null,
+    documentNumber: "74/2025/QH15",
+    issuedDate: "2025-06-16T00:00:00.000Z",
+    effectiveDate: "2026-01-01T00:00:00.000Z",
     impactLevel: "HIGH",
     affectedGroups: ["CBNV"],
     hrActionRequired: false,
     hrActionSummary: null,
     publishedAt: "2026-06-22T00:00:00.000Z",
-    body: `Tóm tắt BHTN theo Luật Việc làm:
-• Đóng BHTN ≥12 tháng trong 24 tháng trước khi nghỉ.
-• Nộp hồ sơ trong 03 tháng kể từ ngày chấm dứt HĐLĐ.
-• Mức trợ cấp = 60% bình quân lương đóng BHTN 6 tháng liền kề.
-• Thời gian hưởng tùy số tháng đã đóng (tối đa 12–18 tháng).
-
-HR hỗ trợ cấp chứng nhận thời gian đóng BHTN và giải thích thủ tục tại trung tâm dịch vụ việc làm.`,
+    body: `Từ 01/01/2026, người đang đóng BHTN cần kiểm tra các điều kiện tại Điều 38, gồm lý do nghỉ việc, điều kiện hưởng lương hưu và tình trạng việc làm trong 10 ngày làm việc sau khi nộp đủ hồ sơ.
+• Thông thường cần đóng đủ 12 tháng trong 24 tháng trước khi nghỉ. Với hợp đồng từ đủ 1 đến dưới 12 tháng, xét trong 36 tháng.
+• Nộp đủ hồ sơ trong 3 tháng kể từ khi chấm dứt làm việc.
+• Mỗi tháng nhận 60% bình quân lương 6 tháng đóng BHTN gần nhất, tối đa 5 lần lương tối thiểu vùng của tháng đóng cuối.
+• Đóng từ đủ 12 đến 36 tháng thì hưởng 3 tháng. Mỗi 12 tháng đóng thêm được thêm 1 tháng hưởng, tối đa 12 tháng.`,
   },
   {
     id: "curated-nd-274-2025-bhtn",
@@ -320,9 +332,8 @@ HR hỗ trợ cấp chứng nhận thời gian đóng BHTN và giải thích th�
     slug: "nghi-dinh-274-2025-bhtn-cham-dong",
     summary:
       "Hướng dẫn xử lý chậm đóng, trốn đóng BHXH bắt buộc và BHTN; quy trình khiếu nại, tố cáo và trách nhiệm người sử dụng lao động.",
-    sourceUrl:
-      "https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-274-2025-ND-CP-huong-dan-Luat-Bao-hiem-xa-hoi-cham-tron-dong-bao-hiem-xa-hoi-653507.aspx",
-    sourceName: "Thư viện Pháp Luật",
+    sourceUrl: sources.delayed.sourceUrl,
+    sourceName: "Cổng Thông tin điện tử Chính phủ",
     legalDocumentType: "DECREE",
     documentNumber: "274/2025/NĐ-CP",
     issuedDate: null,

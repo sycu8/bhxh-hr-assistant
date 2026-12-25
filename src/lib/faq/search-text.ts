@@ -32,6 +32,16 @@ export function normalizeSearch(text: string) {
     .replace(/\b(?:(?:lay|lanh|nhan) )?tien that nghiep\b/g, "muc bhtn")
     .replace(/\b(?:bao hiem|bh|tro cap) that nghiep\b|\btctn\b/g, "bhtn")
     .replace(/\bnhan bhtn\b/g, "huong bhtn")
+    .replace(/\b(?:gtgc|giam tru gc|giam tru gia can)\b/g, "giam tru gia canh")
+    .replace(/\b(?:npt|nguoi phu thuoc thue)\b/g, "nguoi phu thuoc")
+    .replace(/\b(?:thue thu nhap ca nhan|thue tncn|pit)\b/g, "tncn")
+    .replace(/\b(?:ot|lam them gio)\b/g, "tang ca")
+    .replace(/\b(?:tnld|tai nan ld)\b/g, "tai nan lao dong")
+    .replace(/\bbnn\b/g, "benh nghe nghiep")
+    .replace(/\bmot nguoi phu thuoc\b/g, "1 nguoi phu thuoc")
+    .replace(/\bhai nguoi phu thuoc\b/g, "2 nguoi phu thuoc")
+    .replace(/\b(?:ba|bon|[3-9]|[1-9]\d) nguoi phu thuoc\b/g, "nhieu nguoi phu thuoc")
+    .replace(/\btro cap thoi viec\b/g, "tro cap thoiviec")
     .replace(/\bhop dong lao dong\b/g, "hdld")
     .replace(/\bkham chua benh\b/g, "kcb")
     .replace(/\b(?:thoi viec|nghi lam|nghi viec roi)\b/g, "nghi viec")
@@ -73,6 +83,7 @@ export function searchFields(
   return {
     phrase,
     title: new Set(searchTerms(phrase)),
+    aliases: new Set(keywords.map(normalizeSearch).filter((k) => k.includes(" "))),
     keywords: new Set(keywords.flatMap((k) => searchTerms(normalizeSearch(k)))),
     body: new Set(normalizeSearch(body).split(" ")),
   };
@@ -101,6 +112,7 @@ export function relevance(
   const { terms, phrase } = query;
   if (!terms.length) return 0;
   if (phrase === fields.phrase) return 1;
+  if (fields.aliases.has(phrase)) return 0.97;
   let matched = 0,
     possible = 0,
     titleHits = 0;
@@ -120,6 +132,14 @@ export function relevance(
   if (terms.includes("loaitru") && !fields.title.has("loaitru")) return 0;
   // Avoid matching a single shared word such as "hỗ" in "hỗ trợ" for a hồ sơ request.
   for (const intent of [
+    "1 nguoi phu thuoc",
+    "2 nguoi phu thuoc",
+    "nhieu nguoi phu thuoc",
+    "giam tru gia canh",
+    "nguoi phu thuoc",
+    "tang ca",
+    "phep nam",
+    "tai nan lao dong",
     "ho so",
     "thai san",
     "nghi om",
@@ -157,7 +177,7 @@ export function isBroadQuery(question: string) {
   return (
     terms.length === 0 ||
     terms.every((t) => types.has(t)) ||
-    /^(bao hiem|nghi|dong|tro cap|che do|ho so|luong|huong|nghi viec|that nghiep)$/.test(
+    /^(tncn|bao hiem|nghi|dong|tro cap|che do|ho so|luong|huong|nghi viec|that nghiep)$/.test(
       terms.join(" "),
     )
   );

@@ -3,9 +3,9 @@ import { ExternalLink } from "lucide-react";
 
 const SOURCES = [
   { label: "Bảo hiểm xã hội Việt Nam", href: "https://baohiemxahoi.gov.vn/" },
-  { label: "Bộ Lao động - Thương binh và Xã hội", href: "https://molisa.gov.vn/" },
+  { label: "Tra cứu văn bản theo số hiệu và chủ đề", href: "/nguon-phap-luat" },
   { label: "Cơ sở dữ liệu văn bản pháp luật", href: "https://vbpl.vn/" },
-  { label: "LuatVietnam.vn", href: "https://luatvietnam.vn/" },
+  { label: "Giảm trừ gia cảnh và thuế TNCN", href: "/topics/nguoi-phu-thuoc" },
   { label: "Tài liệu đã được HR/Admin duyệt trong hệ thống này", href: "/faq" },
 ] as const;
 
