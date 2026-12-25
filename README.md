@@ -16,10 +16,17 @@ Repository: [github.com/sycu8/bhxh-hr-assistant](https://github.com/sycu8/bhxh-h
 
 ---
 
+## Tra cứu chính sách · 25/12/2026
+
+- Thêm 60 câu hỏi có nguồn về giảm trừ gia cảnh, thuế, bảo hiểm, lương, nghỉ phép và chấm dứt hợp đồng. Xem theo chủ đề ở `/hoi-dap`, `/topics/nguoi-phu-thuoc` và `/topics/quyen-loi`. Thử “GTGC 2 NPT”, “BHYT sinh mổ” và “OT ngày lễ”. Hỏi tiếp về hạn đăng ký sau khi hỏi mức giảm trừ.
+- `/nguon-phap-luat` lọc theo tên, số hiệu, từ khóa không dấu và chủ đề. Danh mục trong `src/lib/data/policy-sources.ts` dùng chung với câu trả lời và bản tin. Giữ URL cũ của bài về Nghị định 146/2018 để tránh gãy liên kết. Bài giải thích văn bản thay thế 188/2025. Lệnh nhập FAQ cũ sử dụng danh sách bảo hiểm đã biên tập.
+- Chạy `pnpm audit:policy-links` để kiểm tra GET sau chuyển hướng cho danh mục, trích dẫn, bản tin tĩnh và các trang nguồn. Mặc định dùng production cho đường dẫn nội bộ. Đặt `UAT_BASE_URL` để kiểm tra máy chủ khác. Lệnh thử lại một lần, báo lỗi nếu phản hồi khác 200, trang xác minh, thiếu số hiệu được cấu hình hoặc sai định dạng PDF. Đây là phép thử theo thời điểm, không xác nhận hiệu lực pháp lý.
+- Không thay đổi schema, binding, bí mật hay lịch cron. Kiểm thử hồi quy bằng `pnpm exec vitest run tests/policy-lookup.test.ts tests/insurance-search.test.ts tests/conversation.test.ts`.
+
 ## Hỏi tiếp và tìm theo nghĩa
 
 - Sau lượt đầu ở /search, dùng ô **Hỏi tiếp**. Ví dụ “điều kiện thai sản” → “hồ sơ gồm những gì?” → “còn chồng thì sao?”. Màn hình hiện câu đã diễn giải. Nút **Hỏi chuyện mới** xóa ngữ cảnh trong tab. Bộ nhớ React giữ tối đa 10 lượt trước. Không lưu hội thoại vào localStorage hoặc Vectorize. Truy vấn đầu có thể nằm trong URL, các API vẫn ghi thống kê từng lượt không nhạy cảm như trước.
-- 48 câu trả lời và 114 bài tham khảo dùng chung danh mục. Bài trích thiếu có lời dẫn theo tình huống trong `reference-guides.ts`, giữ nguyên slug, nguồn và cờ `referenceOnly`. Sau khi nhập thêm nguồn, biên tập lời dẫn theo slug. Không xem lời dẫn là kết luận pháp lý.
+- 108 câu trả lời và 114 bài tham khảo dùng chung danh mục. Bài trích thiếu có lời dẫn theo tình huống trong `reference-guides.ts`, giữ nguyên slug, nguồn và cờ `referenceOnly`. Sau khi nhập thêm nguồn, biên tập lời dẫn theo slug. Không xem lời dẫn là kết luận pháp lý.
 - Hai API dùng từ khóa trước. Với truy vấn chưa khớp rõ, Workers AI (`AI`, @cf/baai/bge-m3) mã hóa câu hiện tại, Vectorize (`FAQ_INDEX`) tìm các tiêu đề gần nghĩa. Không gửi lịch sử, hồ sơ, tài liệu nhân sự hay truy vấn có dấu hiệu nhạy cảm đến mô hình. Kết quả phải có trong danh mục, đúng bộ lọc. Chỉ dùng bài có nguồn để trả lời. Quá 2 giây hoặc có lỗi thì dùng từ khóa. Dịch vụ tính theo mức sử dụng.
 - Tạo một lần bằng `pnpm exec wrangler vectorize create bhxh-faq-vi-v1 --dimensions=1024 --metric=cosine`. Đặt CLOUDFLARE_ACCOUNT_ID và CLOUDFLARE_API_TOKEN trong môi trường bảo mật có quyền Workers AI và Vectorize. Chạy `pnpm exec tsx scripts/index-public-faqs.ts` sau mỗi lần đổi tiêu đề. Kiểm tra `pnpm exec wrangler vectorize info bhxh-faq-vi-v1` sau khi áp dụng xong. Chỉ upsert tiêu đề có nguồn HTTPS, bỏ chính sách nội bộ. Slug cũ bị bỏ qua khi đọc. Muốn xóa hẳn vector cũ, xóa ID SHA-256 của slug tương ứng.
 - Kiểm tra bằng `pnpm exec vitest run tests/insurance-search.test.ts tests/conversation.test.ts` và Playwright. Không thay đổi cron hay cấu trúc PostgreSQL.

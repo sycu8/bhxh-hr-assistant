@@ -68,6 +68,7 @@ function HoiDapFaqSectionsView({ entries }: Props) {
 }
 
 export function HoiDapFaqSections({ entries }: Props) {
+  const [topic, setTopic] = useState("");
   const [filter, setFilter] = useState("");
   const index = useMemo(
     () =>
@@ -81,13 +82,15 @@ export function HoiDapFaqSections({ entries }: Props) {
     [entries],
   );
   const query = searchQuery(filter);
-  const results = !filter.trim()
+  const matches = !filter.trim()
     ? entries
     : index
         .map(({ faq, fields }) => ({ faq, score: relevance(query, fields) }))
         .filter((row) => row.score >= 0.5)
         .sort((a, b) => b.score - a.score)
         .map((row) => row.faq);
+  const results = topic ? matches.filter((faq) => faq.categorySlug === topic) : matches;
+  const topics = new Map(entries.map((faq) => [faq.categorySlug, faq.topicTitle]));
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -95,22 +98,27 @@ export function HoiDapFaqSections({ entries }: Props) {
           type="search"
           value={filter}
           aria-label="Lọc câu hỏi"
-          placeholder="Tìm trong danh sách, ví dụ: thai sản"
+          placeholder="Thử “2 NPT”, “sinh mổ”, “tăng ca”"
           className="h-11 sm:max-w-md"
           onChange={(e) => setFilter(e.target.value)}
         />
+        <select aria-label="Lọc chủ đề" className="h-11 w-full rounded-lg border bg-card px-3 text-sm sm:w-auto"
+          value={topic} onChange={(event) => setTopic(event.target.value)}>
+          <option value="">Tất cả chủ đề</option>
+          {Array.from(topics, ([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
         <span className="text-sm text-muted-foreground" role="status">
           {results.length} câu hỏi
         </span>
       </div>
       {results.length ? (
-        <HoiDapFaqSectionsView key={filter} entries={results} />
+        <HoiDapFaqSectionsView key={topic + ":" + filter} entries={results} />
       ) : (
         <p>
           Chưa có câu hỏi phù hợp. Bạn thử từ khóa ngắn hơn hoặc{" "}
           <button
             className="font-medium text-accent underline"
-            onClick={() => setFilter("")}
+            onClick={() => { setFilter(""); setTopic(""); }}
           >
             xem tất cả câu hỏi
           </button>

@@ -1,10 +1,12 @@
-const CATEGORY_SLUGS = new Set(["bhxh", "bhyt"]);
+const CATEGORY_SLUGS = new Set(["bhxh", "bhyt", "nguoi-phu-thuoc", "quyen-loi"]);
 
 const TOPIC_REFERENCE_PAGES: Record<string, string> = {
   "thai-san": "/calculators/che-do-thai-san",
 };
 
 const CATEGORY_DEFAULT_QUERY: Record<string, string> = {
+  "nguoi-phu-thuoc": "Giảm trừ gia cảnh",
+  "quyen-loi": "Phép năm",
   bhxh: "BHXH bắt buộc",
   bhyt: "BHYT",
   "thai-san": "Thai sản",

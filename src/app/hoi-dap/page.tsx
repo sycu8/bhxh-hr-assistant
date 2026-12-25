@@ -30,7 +30,7 @@ export default function HoiDapListPage() {
             Chọn một câu hỏi để xem nội dung và nguồn tham khảo. Bạn cũng có thể{" "}
             <Link href="/search" className="font-medium text-accent hover:underline">
               tra cứu bằng câu hỏi tự nhiên
-            </Link>
+            </Link>{" "}hoặc <Link href="/nguon-phap-luat" className="font-medium text-accent hover:underline">tìm văn bản theo số hiệu</Link>
             .
           </p>
         </div>

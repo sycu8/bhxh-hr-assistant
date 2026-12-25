@@ -2,9 +2,10 @@ import { getCuratedFaqBySlug } from "@/lib/data/curated-faqs";
 import { normalizeSearch } from "./search-text";
 
 export type Topic =
-  "thai-san" | "bhtn" | "om-dau" | "bhyt" | "bhxh" | "khong-luong";
+  "nguoi-phu-thuoc" | "thai-san" | "bhtn" | "om-dau" | "bhyt" | "bhxh" | "khong-luong";
 
 const topics: Array<[Topic, RegExp]> = [
+  ["nguoi-phu-thuoc", /\b(giam tru gia canh|nguoi phu thuoc|tncn)\b/],
   ["khong-luong", /\bkhong luong\b/],
   ["bhtn", /\b(bhtn|that nghiep)\b/],
   ["bhyt", /\bbhyt\b/],
@@ -67,7 +68,13 @@ export function resolveFollowUp(text: string, topic?: Topic) {
       intent,
     );
   let slug: string | undefined;
-  if (topic === "thai-san") {
+  if (topic === "nguoi-phu-thuoc") {
+    if (docs || /^(han nop|han dang ky|thoi han)$/.test(intent)) slug = "han-dang-ky-npt";
+    else if (amount) slug = "nguoi-phu-thuoc-giam-tru";
+    else if (/^(bo me|cha me|ba me)$/.test(intent)) slug = "cha-me-npt";
+    else if (/^(vo|chong)$/.test(intent)) slug = "vo-chong-npt";
+    else if (eligible) slug = "thu-nhap-npt";
+  } else if (topic === "thai-san") {
     if (docs && !p.includes("o dau") && !p.includes("tai dau"))
       slug = "ho-so-thai-san-sinh-con";
     else if (amount) slug = "muc-huong-thai-san";
@@ -117,6 +124,7 @@ export function resolveFollowUp(text: string, topic?: Topic) {
   }
   if (slug) return getCuratedFaqBySlug(slug)?.question ?? text;
   const labels: Record<Topic, string> = {
+    "nguoi-phu-thuoc": "người phụ thuộc",
     "thai-san": "thai sản",
     bhtn: "BHTN",
     bhyt: "BHYT",
@@ -128,7 +136,7 @@ export function resolveFollowUp(text: string, topic?: Topic) {
     docs ||
     amount ||
     eligible ||
-    /^(nop|han nop|thoi han|nghi bao lau|bao lau|thu tuc|bao nhieu ngay|sinh doi|sinh mo)/.test(
+    /^(nop|han nop|thoi han|nghi bao lau|bao lau|thu tuc|bao nhieu ngay|sinh doi|sinh mo)\b/.test(
       intent,
     )
   ) {

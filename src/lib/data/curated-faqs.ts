@@ -1,3 +1,5 @@
+import { cite } from "./policy-sources";
+import { POLICY_FAQS } from "./policy-faqs";
 import { referenceGuide } from "./reference-guides";
 
 export type CuratedFaqCitation = {
@@ -214,15 +216,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     hrEscalation:
       "Hỏi HR nếu bạn thuộc diện hợp đồng thử việc, cộng tác viên, lao động nước ngoài, hoặc có thỏa thuận khác trong hợp đồng.",
     relatedSlugs: ["muc-dong-bhxh-bhyt-bhtn", "nghi-khong-luong-14-ngay"],
-    citations: [
-      {
-        title: "Luật Bảo hiểm xã hội 2024 (41/2024/QH15) — TLPL",
-        sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-        legalArticle: "Điều 2",
-        legalClause: null,
-      },
-    ],
+    citations: [cite("social", "Điều 2"), cite("health", "Điều 12"), cite("jobs", "Điều 31")],
   },
   {
     slug: "nghi-khong-luong-14-ngay",
@@ -250,19 +244,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
       "Bạn hãy tìm dòng “lương làm căn cứ đóng bảo hiểm” trên phiếu lương. Số tiền này có thể khác với lương thực nhận.\n\nVới lương do doanh nghiệp quyết định, căn cứ đóng BHXH gồm lương theo công việc hoặc chức danh, phụ cấp lương và các khoản bổ sung đã thỏa thuận trả đều đặn, ổn định mỗi kỳ. Bạn có thể nhờ nhân sự tách riêng từng khoản và mức trần áp dụng cho mỗi loại bảo hiểm.",
     keywords: ["mức đóng", "lương", "căn cứ", "tỷ lệ", "phụ cấp"],
     relatedSlugs: ["phu-cap-khong-dong-bhxh", "luong-co-so-2-53-2026"],
-    citations: [
-      {
-        title: "Cách xác định tiền lương đóng BHXH",
-        legalArticle: "Điều 31 Luật BHXH 2024",
-        sourceUrl:
-          "https://xaydungchinhsach.chinhphu.vn/quy-dinh-can-cu-ty-le-dong-bhxh-119240726084122076.htm",
-      },
-      {
-        title: "Tỷ lệ đóng BHXH 2026 theo đối tượng — TLPL",
-        sourceUrl:
-          "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/ty-le-dong-bhxh-2026-cua-tat-ca-cac-doi-tuong-chi-tiet-18586.html",
-      },
-    ],
+    citations: [cite("social", "Điều 31"), cite("medical"), cite("jobs", "Điều 34")],
   },
   {
     slug: "the-bhyt-dung-de-lam-gi",
@@ -271,13 +253,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     answer:
       "Khi bạn đi khám, bệnh viện dùng thông tin thẻ BHYT để xác định phần chi phí quỹ bảo hiểm chi trả.\n\nBạn hãy kiểm tra hạn thẻ, nơi đăng ký ban đầu và chuẩn bị giấy tờ xác thực. Nếu được chuyển viện, nhớ mang theo giấy chuyển của cơ sở khám bệnh.",
     keywords: ["thẻ bhyt", "khám", "tuyến", "đăng ký"],
-    citations: [
-      {
-        title: "Lĩnh vực Bảo hiểm Y tế — BHXH Việt Nam",
-        sourceUrl:
-          "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=25518",
-      },
-    ],
+    citations: [cite("health", "Điều 26–28")],
   },
   {
     slug: "dieu-kien-tro-cap-that-nghiep",
@@ -338,7 +314,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     ],
     citations: [
       {
-        title: "BHXH Việt Nam – Chế độ khi sinh con thứ hai",
+        title: "Cổng Chính phủ – Chế độ khi sinh con thứ hai",
         sourceUrl:
           "https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-che-do-thai-san-khi-sinh-con-thu-hai-119260704091055941.htm",
         legalArticle:
@@ -387,6 +363,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
       "Từ 01/7/2026 mức lương cơ sở là 2,53 triệu đồng/tháng (Nghị định 161/2026/NĐ-CP). Mức lương làm căn cứ đóng BHXH bắt buộc cao nhất = 20 lần mức tham chiếu = 50,6 triệu đồng/tháng (khoản 13 Điều 141 Luật BHXH). Công cụ tính lương trên cổng đã áp dụng mức mới.",
     keywords: ["lương cơ sở", "2,53", "50,6", "trần", "bhxh", "2026"],
     citations: [
+      cite("base"),
       {
         title: "Tăng lương cơ sở 01/7/2026",
         sourceUrl: "/legal-updates/tang-luong-co-so-2-53-trieu-2026",
@@ -417,7 +394,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     relatedSlugs: ["che-do-thai-san-tom-tat"],
     citations: [
       {
-        title: "BHXH Việt Nam – Chế độ khi sinh con thứ hai",
+        title: "Cổng Chính phủ – Chế độ khi sinh con thứ hai",
         sourceUrl:
           "https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-che-do-thai-san-khi-sinh-con-thu-hai-119260704091055941.htm",
         legalArticle:
@@ -438,12 +415,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     answer:
       "Từ 01/01/2027, mức hỗ trợ cho gói sàng lọc khi mang thai tối đa là 900.000 đồng mỗi trường hợp. Gói này gồm sàng lọc Down, Edwards, Patau và Thalassemia.\n\nNếu bạn hỏi cho bé sau khi sinh, hãy xem phần hỗ trợ sàng lọc sơ sinh riêng.",
     keywords: ["sàng lọc", "down", "thalassemia", "900.000", "2027"],
-    citations: [
-      {
-        title: "Nghị định 168/2026 — hỗ trợ sàng lọc",
-        sourceUrl: "/legal-updates/nghi-dinh-168-2026-nd-cp-luat-dan-so",
-      },
-    ],
+    citations: [cite("second")],
   },
   {
     slug: "hop-dong-lao-dong-dien-tu-2026",
@@ -453,12 +425,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     answer:
       "Bạn không phải ký lại hợp đồng chỉ vì nền tảng hợp đồng lao động điện tử hoạt động từ 01/07/2026. Hợp đồng giấy hoặc điện tử đã ký vẫn tiếp tục có hiệu lực đến hết thời hạn.\n\nNghị định 337/2025/NĐ-CP khuyến khích doanh nghiệp dùng hợp đồng điện tử.",
     keywords: ["hợp đồng lao động", "điện tử", "337", "01/7/2026", "HĐLĐ"],
-    citations: [
-      {
-        title: "Nghị định 337/2025 — HĐLĐ điện tử",
-        sourceUrl: "/legal-updates/nghi-dinh-337-hop-dong-lao-dong-dien-tu",
-      },
-    ],
+    citations: [cite("contract")],
   },
   {
     slug: "nghi-om-benh",
@@ -492,13 +459,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     answer:
       "Khi nghỉ việc, bạn hãy nhờ công ty xác nhận quá trình đóng BHXH và kiểm tra xem có tháng nào còn thiếu. Bạn cũng nên hỏi thẻ BHYT còn dùng được đến ngày nào.\n\nNếu muốn nhận trợ cấp thất nghiệp, hãy kiểm tra điều kiện và hạn nộp hồ sơ ngay khi có quyết định nghỉ việc.",
     keywords: ["nghỉ việc", "chốt sổ", "một lần", "bảo lưu"],
-    citations: [
-      {
-        title: "Luật Bảo hiểm xã hội 2024 — quyền lợi khi chấm dứt",
-        sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-      },
-    ],
+    citations: [cite("labour", "Điều 48"), cite("jobs", "Điều 38")],
   },
   {
     slug: "luat-bhxh-2024-2026",
@@ -507,18 +468,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     answer:
       "Bạn có thể tra theo số 41/2024/QH15 để tìm Luật Bảo hiểm xã hội 2024. Khi đọc hướng dẫn năm 2026, hãy xem thêm ngày hiệu lực của văn bản áp dụng cho thời điểm bạn làm hồ sơ.",
     keywords: ["luật 2024", "2026", "mới nhất", "vbhn"],
-    citations: [
-      {
-        title: "Luật BHXH 2024 — TLPL",
-        sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-      },
-      {
-        title: "Tổng hợp Luật BHXH 2026 — TLPL",
-        sourceUrl:
-          "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/luat-bao-hiem-xa-hoi-moi-nhat-2026-va-tong-hop-van-ban-huong-dan-20866.html",
-      },
-    ],
+    citations: [cite("social"), cite("consolidated")],
   },
   {
     slug: "phu-cap-khong-dong-bhxh",
@@ -527,29 +477,16 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     answer:
       "Các khoản hỗ trợ như tiền ăn giữa ca, xăng xe hay điện thoại có thể được loại khỏi lương tính đóng BHXH, tùy cách thỏa thuận và chi trả.\n\nBạn hãy đối chiếu từng dòng trên phiếu lương với hợp đồng và nhờ nhân sự giải thích khoản nào đã được tính vào lương đóng bảo hiểm.",
     keywords: ["phụ cấp", "không đóng", "14 khoản"],
-    citations: [
-      {
-        title: "14 khoản phụ cấp không đóng BHXH — TLPL",
-        sourceUrl:
-          "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/14-khoan-phu-cap-khong-dong-bhxh-tu-01-7-2025-14523.html",
-      },
-    ],
+    citations: [cite("compulsory", "Điều 7"), cite("social", "Điều 31")],
   },
   {
     slug: "huu-tri-dieu-kien",
     categorySlug: "huu-tri",
     question: "Điều kiện hưởng lương hưu là gì?",
     answer:
-      "Bạn cần kiểm tra hai mốc là tuổi nghỉ hưu và tổng thời gian đã đóng BHXH. Nếu muốn nghỉ sớm, bạn cần đối chiếu thêm điều kiện nghỉ hưu trước tuổi.\n\nSố tiền nhận mỗi tháng còn phụ thuộc vào thời gian đóng và mức lương dùng để đóng BHXH.",
+      "Trong điều kiện làm việc bình thường, người lao động theo hợp đồng nghỉ việc khi đủ tuổi nghỉ hưu và có từ đủ 15 năm đóng BHXH có thể hưởng lương hưu. Nếu nghỉ hưu sớm do suy giảm khả năng lao động, bạn cần kiểm tra điều kiện riêng tại Điều 65.\n\nSố tiền nhận mỗi tháng còn phụ thuộc vào thời gian đóng và mức lương dùng để đóng BHXH.",
     keywords: ["hưu trí", "lương hưu", "tuổi nghỉ"],
-    citations: [
-      {
-        title: "Luật Bảo hiểm xã hội 2024 — lương hưu",
-        sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-        legalArticle: "Điều 64 và 65",
-      },
-    ],
+    citations: [cite("social", "Điều 64–66 và 98")],
   },
   {
     slug: "tai-nan-lao-dong-bhxh",
@@ -574,28 +511,17 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     answer:
       "Gia đình có thể đề nghị xem xét trợ cấp mai táng và trợ cấp tuất hằng tháng hoặc một lần khi người thân qua đời.\n\nĐể biết khoản nào phù hợp, hãy kiểm tra thời gian người thân đã đóng BHXH, tình trạng hưởng lương hưu và điều kiện của từng thân nhân.",
     keywords: ["tử tuất", "mai táng", "người thân", "tử vong"],
-    citations: [
-      {
-        title: "Luật Bảo hiểm xã hội 2024 — tử tuất",
-        sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-        legalArticle: "Điều 84 đến 89",
-      },
-    ],
+    citations: [cite("social", "Điều 84–89")],
   },
   {
     slug: "nguoi-phu-thuoc-giam-tru",
     categorySlug: "nguoi-phu-thuoc",
-    question: "Người phụ thuộc có liên quan gì đến BHXH?",
+    question: "Giảm trừ gia cảnh khi tính thuế TNCN cho bản thân và người phụ thuộc là bao nhiêu?",
     answer:
-      "Đăng ký người phụ thuộc giúp bạn xét giảm trừ gia cảnh khi tính thuế thu nhập cá nhân. Việc đăng ký này không tự làm phát sinh nghĩa vụ đóng BHXH cho người phụ thuộc.",
-    keywords: ["phụ thuộc", "giảm trừ", "gia cảnh"],
-    citations: [
-      {
-        title: "Luật Thuế TNCN — giảm trừ gia cảnh (tham chiếu)",
-        sourceUrl: "https://thuvienphapluat.vn/van-ban/Thue/",
-      },
-    ],
+      "Từ kỳ tính thuế 2026, cá nhân cư trú có thu nhập từ tiền lương, tiền công được giảm trừ 15,5 triệu đồng/tháng cho bản thân (186 triệu đồng/năm) và 6,2 triệu đồng/tháng cho mỗi người phụ thuộc đủ điều kiện.\n\nKhoản này làm giảm thu nhập tính thuế. Đăng ký người phụ thuộc không tự tạo quyền lợi BHXH hay cấp thẻ BHYT.",
+    keywords: ["giảm trừ gia cảnh", "người phụ thuộc giảm trừ thuế TNCN", "mức giảm trừ gia cảnh 2026", "giảm trừ bản thân", "người phụ thuộc được giảm bao nhiêu", "15,5 triệu", "6,2 triệu"],
+    relatedSlugs: ["giam-tru-hai-nguoi", "han-dang-ky-npt", "thu-nhap-npt"],
+    citations: [cite("tax", "Điều 10"), cite("resolution", "Điều 1 và 2"), cite("registration")],
   },
   {
     slug: "qd-366-quy-trinh-thu-2026",
@@ -630,6 +556,7 @@ function mergeCuratedFaqs(...groups: CuratedFaq[][]): CuratedFaq[] {
 /** FAQ tại /hoi-dap — HR soạn + nguồn chính thống BHYT/BHTN + LuatVietnam crawl. */
 export const CURATED_FAQS: CuratedFaq[] = mergeCuratedFaqs(
   HAND_CURATED_FAQS,
+  POLICY_FAQS,
   OFFICIAL_BHYT_BHTN_FAQS,
   LUATVIETNAM_BAO_HIEM_FAQS.map(referenceGuide),
 );

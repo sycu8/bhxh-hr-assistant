@@ -1,21 +1,7 @@
-/**
- * FAQ BHYT/BHTN trích từ nguồn chính thống đã có trong hệ thống:
- * BHXH Việt Nam, Thư viện Pháp Luật, VBPL, Công báo — không sao chép toàn văn.
- */
-import type { CuratedFaq } from "@/lib/data/curated-faqs";
+import { cite } from "./policy-sources";
+import type { CuratedFaq } from "./curated-faqs";
 
-const BHXH_BHYT_PORTAL =
-  "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=25518";
-const ND_274_2025_TLPL =
-  "https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-274-2025-ND-CP-huong-dan-Luat-Bao-hiem-xa-hoi-cham-tron-dong-bao-hiem-xa-hoi-653507.aspx";
-const TY_LE_DONG_2026_TLPL =
-  "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/ty-le-dong-bhxh-2026-cua-tat-ca-cac-doi-tuong-chi-tiet-18586.html";
-export const BHTN_SOURCE = {
-  title: "Luật Việc làm 2025 – Điều kiện và mức hưởng trợ cấp thất nghiệp",
-  sourceUrl:
-    "https://xaydungchinhsach.chinhphu.vn/quy-dinh-dieu-kien-va-muc-huong-tro-cap-that-nghiep-119250807095034717.htm",
-  legalArticle: "Điều 38 và 39",
-};
+export const BHTN_SOURCE = cite("jobs", "Điều 38 và 39");
 export const BHTN_CONDITIONS =
   "Bạn có thể nhận trợ cấp nếu nghỉ việc đúng luật, chưa đủ điều kiện hưởng lương hưu và đáp ứng các điều kiện về thời gian đóng, hồ sơ và tình trạng việc làm.\n\nThông thường, bạn cần đóng BHTN ít nhất 12 tháng trong 24 tháng trước khi nghỉ. Với hợp đồng từ đủ 1 tháng đến dưới 12 tháng, khoảng xét là 36 tháng.\n\nBạn cần nộp đủ hồ sơ trong 3 tháng kể từ khi nghỉ và không thuộc trường hợp bị loại trừ trong 10 ngày làm việc kể từ khi nộp, chẳng hạn đã có việc mới thuộc diện đóng BHXH bắt buộc.";
 
@@ -29,17 +15,17 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Với người lao động thuộc nhóm đóng BHYT cùng doanh nghiệp, bạn đóng 1,5% và công ty đóng 3% trên tiền lương làm căn cứ đóng BHYT.\n\nKhi xem phiếu lương, bạn chỉ cần đối chiếu phần 1,5% của mình.",
     keywords: ["tỷ lệ", "đóng", "bhyt", "1.5%", "3%", "2026"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
+    citations: [cite("medical")],
   },
   {
     slug: "official-bhyt-the-dien-tu-2025",
     categorySlug: "bhyt",
-    question: "Từ khi nào dừng cấp thẻ BHYT giấy và dùng thẻ điện tử?",
+    question: "Thẻ BHYT điện tử và thẻ giấy có giá trị như nhau không?",
     answer:
-      "Từ 01/06/2025, khi đổi hoặc cấp lại thẻ, bạn nên kiểm tra thẻ điện tử trên VssID hoặc VNeID trước. Nếu chưa sử dụng được thẻ điện tử, hãy liên hệ cơ quan BHXH để được hướng dẫn theo trường hợp của bạn.",
-    keywords: ["thẻ điện tử", "vssid", "01/6/2025", "cấp đổi"],
+      "Có. Thẻ BHYT bản điện tử và bản giấy có giá trị pháp lý như nhau. Bạn có thể kiểm tra thẻ điện tử trên VssID hoặc VNeID. Nếu chưa sử dụng được thẻ điện tử, hãy liên hệ cơ quan BHXH để được hướng dẫn theo trường hợp của bạn.",
+    keywords: ["thẻ điện tử", "vssid", "thẻ giấy", "cấp đổi"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
+    citations: [cite("health", "Điều 16"), cite("medical")],
   },
   {
     slug: "official-bhyt-noi-dk-kcb-ban-dau",
@@ -49,7 +35,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Đó là cơ sở y tế bạn đăng ký để khám BHYT ban đầu. Bạn có thể xem tên cơ sở trên thông tin thẻ.\n\nNếu định khám ở nơi khác, hãy hỏi trước về mức hưởng và giấy tờ cần mang theo.",
     keywords: ["đăng ký", "kcb ban đầu", "nơi khám", "tuyến"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
+    citations: [cite("medical")],
   },
   {
     slug: "official-bhyt-muc-huong-theo-nhom",
@@ -59,7 +45,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Số tiền BHYT trả phụ thuộc vào nhóm quyền lợi trên thẻ, nơi bạn đi khám và những dịch vụ thuộc phạm vi chi trả.\n\nĐể biết mình còn phải trả bao nhiêu, bạn có thể nhờ bệnh viện tách phần cùng chi trả và các dịch vụ ngoài phạm vi BHYT.",
     keywords: ["mức hưởng", "đồng chi trả", "80%", "100%", "nhóm đối tượng"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
+    citations: [cite("health", "Điều 22")],
   },
   {
     slug: "official-bhyt-chuyen-tuyen",
@@ -69,7 +55,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Nếu được chuyển đến cơ sở khác, bạn hãy hỏi nơi đang điều trị về phiếu chuyển. Nếu quay lại theo lịch hẹn, hãy kiểm tra ngày khám và tên bệnh viện trên phiếu hẹn khám lại.\n\nKhi đổi bệnh viện, khám bệnh khác hoặc lỡ ngày hẹn, bạn nên xác nhận lại giấy tờ cần mang trước khi đi.",
     keywords: ["chuyển tuyến", "tái khám", "giấy chuyển tuyến"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
+    citations: [cite("medical")],
   },
   {
     slug: "official-bhyt-thoi-gian-lien-tuc",
@@ -80,18 +66,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Đủ 5 năm tham gia BHYT liên tục mới là một trong các điều kiện. Bạn cần kiểm tra thêm số tiền cùng chi trả trong năm có vượt 6 lần mức tham chiếu hay chưa và lần khám có thuộc trường hợp được tính hay không.\n\nMức hưởng 100% chỉ áp dụng trong phạm vi BHYT chi trả khi bạn đáp ứng đủ điều kiện.",
     keywords: ["5 năm", "liên tục", "100%", "gián đoạn"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "BHXH Việt Nam – Quyền lợi khi tham gia BHYT 5 năm liên tục",
-        sourceUrl:
-          "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=27248&OtItem=date",
-      },
-      {
-        title: "Chính phủ – Điều kiện về số tiền cùng chi trả",
-        sourceUrl:
-          "https://xaydungchinhsach.chinhphu.vn/kien-nghi-bo-sung-chinh-sach-uu-dai-voi-nguoi-tham-gia-bhyt-lien-tuc-trong-thoi-gian-dai-11926101509191112.htm",
-      },
-    ],
+    citations: [cite("health", "Điều 22"), cite("medical")],
   },
   {
     slug: "official-bhyt-nghi-viec-con-huong",
@@ -103,7 +78,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     sourceLabel: "OFFICIAL_LAW",
     citations: [
       {
-        title: "BHXH Việt Nam – Thời hạn thẻ BHYT sau khi nghỉ việc",
+        title: "Cổng Chính phủ – Thời hạn thẻ BHYT sau khi nghỉ việc",
         sourceUrl:
           "https://chinhsachonline.chinhphu.vn/the-bhyt-co-con-gia-tri-su-dung-sau-khi-nghi-viec-22841.htm",
       },
@@ -117,7 +92,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Nếu bạn chưa tham gia BHYT ở công ty và chưa thuộc nhóm khác, bạn có thể kiểm tra diện tham gia theo hộ gia đình tại nơi thường trú hoặc tạm trú.\n\nHãy cho điểm thu biết những ai trong hộ đã có thẻ để họ hướng dẫn phần còn lại.",
     keywords: ["hộ gia đình", "mua bhyt", "thành viên"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
+    citations: [cite("medical")],
   },
   {
     slug: "official-bhyt-cap-lai-doi-the",
@@ -127,7 +102,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Nếu mất hoặc làm hỏng thẻ, bạn hãy kiểm tra thẻ điện tử trên VssID trước. Nếu thông tin chưa đúng, bạn có thể đề nghị cơ quan BHXH điều chỉnh hoặc nhờ nhân sự hỗ trợ làm thủ tục.",
     keywords: ["cấp lại", "đổi thẻ", "mất thẻ", "hỏng thẻ"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
+    citations: [cite("medical")],
   },
   {
     slug: "official-bhyt-nghi-khong-luong",
@@ -154,9 +129,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Thông thường bạn đóng 1% và công ty đóng thêm 1% trên mức lương làm căn cứ đóng BHTN. Khi xem bảng lương, hãy đối chiếu riêng phần công ty trừ vào lương của bạn.",
     keywords: ["tỷ lệ", "đóng", "bhtn", "1%"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      { title: "Tỷ lệ đóng BHXH 2026 — TLPL", sourceUrl: TY_LE_DONG_2026_TLPL },
-    ],
+    citations: [cite("unemployment")],
   },
   {
     slug: "official-bhtn-dieu-kien-huong",
@@ -230,7 +203,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Bạn có thể đăng ký học nghề khi đang nhận trợ cấp thất nghiệp. Hãy hỏi nơi đang giải quyết trợ cấp về khóa học, cơ sở đào tạo và phần chi phí được hỗ trợ trước khi đăng ký.",
     keywords: ["học nghề", "học phí", "đào tạo"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [{ title: "Hỗ trợ người lao động tham gia đào tạo nghề", sourceUrl: "https://xaydungchinhsach.chinhphu.vn/huong-dan-tam-thoi-chi-tra-kinh-phi-ho-tro-nguoi-lao-dong-tham-gia-dao-tao-nang-cao-ky-nang-nghe-119260306095039234.htm" }],
+    citations: [cite("jobs", "Điều 37")],
   },
   {
     slug: "official-bhtn-cham-dong",
@@ -242,9 +215,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     sourceLabel: "OFFICIAL_LAW",
     hrEscalation:
       "Liên hệ phòng C&B nếu phát hiện thiếu tháng đóng BHTN trên sổ.",
-    citations: [
-      { title: "Nghị định 274/2025/NĐ-CP — TLPL", sourceUrl: ND_274_2025_TLPL },
-    ],
+    citations: [cite("delayed")],
   },
   {
     slug: "official-bhtn-sa-thai-tu-nghi",
@@ -264,14 +235,7 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Mỗi tháng, bạn cần thông báo tình hình tìm việc cho tổ chức dịch vụ việc làm công nơi mình đang nhận trợ cấp. Bạn nên lưu lịch hẹn ngay khi nhận quyết định để tránh bị tạm dừng chi trả.",
     keywords: ["báo cáo", "tìm việc", "hằng tháng", "trung tâm việc làm"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Luật Việc làm 2025",
-        sourceUrl:
-          "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/74qh15.signed.pdf#page=19",
-        legalArticle: "Điều 40 và 41",
-      },
-    ],
+    citations: [cite("jobs", "Điều 40–41")],
   },
 ];
 
