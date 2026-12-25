@@ -389,10 +389,10 @@ export const POLICY_FAQS: CuratedFaq[] = [
   {
     slug: "bhtn-ngay-bat-dau",
     categorySlug: "bhtn",
-    question: "Nộp đủ hồ sơ BHTN bao lâu thì bắt đầu hưởng trợ cấp?",
+    question: "Khi nào bắt đầu hưởng trợ cấp thất nghiệp sau khi nộp đủ hồ sơ?",
     answer:
       "Nếu đủ điều kiện, thời điểm bắt đầu hưởng là ngày làm việc thứ 11 kể từ ngày nộp đủ hồ sơ. Ngày tiền vào tài khoản có thể khác ngày bắt đầu hưởng. Bạn nên giữ phiếu tiếp nhận và đối chiếu quyết định hưởng.",
-    keywords: ["ngày thứ 11", "khi nào nhận bhtn", "bao lâu có tiền thất nghiệp"],
+    keywords: ["ngày thứ 11", "nộp hồ sơ BHTN bao lâu có tiền", "khi nào nhận bhtn", "bao lâu có tiền thất nghiệp"],
     sourceLabel: "OFFICIAL_LAW",
     citations: [cite("jobs", "Điều 38–39")],
     relatedSlugs: ["bhtn-chuyen-tinh", "bhtn-viec-moi"],

@@ -170,6 +170,8 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "nộp ở đâu",
       "thủ tục",
       "làm hồ sơ",
+      "hồ sơ BHTN",
+      "thủ tục hưởng BHTN",
       "hồ sơ",
       "đơn",
       "sổ bhxh",

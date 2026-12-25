@@ -19,6 +19,7 @@ describe("Tra cứu chính sách", () => {
     ["nghi cham con om", "cham-con-om"],
     ["sinh con bhyt thanh toán bao nhiêu", "bhyt-sinh-con"],
     ["BHYT sinh mổ", "bhyt-sinh-con"],
+    ["nộp hồ sơ BHTN bao lâu có tiền", "bhtn-ngay-bat-dau"],
     ["BHTN đóng 4 năm", "bhtn-48-thang"],
     ["tai nan tren duong di lam", "tai-nan-di-lam"],
     ["tien ot", "tien-tang-ca"],
