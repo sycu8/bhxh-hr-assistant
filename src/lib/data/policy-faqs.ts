@@ -661,4 +661,70 @@ export const POLICY_FAQS: CuratedFaq[] = [
     citations: [cite("labour", "Điều 42 và 47")],
     relatedSlugs: ["bao-truoc-nghi-viec", "thanh-toan-nghi-viec"],
   },
+  {
+    slug: "quyet-toan-thue-2025",
+    categorySlug: "nguoi-phu-thuoc",
+    question: "Quyết toán thuế năm 2025 dùng mức giảm trừ gia cảnh nào?",
+    answer:
+      "Hãy xem năm tính thuế. Với thu nhập của kỳ 2025, mức giảm trừ là 11 triệu đồng/tháng cho bản thân và 4,4 triệu đồng/tháng cho mỗi người phụ thuộc đủ điều kiện, dù nộp hồ sơ năm 2026. Mức 15,5 và 6,2 triệu đồng áp dụng từ kỳ thuế 2026.",
+    keywords: ["giảm trừ gia cảnh 2025", "quyết toán 2025", "giảm trừ 2025"],
+    sourceLabel: "OFFICIAL_LAW",
+    citations: [cite("settlement"), cite("resolution")],
+    relatedSlugs: ["nguoi-phu-thuoc-giam-tru"],
+  },
+  {
+    slug: "uy-quyen-dang-ky-npt",
+    categorySlug: "nguoi-phu-thuoc",
+    question: "Đăng ký người phụ thuộc để giảm trừ gia cảnh qua công ty thế nào?",
+    answer:
+      "Trước hết, kiểm tra người thân thuộc nhóm đủ điều kiện và chưa được ai tính trùng. Nếu cần đăng ký thuế lần đầu cho người phụ thuộc, bạn có thể ủy quyền và gửi hồ sơ qua nơi trả lương. Nếu có nhiều nơi trả lương trong cùng kỳ, chỉ ủy quyền đăng ký tại một nơi. Giữ lại thông tin xác nhận và kiểm tra tháng bắt đầu giảm trừ trên phiếu lương.",
+    keywords: ["ủy quyền đăng ký npt", "đăng ký người phụ thuộc qua công ty", "đăng ký thuế lần đầu", "ủy quyền npt"],
+    sourceLabel: "OFFICIAL_LAW",
+    citations: [cite("firstRegistration"), cite("family", "Điều 47")],
+    relatedSlugs: ["han-dang-ky-npt"],
+  },
+  {
+    slug: "bhxh-tu-nguyen-quyen-loi",
+    categorySlug: "bhxh",
+    question: "BHXH tự nguyện có những quyền lợi gì?",
+    answer:
+      "Bạn có thể hưởng trợ cấp thai sản, hưu trí và tử tuất khi đủ điều kiện của từng chế độ. Nếu cần chi trả viện phí, hãy kiểm tra riêng thẻ BHYT. Đóng BHXH tự nguyện không tự tạo quyền hưởng trợ cấp thất nghiệp.",
+    keywords: ["bảo hiểm tự nguyện", "chế độ tự nguyện", "tham gia bhxh tự nguyện"],
+    sourceLabel: "OFFICIAL_LAW",
+    citations: [cite("social", "Điều 4")],
+    relatedSlugs: ["tu-nguyen-muc-dong"],
+  },
+  {
+    slug: "han-the-bhyt-tre-em",
+    categorySlug: "bhyt",
+    question: "Thẻ BHYT của trẻ dưới 6 tuổi dùng đến khi nào?",
+    answer:
+      "Thông thường thẻ có giá trị đến ngày trẻ đủ 72 tháng tuổi. Nếu lúc đó chưa đến kỳ nhập học, thẻ vẫn dùng được đến ngày 30/9 năm đó. Khi con vào lớp một, bạn nên kiểm tra mốc bắt đầu của thẻ học sinh.",
+    keywords: ["hạn thẻ bhyt trẻ em", "thẻ bhyt 72 tháng", "hết hạn thẻ trẻ em"],
+    sourceLabel: "OFFICIAL_LAW",
+    citations: [cite("health", "Điều 16")],
+    relatedSlugs: ["bhyt-tre-em"],
+  },
+  {
+    slug: "han-nop-bhtn",
+    categorySlug: "bhtn",
+    question: "Hạn nộp hồ sơ BHTN sau khi nghỉ việc là bao lâu?",
+    answer:
+      "Bạn có 3 tháng kể từ ngày chấm dứt hợp đồng hoặc chấm dứt làm việc theo luật để nộp đủ hồ sơ. Hãy lấy mốc trên giấy tờ chấm dứt việc làm, kể cả khi công ty thanh toán lương hoặc trả giấy tờ sau ngày đó.",
+    keywords: ["hạn nộp bhtn", "trễ hạn thất nghiệp", "3 tháng", "thời hạn nộp hồ sơ thất nghiệp"],
+    sourceLabel: "OFFICIAL_LAW",
+    citations: [cite("jobs", "Điểm c khoản 1 Điều 38"), cite("unemployment")],
+    relatedSlugs: ["official-bhtn-ho-so"],
+  },
+  {
+    slug: "nghi-thu-viec",
+    categorySlug: "quyen-loi",
+    question: "Đang thử việc muốn nghỉ có cần báo trước?",
+    answer:
+      "Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường. Bạn nên lưu thông báo, chốt ngày công và bàn giao tài sản.",
+    keywords: ["nghỉ ngang thử việc", "báo trước thử việc"],
+    sourceLabel: "OFFICIAL_LAW",
+    citations: [cite("labour", "Điều 27")],
+    relatedSlugs: ["luong-thu-viec"],
+  },
 ];

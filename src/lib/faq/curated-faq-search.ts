@@ -2,10 +2,12 @@ import { CURATED_FAQS, type CuratedFaq } from "@/lib/data/curated-faqs";
 import { relevance, searchFields, searchQuery } from "./search-text";
 
 function fieldsFor(faq: CuratedFaq) {
-  return searchFields(faq.question, faq.answer, [
+  const fields = searchFields(faq.question, faq.answer, [
     ...faq.keywords,
     faq.categorySlug,
   ]);
+  const original = faq.referenceOnly ? searchQuery(faq.keywords.at(-1) ?? "").phrase : undefined;
+  return { ...fields, original };
 }
 
 const index = CURATED_FAQS.map((faq) => ({ faq, fields: fieldsFor(faq) }));
@@ -18,7 +20,7 @@ function rank(
   const score = relevance(query, fields);
   if (
     faq.referenceOnly &&
-    query.phrase === searchQuery(faq.keywords[faq.keywords.length - 1]).phrase
+    query.phrase === fields.original
   )
     return 1;
   // Prefer complete answers over incomplete imports unless the title is exact.

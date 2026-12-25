@@ -1,3 +1,4 @@
+import { publicSource } from "@/lib/faq/public-source";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -83,9 +84,9 @@ export default async function FaqDetailPage({ params }: Props) {
                   className="rounded-xl border border-sky-100 bg-sky-50/50 px-3 py-2.5"
                 >
                   <p className="text-sm font-medium text-foreground">{c.title}</p>
-                  {c.sourceUrl ? (
+                  {publicSource(c.sourceUrl) ? (
                     <a
-                      href={c.sourceUrl}
+                      href={publicSource(c.sourceUrl)}
                       className="mt-1 inline-block text-xs font-medium text-accent underline-offset-2 hover:underline"
                       target="_blank"
                       rel="noreferrer"

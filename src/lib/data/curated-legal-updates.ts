@@ -65,9 +65,9 @@ export const CURATED_LEGAL_UPDATES: CuratedLegalUpdate[] = [
     publishedAt: "2026-05-31T00:00:00.000Z",
     body: `Nghị định 168/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều và biện pháp tổ chức, hướng dẫn thi hành Luật Dân số (hiệu lực từ 01/7/2026).
 
-Khi sinh con thứ hai và đủ điều kiện theo Luật Dân số 2025 (113/2025/QH15):
-• Lao động nữ: nghỉ 07 tháng khi sinh con.
-• Lao động nam: nghỉ 10 ngày làm việc khi vợ sinh con.
+Khi sinh con thứ hai và đủ điều kiện theo Khi đủ điều kiện sinh con thứ hai theo Luật Dân số 2025 (113/2025/QH15)
+• Lao động nữ: nghỉ 07 tháng khi sinh con thứ hai.
+• Lao động nam: nghỉ 10 ngày làm việc khi vợ sinh con thứ hai.
 
 Nghị định 168 — Điều kiện hưởng chế độ nghỉ thai sản khi sinh con thứ hai:
 • Lao động nữ khi sinh con mà tại thời điểm sinh có một con đẻ còn sống.
@@ -299,7 +299,7 @@ HR/C&B: đảm bảo kê khai đúng, cập nhật nơi đăng ký KCB ban đầ
     body: `Nghị định 188/2025/NĐ-CP thay thế Nghị định 146/2018/NĐ-CP. Khi đi khám, hãy kiểm tra các mục sau.
 • Nơi đăng ký KCB ban đầu và khám trái tuyến.
 • Giấy chuyển tuyến, tái khám.
-• Mức hưởng 80%/100% chi phí KCB theo từng trường hợp.
+• Mức hưởng 80%, 95% hoặc 100% chi phí KCB theo từng trường hợp.
 
 Khi cấp cứu, bạn có thể bổ sung thông tin thẻ và giấy tờ trước khi kết thúc đợt điều trị.`,
   },

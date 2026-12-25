@@ -17,7 +17,7 @@ export const LEGAL_UPDATES: LegalUpdateItem[] = [
     title: "Lương cơ sở 2,53 triệu — trần BHXH 50,6 triệu (đã áp dụng)",
     summary:
       "Nghị định 161/2026/NĐ-CP có hiệu lực từ 01/7/2026. Công cụ tính lương và trang lương cơ bản đã cập nhật.",
-    sourceHint: "Thư viện Pháp Luật",
+    sourceHint: "Cổng Thông tin điện tử Chính phủ",
     documentUrl: "/legal-updates/tang-luong-co-so-2-53-trieu-2026",
   },
   {
@@ -26,7 +26,7 @@ export const LEGAL_UPDATES: LegalUpdateItem[] = [
     title: "Nghị định 168/2026/NĐ-CP — Luật Dân số (đã có hiệu lực)",
     summary:
       "Nghỉ thai sản 7 tháng (nữ), 10 ngày (nam); điều kiện con thứ hai; hỗ trợ sàng lọc 900.000 đồng từ 2027.",
-    sourceHint: "LuatVietnam.vn + tóm tắt HR",
+    sourceHint: "Cổng Thông tin điện tử Chính phủ",
     documentUrl: "/legal-updates/nghi-dinh-168-2026-nd-cp-luat-dan-so",
   },
   {
@@ -35,7 +35,7 @@ export const LEGAL_UPDATES: LegalUpdateItem[] = [
     title: "Nghị định 337/2025 — Hợp đồng lao động điện tử",
     summary:
       "Nền tảng HĐLĐ điện tử vận hành từ 01/7/2026; khuyến khích sử dụng, không bắt buộc chuyển đổi toàn bộ HĐLĐ giấy.",
-    sourceHint: "Thư viện Pháp Luật",
+    sourceHint: "Cổng Thông tin điện tử Chính phủ",
     documentUrl: "/legal-updates/nghi-dinh-337-hop-dong-lao-dong-dien-tu",
   },
   {
@@ -57,13 +57,11 @@ export const LEGAL_UPDATES: LegalUpdateItem[] = [
     documentUrl: "/calculators/che-do-thai-san",
   },
   {
-    id: "tlpl-bhxh-tong-hop-20866",
-    date: "2026-05-08",
-    title: "TLPL — tổng hợp Luật BHXH 2026 & văn bản hướng dẫn",
-    summary:
-      "Đã nhập mục lục đầy đủ liên kết (VBHN 19/2026, Luật 2024, NĐ/TT kèm bài tỷ lệ đóng 2026) vào trang Mục lục PL; có thể đồng bộ FAQ có trích nguồn bằng lệnh import.",
-    sourceHint:
-      "Thư viện Pháp Luật — Pháp luật Doanh nghiệp (bài viết, mang tính tham khảo theo disclaimer trang nguồn).",
+    id: "nguon-phap-luat",
+    date: "2026-12-25",
+    title: "Tra cứu thuế, bảo hiểm và quyền lợi lao động",
+    summary: "Tìm văn bản theo chủ đề, tên hoặc số hiệu và xem tài liệu gốc.",
+    sourceHint: "Cổng Thông tin điện tử Chính phủ",
     documentUrl: "/nguon-phap-luat",
   },
   {

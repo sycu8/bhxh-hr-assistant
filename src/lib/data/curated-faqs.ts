@@ -494,7 +494,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     question: "Tai nạn lao động được BHXH chi trả những gì?",
     answer:
       "Bạn nên kiểm tra riêng phần viện phí và phần trợ cấp sau tai nạn. Hãy giữ bảng kê viện phí để đối chiếu phần BHYT đã thanh toán và phần công ty có trách nhiệm chi trả.\n\nQuyền lợi từ quỹ bảo hiểm tai nạn lao động còn phụ thuộc vào điều kiện hưởng và kết quả giám định mức suy giảm khả năng lao động.",
-    keywords: ["tai nạn", "tnld", "bệnh nghề nghiệp"],
+    keywords: ["tai nạn", "tnld", "quỹ tai nạn lao động"],
     citations: [
       {
         title: "Luật An toàn, vệ sinh lao động",
@@ -519,7 +519,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     question: "Giảm trừ gia cảnh khi tính thuế TNCN cho bản thân và người phụ thuộc là bao nhiêu?",
     answer:
       "Từ kỳ tính thuế 2026, cá nhân cư trú có thu nhập từ tiền lương, tiền công được giảm trừ 15,5 triệu đồng/tháng cho bản thân (186 triệu đồng/năm) và 6,2 triệu đồng/tháng cho mỗi người phụ thuộc đủ điều kiện.\n\nKhoản này làm giảm thu nhập tính thuế. Đăng ký người phụ thuộc không tự tạo quyền lợi BHXH hay cấp thẻ BHYT.",
-    keywords: ["giảm trừ gia cảnh", "người phụ thuộc giảm trừ thuế TNCN", "mức giảm trừ gia cảnh 2026", "giảm trừ bản thân", "người phụ thuộc được giảm bao nhiêu", "15,5 triệu", "6,2 triệu"],
+    keywords: ["giảm trừ gia cảnh", "người phụ thuộc giảm trừ thuế TNCN", "mức giảm trừ gia cảnh 2026", "giảm trừ gia cảnh 2026", "giảm trừ bản thân", "người phụ thuộc được giảm bao nhiêu", "15,5 triệu", "6,2 triệu"],
     relatedSlugs: ["giam-tru-hai-nguoi", "han-dang-ky-npt", "thu-nhap-npt"],
     citations: [cite("tax", "Điều 10"), cite("resolution", "Điều 1 và 2"), cite("registration")],
   },

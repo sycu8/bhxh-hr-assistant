@@ -1,5 +1,6 @@
 "use client";
 
+import { publicSource } from "@/lib/faq/public-source";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
@@ -235,13 +236,13 @@ export function LegalUpdatesList({
                       </p>
                     </div>
                     <Link
-                      href={update.sourceUrl}
+                      href={publicSource(update.sourceUrl) ?? "/nguon-phap-luat"}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center text-sm font-medium text-accent underline-offset-4 hover:underline"
                     >
                       <ExternalLink className="mr-2 h-4 w-4" />
-                      Văn bản gốc
+                      {publicSource(update.sourceUrl) ? "Văn bản gốc" : "Tra cứu theo số hiệu"}
                     </Link>
                   </div>
                 </CardHeader>

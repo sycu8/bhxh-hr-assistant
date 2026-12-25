@@ -1,3 +1,4 @@
+import { publicSource } from "@/lib/faq/public-source";
 import type { SemanticSearch } from "@/lib/vector/faq-semantic";
 import { INSUFFICIENT_SOURCE_MESSAGE } from "@/lib/ai/constants";
 import {
@@ -41,7 +42,7 @@ function faqCitationsToDto(faq: FaqWithCitations): CitationDto[] {
     documentId: c.documentId,
     faqId: faq.id,
     documentChunkId: c.documentChunkId,
-    sourceUrl: c.sourceUrl,
+    sourceUrl: publicSource(c.sourceUrl) ?? null,
     legalArticle: c.legalArticle,
     legalClause: c.legalClause,
   }));
@@ -53,7 +54,7 @@ function curatedCitationsToDto(faq: CuratedFaq): CitationDto[] {
     documentId: null,
     faqId: null,
     documentChunkId: null,
-    sourceUrl: c.sourceUrl,
+    sourceUrl: publicSource(c.sourceUrl) ?? null,
     legalArticle: c.legalArticle ?? null,
     legalClause: c.legalClause ?? null,
   }));
@@ -70,7 +71,7 @@ function syntheticCitationFromChunk(chunk: ChunkWithDocument): CitationDto {
     documentId: chunk.document.id,
     faqId: null,
     documentChunkId: chunk.id,
-    sourceUrl: meta.sourceUrl ?? null,
+    sourceUrl: publicSource(meta.sourceUrl) ?? null,
     legalArticle: meta.legalArticle ?? null,
     legalClause: meta.legalClause ?? null,
   };
@@ -202,6 +203,7 @@ export class AiAnswerService {
 
     for (const faq of faqs) {
       const body = faq.shortAnswer.trim() || faq.detailedAnswer?.trim();
+      if (faq.citations.some(c => c.sourceUrl && !publicSource(c.sourceUrl))) continue;
       const citations = faqCitationsToDto(faq).filter(
         (c) => !/mẫu seed|dữ liệu mẫu MVP/i.test(c.title),
       );

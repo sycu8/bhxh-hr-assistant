@@ -1,3 +1,4 @@
+import { publicSource } from "@/lib/faq/public-source";
 import { describe, expect, it } from "vitest";
 import { CURATED_FAQS, getCuratedFaqBySlug } from "@/lib/data/curated-faqs";
 import { POLICY_FAQS } from "@/lib/data/policy-faqs";
@@ -9,6 +10,13 @@ import { resolveFollowUp, topicOf } from "@/lib/faq/conversation";
 const service = catalogLookup().searchService;
 describe("Tra cứu chính sách", () => {
   it.each([
+    ["bnn", "benh-nghe-nghiep"],
+    ["gtgc 2025", "quyet-toan-thue-2025"],
+    ["uy quyen dang ky npt", "uy-quyen-dang-ky-npt"],
+    ["che do tu nguyen", "bhxh-tu-nguyen-quyen-loi"],
+    ["han the bhyt tre em", "han-the-bhyt-tre-em"],
+    ["han nop bhtn", "han-nop-bhtn"],
+    ["nghi ngang thu viec", "nghi-thu-viec"],
     ["gtgc 2026", "nguoi-phu-thuoc-giam-tru"],
     ["giảm trừ gia cảnh 1 người phụ thuộc", "giam-tru-mot-nguoi"],
     ["gtgc 2 npt", "giam-tru-hai-nguoi"],
@@ -51,7 +59,10 @@ describe("Tra cứu chính sách", () => {
       ...CURATED_LEGAL_UPDATES,
       ...Object.values(sources),
     ].map((c) => c.sourceUrl);
+    expect(publicSource("https://thuvienphapluat.vn/van-ban/Thue/")).toBeUndefined();
+    expect(publicSource("https://molisa.gov.vn/")).toBeUndefined();
     for (const url of urls) {
+      expect(publicSource(url)).toBe(url);
       expect(url).not.toMatch(/thuvienphapluat\.vn|molisa\.gov\.vn|tim-van-ban\.html/);
     }
   });

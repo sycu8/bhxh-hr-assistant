@@ -15,6 +15,10 @@ const safety = "An toàn lao động";
 const other = "Quản lý và nhóm đặc thù";
 
 export const sources = {
+  salaryTax: source(tax, "Luật Thuế thu nhập cá nhân 109/2025/QH15", documentUrl(216495), "Điều 8–10, lương, biểu thuế và giảm trừ"),
+  settlement: source(tax, "Quyết toán thuế tiền lương năm 2025", government + "huong-dan-quyet-toan-thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-tien-luong-tien-cong-119260306092819051.htm", "So sánh mức giảm trừ kỳ 2025 và 2026"),
+  firstRegistration: source(tax, "Đăng ký thuế lần đầu cho người phụ thuộc", government + "huong-dan-thu-tuc-dang-ky-thue-lan-dau-doi-voi-nguoi-nop-thue-la-ca-nhan-nguoi-phu-thuoc-1192605131808049.htm", "Ủy quyền đăng ký thuế qua công ty"),
+  accidentFund: source(safety, "Quỹ bảo hiểm tai nạn lao động · 05/VBHN-BNV", documentUrl(216885), "Mức đóng vào quỹ bảo hiểm TNLĐ, bệnh nghề nghiệp"),
   tax: source(tax, "Luật Thuế thu nhập cá nhân · 192/VBHN-VPQH", files + "12/192-vbhn-vpqh.signed.pdf", "Thuế TNCN, biểu thuế lũy tiến, giảm trừ gia cảnh"),
   resolution: source(tax, "Nghị quyết 110/2025/UBTVQH15", "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/11/nq110cuaubtvqh.pdf", "Mức giảm trừ từ kỳ tính thuế 2026"),
   family: source(tax, "Nghị định 253/2026/NĐ-CP", documentUrl(218684), "Đăng ký người phụ thuộc, quyết toán thuế"),
