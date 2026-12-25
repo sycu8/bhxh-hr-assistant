@@ -1,75 +1,46 @@
-import {
-  CURATED_FAQS,
-  type CuratedFaq,
-} from "@/lib/data/curated-faqs";
+import { CURATED_FAQS, type CuratedFaq } from "@/lib/data/curated-faqs";
+import { relevance, searchFields, searchQuery } from "./search-text";
 
-function tokenize(text: string): string[] {
-  return text
-    .toLocaleLowerCase("vi-VN")
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((w) => w.length > 1);
+function fieldsFor(faq: CuratedFaq) {
+  return searchFields(faq.question, faq.answer, [
+    ...faq.keywords,
+    faq.categorySlug,
+  ]);
 }
 
-export function scoreCuratedFaqMatch(question: string, faq: CuratedFaq): number {
-  const q = question.toLocaleLowerCase("vi-VN").trim();
-  const hay = [
-    faq.question,
-    faq.answer,
-    faq.keywords.join(" "),
-  ]
-    .join(" ")
-    .toLocaleLowerCase("vi-VN");
+const index = CURATED_FAQS.map((faq) => ({ faq, fields: fieldsFor(faq) }));
 
-  if (hay.includes(q) || q.includes(faq.question.toLocaleLowerCase("vi-VN"))) {
-    return 1;
-  }
+function rank(
+  query: ReturnType<typeof searchQuery>,
+  faq: CuratedFaq,
+  fields: ReturnType<typeof fieldsFor>,
+) {
+  const score = relevance(query, fields);
+  // Prefer complete answers over incomplete imports unless the title is exact.
+  return score < 1 && faq.answer.trimEnd().endsWith("…") ? score * 0.82 : score;
+}
 
-  const words = tokenize(q);
-  if (words.length === 0) return 0;
-
-  let hit = 0;
-  for (const word of words) {
-    if (hay.includes(word)) hit += 1;
-  }
-
-  const keywordBonus = faq.keywords.some((k) =>
-    q.includes(k.toLocaleLowerCase("vi-VN")),
-  )
-    ? 0.15
-    : 0;
-
-  return Math.min(1, hit / words.length + keywordBonus);
+export function scoreCuratedFaqMatch(question: string, faq: CuratedFaq) {
+  return rank(searchQuery(question), faq, fieldsFor(faq));
 }
 
 export function searchCuratedFaqs(params: {
   query: string;
   categorySlug?: string;
   take?: number;
-}): Array<{ faq: CuratedFaq; score: number }> {
-  const take = params.take ?? 8;
-  const pool = params.categorySlug
-    ? CURATED_FAQS.filter((f) => f.categorySlug === params.categorySlug)
-    : CURATED_FAQS;
-
-  return pool
-    .map((faq) => ({ faq, score: scoreCuratedFaqMatch(params.query, faq) }))
-    .filter((row) => row.score >= 0.28)
+}) {
+  const query = searchQuery(params.query);
+  return index
+    .filter(
+      ({ faq }) =>
+        faq.citations.length &&
+        (!params.categorySlug || faq.categorySlug === params.categorySlug),
+    )
+    .map(({ faq, fields }) => ({
+      faq,
+      score: rank(query, faq, fields),
+    }))
+    .filter((row) => row.score >= 0.42)
     .sort((a, b) => b.score - a.score)
-    .slice(0, take);
-}
-
-/** Chỉ dùng FAQ curated khi điểm khớp đủ cao so với câu hỏi. */
-export function isStrongCuratedMatch(
-  question: string,
-  faq: CuratedFaq,
-  score: number,
-): boolean {
-  if (score < 0.28) return false;
-  if (score >= 0.48) return true;
-  const q = question.toLocaleLowerCase("vi-VN").trim();
-  const fq = faq.question.toLocaleLowerCase("vi-VN");
-  if (q.length >= 12 && (fq.includes(q) || q.includes(fq.slice(0, Math.min(24, fq.length))))) {
-    return true;
-  }
-  return score >= 0.36;
+    .slice(0, params.take ?? 8);
 }

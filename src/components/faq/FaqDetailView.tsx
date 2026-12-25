@@ -31,14 +31,18 @@ function Section({
 }
 
 export function FaqDetailView({ faq, topicTitle }: Props) {
-  const sourceLabel = faq.sourceLabel ?? "HR_APPROVED";
+  const excerpt = faq.answer.trimEnd().endsWith("…");
+  const sourceLabel =
+    faq.sourceLabel ?? (excerpt ? "REFERENCE_ARTICLE" : "HR_APPROVED");
   const related = faq.relatedSlugs ?? [];
 
   return (
     <article className="w-full min-w-0 space-y-8 break-words">
       <header className="space-y-3">
         <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary">FAQ đã soạn sẵn</Badge>
+          <Badge variant="secondary">
+            {excerpt ? "Trích đoạn" : "Hỏi đáp"}
+          </Badge>
           <Badge variant="outline">{SOURCE_LABEL_COPY[sourceLabel]}</Badge>
           {topicTitle ? <Badge variant="outline">{topicTitle}</Badge> : null}
         </div>
@@ -49,9 +53,24 @@ export function FaqDetailView({ faq, topicTitle }: Props) {
 
       <Card className="border-sky-100 bg-sky-50/60 shadow-sm">
         <CardHeader className="pb-2">
-          <CardTitle className="text-base text-sky-950">Trả lời ngắn</CardTitle>
+          <CardTitle className="text-base text-sky-950">
+            {excerpt ? "Trích từ bài viết" : "Trả lời ngắn"}
+          </CardTitle>
         </CardHeader>
         <CardContent>
+          {excerpt && faq.citations[0] && (
+            <p className="mb-3 text-sm">
+              Đoạn trích này chưa đầy đủ.{" "}
+              <a
+                href={faq.citations[0].sourceUrl}
+                className="font-medium text-accent underline"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Đọc bài gốc để xem toàn bộ điều kiện
+              </a>
+            </p>
+          )}
           <FormattedAnswerText text={faq.answer} className="text-sky-950" />
         </CardContent>
       </Card>
@@ -134,11 +153,11 @@ export function FaqDetailView({ faq, topicTitle }: Props) {
               const relatedFaq = getCuratedFaqBySlug(slug);
               const label = relatedFaq?.question ?? slug;
               return (
-              <li key={slug}>
-                <Button asChild variant="outline" size="sm">
-                  <Link href={`/hoi-dap/${slug}`}>{label}</Link>
-                </Button>
-              </li>
+                <li key={slug}>
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={`/hoi-dap/${slug}`}>{label}</Link>
+                  </Button>
+                </li>
               );
             })}
           </ul>

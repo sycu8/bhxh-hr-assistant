@@ -1,10 +1,15 @@
-/**
- * Phát hiện câu hỏi có khả năng phụ thuộc hồ sơ cá nhân / cần HR xác minh.
- * MVP: từ khóa đơn giản — có thể mở rộng bằng classifier sau.
- */
+import { foldText } from "@/lib/faq/search-text";
+
 const SENSITIVE_PATTERNS =
-  /\b(cccd|cmnd|mst|mã\s*số\s*thuế|lương\s*của\s*tôi|hợp\s*đồng\s*của\s*tôi|stk|số\s*tài\s*khoản|định\s*danh)\b/i;
+  /\b(cccd|cmnd|mst|ma so thue|luong cua toi|hop dong cua toi|stk|so tai khoan|dinh danh|\d{9,})\b/;
 
 export function questionLikelyNeedsHrContext(question: string): boolean {
-  return SENSITIVE_PATTERNS.test(question.trim());
+  return (
+    SENSITIVE_PATTERNS.test(foldText(question)) ||
+    containsPrivateValue(question)
+  );
+}
+
+export function containsPrivateValue(question: string) {
+  return /(?:\d[.-]?){9,}|\S+@\S+\.\S+/.test(question);
 }

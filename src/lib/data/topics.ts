@@ -42,7 +42,7 @@ export const TOPICS: TopicItem[] = [
     slug: "thai-san",
     title: "Thai sản",
     description:
-      "Nghỉ 7 tháng (nữ), chính sách FPT, trợ cấp BHXH và hồ sơ với HR.",
+      "Thời gian nghỉ sinh, trợ cấp BHXH và chính sách riêng của FPT.",
     icon: Baby,
   },
   {

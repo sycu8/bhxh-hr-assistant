@@ -1,3 +1,2 @@
-/** Khi không có nguồn đã duyệt trong knowledge base */
 export const INSUFFICIENT_SOURCE_MESSAGE =
-  "Hiện chưa có đủ căn cứ trong kho dữ liệu để trả lời chính xác. Vui lòng liên hệ HR/C&B.";
+  "Mình chưa tìm thấy câu trả lời sát với tình huống của bạn. Bạn thử nêu rõ loại bảo hiểm và điều cần biết nhé. Ví dụ, “Nghỉ việc rồi, thẻ BHYT còn dùng được không?”";

@@ -63,7 +63,7 @@ test.describe("Major capability scenarios (E2E layer)", () => {
       await expect(page.getByText(/BHXH, BHYT, BHTN/i).first()).toBeVisible({
         timeout: 15_000,
       });
-      await expect(page.getByText(/Tin cậy cao|Cần đối chiếu|Cần HR/i).first()).toBeVisible();
+      await expect(page.getByText(/Khớp với câu hỏi|Cần đối chiếu|Cần HR/i).first()).toBeVisible();
       await expect(page.locator("body")).not.toContainText("Application error");
     });
   });

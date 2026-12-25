@@ -18,14 +18,21 @@ const ND_274_2025_TLPL =
   "https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-274-2025-ND-CP-huong-dan-Luat-Bao-hiem-xa-hoi-cham-tron-dong-bao-hiem-xa-hoi-653507.aspx";
 const TY_LE_DONG_2026_TLPL =
   "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/ty-le-dong-bhxh-2026-cua-tat-ca-cac-doi-tuong-chi-tiet-18586.html";
-const MOLISA =
-  "https://molisa.gov.vn";
+export const BHTN_SOURCE = {
+  title: "Luật Việc làm 2025 – Điều kiện và mức hưởng trợ cấp thất nghiệp",
+  sourceUrl:
+    "https://xaydungchinhsach.chinhphu.vn/quy-dinh-dieu-kien-va-muc-huong-tro-cap-that-nghiep-119250807095034717.htm",
+  legalArticle: "Điều 38 và 39",
+};
+export const BHTN_CONDITIONS =
+  "Bạn có thể nhận trợ cấp nếu nghỉ việc đúng luật, chưa đủ điều kiện hưởng lương hưu và đáp ứng các điều kiện về thời gian đóng, hồ sơ và tình trạng việc làm.\n\nThông thường, bạn cần đóng BHTN ít nhất 12 tháng trong 24 tháng trước khi nghỉ. Với hợp đồng từ đủ 1 tháng đến dưới 12 tháng, khoảng xét là 36 tháng.\n\nBạn cần nộp đủ hồ sơ trong 3 tháng kể từ khi nghỉ và không thuộc trường hợp bị loại trừ trong 10 ngày làm việc kể từ khi nộp, chẳng hạn đã có việc mới thuộc diện đóng BHXH bắt buộc.";
 
 export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
   {
     slug: "official-bhyt-ty-le-dong-2026",
     categorySlug: "bhyt",
-    question: "Tỷ lệ đóng BHYT của người lao động và doanh nghiệp năm 2026 là bao nhiêu?",
+    question:
+      "Tỷ lệ đóng BHYT của người lao động và doanh nghiệp năm 2026 là bao nhiêu?",
     answer:
       "Theo các bảng tổng hợp tỷ lệ đóng hiện hành, người lao động đóng 1,5% và người sử dụng lao động đóng 3% trên tiền lương làm căn cứ đóng BHYT (trong gói BHXH/BHYT/BHTN). Mức cụ thể phải đối chiếu văn bản hướng dẫn tại thời điểm trích nộp.",
     keywords: ["tỷ lệ", "đóng", "bhyt", "1.5%", "3%", "2026"],
@@ -100,14 +107,23 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
   {
     slug: "official-bhyt-thoi-gian-lien-tuc",
     categorySlug: "bhyt",
-    question: "Tham gia BHYT bao lâu thì được hưởng 100% chi phí khám chữa bệnh?",
+    question:
+      "Tham gia BHYT bao lâu thì được hưởng 100% chi phí khám chữa bệnh?",
     answer:
-      "Người lao động tham gia BHYT đủ 12 tháng liên tục trở lên (trong các trường hợp quy định) được hưởng mức chi trả cao hơn so với tham gia chưa đủ thời gian. Nếu gián đoạn đóng, thời gian liên tục tính lại theo quy định tại Luật BHYT và Nghị định 146/2018 — HR/C&B nên đối chiếu lịch sử đóng trên sổ/thẻ.",
-    keywords: ["12 tháng", "liên tục", "100%", "gián đoạn"],
+      "Đủ 5 năm tham gia BHYT liên tục mới là một trong các điều kiện. Bạn cần kiểm tra thêm số tiền cùng chi trả trong năm có vượt 6 lần mức tham chiếu hay chưa và lần khám có thuộc trường hợp được tính hay không.\n\nMức hưởng 100% chỉ áp dụng trong phạm vi BHYT chi trả khi bạn đáp ứng đủ điều kiện.",
+    keywords: ["5 năm", "liên tục", "100%", "gián đoạn"],
     sourceLabel: "OFFICIAL_LAW",
     citations: [
-      { title: "Luật BHYT — TLPL", sourceUrl: LUAT_BHYT_TLPL, legalArticle: "Điều 30" },
-      { title: "Nghị định 146/2018/NĐ-CP", sourceUrl: ND_146_2018_TLPL },
+      {
+        title: "BHXH Việt Nam – Quyền lợi khi tham gia BHYT 5 năm liên tục",
+        sourceUrl:
+          "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=27248&OtItem=date",
+      },
+      {
+        title: "Chính phủ – Điều kiện về số tiền cùng chi trả",
+        sourceUrl:
+          "https://xaydungchinhsach.chinhphu.vn/kien-nghi-bo-sung-chinh-sach-uu-dai-voi-nguoi-tham-gia-bhyt-lien-tuc-trong-thoi-gian-dai-11926101509191112.htm",
+      },
     ],
   },
   {
@@ -115,12 +131,15 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     categorySlug: "bhyt",
     question: "Nghỉ việc rồi thẻ BHYT còn dùng được không?",
     answer:
-      "Thẻ BHYT ghi thời hạn sử dụng đến ngày cụ thể. Trong thời hạn còn hiệu lực, người tham gia vẫn được quyền KCB theo BHYT dù đã chấm dứt HĐLĐ, trừ khi thẻ hết hạn hoặc bị thu hồi theo quy định. Sau khi nghỉ việc, nếu không tiếp tục đóng (tự nguyện/hộ gia đình), thẻ sẽ không được gia hạn.",
+      "Bạn vẫn có thể dùng thẻ nếu thẻ còn giá trị tại ngày đi khám. Hãy kiểm tra thời hạn thực tế sau khi công ty báo giảm, vì ngày nghỉ việc và ngày thẻ hết hạn có thể khác nhau.\n\nNếu sắp hết hạn, bạn nên kiểm tra mình sẽ tiếp tục tham gia BHYT theo nhóm nào để tránh bị gián đoạn.",
     keywords: ["nghỉ việc", "hết hạn", "thẻ còn hiệu lực"],
     sourceLabel: "OFFICIAL_LAW",
     citations: [
-      { title: "Luật BHYT — TLPL", sourceUrl: LUAT_BHYT_TLPL },
-      { title: "Lĩnh vực BHYT — BHXH Việt Nam", sourceUrl: BHXH_BHYT_PORTAL },
+      {
+        title: "BHXH Việt Nam – Thời hạn thẻ BHYT sau khi nghỉ việc",
+        sourceUrl:
+          "https://chinhsachonline.chinhphu.vn/the-bhyt-co-con-gia-tri-su-dung-sau-khi-nghi-viec-22841.htm",
+      },
     ],
   },
   {
@@ -132,7 +151,11 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     keywords: ["hộ gia đình", "mua bhyt", "thành viên"],
     sourceLabel: "OFFICIAL_LAW",
     citations: [
-      { title: "Luật BHYT — TLPL", sourceUrl: LUAT_BHYT_TLPL, legalArticle: "Điều 12" },
+      {
+        title: "Luật BHYT — TLPL",
+        sourceUrl: LUAT_BHYT_TLPL,
+        legalArticle: "Điều 12",
+      },
     ],
   },
   {
@@ -157,22 +180,22 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     categorySlug: "bhyt",
     question: "Tháng nghỉ không lương từ 14 ngày có phải đóng BHYT không?",
     answer:
-      "Khi người lao động không hưởng lương từ 14 ngày làm việc trở lên trong tháng, thông thường không phải đóng BHXH/BHYT/BHTN tháng đó (trừ ngoại lệ theo văn bản hướng dẫn). Nghỉ ốm, thai sản hoặc các chế độ hưởng lương/chế độ BHXH khác có quy tắc riêng — cần HR đối chiếu.",
+      "Nếu nghỉ không lương vì việc riêng từ 14 ngày làm việc trong tháng, bạn nên hỏi nhân sự công ty còn đóng BHYT cho bạn đến ngày nào. Trong thời gian nghỉ, bạn có thể tự đóng để duy trì quyền lợi khám chữa bệnh.\n\nNếu bạn nghỉ ốm hoặc thai sản, hãy kiểm tra theo chế độ tương ứng.",
     keywords: ["nghỉ không lương", "14 ngày", "đóng bhyt"],
     sourceLabel: "OFFICIAL_LAW",
     citations: [
       {
-        title: "Luật BHXH 2024 — TLPL",
+        title: "Chính phủ – Duy trì BHYT khi nghỉ không lương",
         sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
+          "https://xaydungchinhsach.chinhphu.vn/nguoi-lao-dong-can-lam-gi-de-dam-bao-quyen-loi-bhxh-bhyt-khi-nghi-khong-luong-tu-14-ngay-tro-len-thang-119260618151455863.htm",
       },
-      { title: "Tỷ lệ đóng BHXH 2026 — TLPL", sourceUrl: TY_LE_DONG_2026_TLPL },
     ],
   },
   {
     slug: "official-bhtn-ty-le-dong",
     categorySlug: "bhtn",
-    question: "Tỷ lệ đóng BHTN của người lao động và doanh nghiệp là bao nhiêu?",
+    question:
+      "Tỷ lệ đóng BHTN của người lao động và doanh nghiệp là bao nhiêu?",
     answer:
       "Theo bảng tỷ lệ đóng hiện hành, người lao động đóng 1% và người sử dụng lao động đóng 1% trên tiền lương làm căn cứ đóng BHTN. Mức đóng gộp với BHXH/BHYT trên cùng căn cứ lương do HR kê khai hàng tháng.",
     keywords: ["tỷ lệ", "đóng", "bhtn", "1%"],
@@ -186,53 +209,54 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     slug: "official-bhtn-dieu-kien-huong",
     categorySlug: "bhtn",
     question: "Điều kiện hưởng trợ cấp thất nghiệp theo Luật Việc làm?",
-    answer:
-      "Cần: (1) chấm dứt hợp đồng lao động/trái với hợp đồng xác định thời hạn; (2) đã đóng BHTN từ đủ 12 tháng trở lên trong 24 tháng trước khi chấm dứt; (3) đã nộp hồ sơ hưởng trợ cấp tại trung tâm dịch vụ việc làm trong 03 tháng kể từ ngày chấm dứt; (4) chưa có lương hưu hoặc trợ cấp mất việc làm.",
+    answer: BHTN_CONDITIONS,
     keywords: ["điều kiện", "12 tháng", "24 tháng", "3 tháng", "hồ sơ"],
     sourceLabel: "OFFICIAL_LAW",
-    eligibility:
-      "Đóng BHTN ≥12 tháng trong 24 tháng trước nghỉ; nộp hồ sơ trong 3 tháng.",
-    citations: [
-      {
-        title: "Luật Việc làm 2013 — TLPL",
-        sourceUrl: LUAT_VIEC_LAM_TLPL,
-        legalArticle: "Điều 52",
-      },
-      {
-        title: "Nghị định 28/2015/NĐ-CP — BHTN",
-        sourceUrl: ND_28_2015_BHTN_TLPL,
-      },
-    ],
+    citations: [BHTN_SOURCE],
   },
   {
     slug: "official-bhtn-muc-tro-cap",
     categorySlug: "bhtn",
     question: "Mức trợ cấp thất nghiệp tính như thế nào?",
     answer:
-      "Mức trợ cấp thất nghiệp hàng tháng bằng 60% mức bình quân tiền lương tháng đóng BHTN của 06 tháng liền kề trước khi thất nghiệp, nhưng không vượt trần do Chính phủ quy định. Thời gian hưởng phụ thuộc số tháng đã đóng BHTN (tối đa 12 tháng với đủ 12–36 tháng đóng, có thể lên 18 tháng nếu đóng trên 36 tháng).",
-    keywords: ["mức trợ cấp", "60%", "bình quân", "6 tháng"],
-    sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Luật Việc làm — TLPL",
-        sourceUrl: LUAT_VIEC_LAM_TLPL,
-        legalArticle: "Điều 53",
-      },
-      { title: "Nghị định 28/2015/NĐ-CP", sourceUrl: ND_28_2015_BHTN_TLPL },
+      "Mỗi tháng, bạn được hưởng 60% mức lương bình quân của 6 tháng đóng BHTN gần nhất trước khi nghỉ. Mức trợ cấp tối đa bằng 5 lần lương tối thiểu vùng áp dụng trong tháng cuối bạn đóng BHTN.\n\nNếu đã đóng từ 12 đến 36 tháng, bạn được hưởng 3 tháng trợ cấp. Sau đó, cứ đóng thêm đủ 12 tháng, bạn được hưởng thêm 1 tháng, tối đa 12 tháng.",
+    keywords: [
+      "bao nhiêu tiền",
+      "mấy tháng",
+      "bao lâu",
+      "cách tính",
+      "mức trợ cấp",
+      "60%",
+      "bình quân",
+      "6 tháng",
     ],
+    sourceLabel: "OFFICIAL_LAW",
+    citations: [BHTN_SOURCE],
   },
   {
     slug: "official-bhtn-ho-so",
     categorySlug: "bhtn",
     question: "Hồ sơ hưởng trợ cấp thất nghiệp gồm những gì?",
     answer:
-      "Hồ sơ gồm: đơn đề nghị; bản sao HĐLĐ/chứng nhận chấm dứt HĐLĐ; sổ BHXH hoặc xác nhận thời gian đóng BHTN; CMND/CCCD; và giấy tờ khác theo hướng dẫn của Sở LĐ-TB&XH. Nộp tại trung tâm dịch vụ việc làm nơi cư trú.",
-    keywords: ["hồ sơ", "đơn", "sổ bhxh", "chấm dứt hđlđ"],
+      "Nếu nộp trực tiếp, bạn chuẩn bị đơn theo Mẫu số 10, giấy tờ xác nhận chấm dứt việc làm và sổ BHXH. Với hợp đồng từ đủ 1 tháng đến dưới 12 tháng, hãy dùng bản chính hoặc bản sao có chứng thực của hợp đồng đó.\n\nBạn có thể nộp tại tổ chức dịch vụ việc làm công nơi muốn nhận trợ cấp. Nếu nộp qua Cổng Dịch vụ công Quốc gia, hãy đính kèm bản chụp hoặc bản điện tử của giấy tờ xác nhận nghỉ việc.",
+    keywords: [
+      "giấy tờ",
+      "nộp ở đâu",
+      "thủ tục",
+      "làm hồ sơ",
+      "hồ sơ",
+      "đơn",
+      "sổ bhxh",
+      "chấm dứt hđlđ",
+    ],
     sourceLabel: "OFFICIAL_LAW",
-    requiredDocs: "Đơn, HĐLĐ/chứng nhận nghỉ, sổ BHXH, CCCD.",
     citations: [
-      { title: "Nghị định 28/2015/NĐ-CP", sourceUrl: ND_28_2015_BHTN_TLPL },
-      { title: "Bộ LĐ-TB&XH", sourceUrl: MOLISA },
+      {
+        title: "Nghị định 374/2025/NĐ-CP",
+        sourceUrl:
+          "https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/27/374signed-1769487531624346303243.pdf#page=16",
+        legalArticle: "Điều 14",
+      },
     ],
   },
   {
@@ -240,16 +264,10 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     categorySlug: "bhtn",
     question: "Trường hợp nào không được hưởng trợ cấp thất nghiệp?",
     answer:
-      "Không hưởng khi: tự ý nghỉ việc không đúng luật; đang hưởng lương hưu; nhận trợ cấp mất việc làm từ quỹ khác; có lương từ HĐLĐ mới; từ chối việc làm phù hợp do trung tâm việc làm giới thiệu (sau lần thứ hai); không đến báo cáo định kỳ theo quy định.",
+      "Bạn không đủ điều kiện nếu đơn phương nghỉ việc trái luật hoặc đã đủ điều kiện hưởng lương hưu khi nghỉ. Việc đóng chưa đủ thời gian hoặc nộp hồ sơ quá hạn cũng có thể khiến bạn không được hưởng.\n\nTrong 10 ngày làm việc kể từ khi nộp hồ sơ, bạn còn phải đáp ứng các điều kiện tại Điều 38, chẳng hạn chưa có việc làm mới thuộc diện tham gia BHXH bắt buộc.",
     keywords: ["không được hưởng", "tự nghỉ", "từ chối việc"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Luật Việc làm — TLPL",
-        sourceUrl: LUAT_VIEC_LAM_TLPL,
-        legalArticle: "Điều 52, 54",
-      },
-    ],
+    citations: [BHTN_SOURCE],
   },
   {
     slug: "official-bhtn-hoc-nghe",
@@ -276,7 +294,8 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
       "Nghị định 274/2025/NĐ-CP (hướng dẫn Luật BHXH) quy định xử lý chậm đóng, trốn đóng BHXH bắt buộc và BHTN, khiếu nại và trách nhiệm của người sử dụng lao động. HR/C&B cần trích nộp đúng hạn để NLĐ không bị gián đoạn quyền lợi khi nghỉ việc.",
     keywords: ["chậm đóng", "trốn đóng", "phạt", "274/2025"],
     sourceLabel: "OFFICIAL_LAW",
-    hrEscalation: "Liên hệ phòng C&B nếu phát hiện thiếu tháng đóng BHTN trên sổ.",
+    hrEscalation:
+      "Liên hệ phòng C&B nếu phát hiện thiếu tháng đóng BHTN trên sổ.",
     citations: [
       { title: "Nghị định 274/2025/NĐ-CP — TLPL", sourceUrl: ND_274_2025_TLPL },
     ],
@@ -286,38 +305,36 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     categorySlug: "bhtn",
     question: "Bị sa thải và tự nghỉ việc có cùng quyền lợi BHTN không?",
     answer:
-      "Trợ cấp thất nghiệp chỉ áp dụng khi chấm dứt HĐLĐ thuộc các trường hợp luật cho phép (ví dụ hết hạn HĐLĐ, thỏa thuận, sa thải trái pháp luật được công nhận…). Tự ý bỏ việc không đúng quy trình thường không đủ điều kiện. Cần đọc kỹ lý do chấm dứt trên quyết định/thỏa thuận.",
+      "Bạn vẫn có thể được xét hưởng trợ cấp nếu tự nghỉ đúng luật hoặc bị sa thải. Hãy kiểm tra lý do và ngày chấm dứt hợp đồng trên giấy tờ của công ty.\n\nNếu bạn đơn phương chấm dứt hợp đồng trái luật thì không đủ điều kiện. Các trường hợp khác vẫn cần đáp ứng yêu cầu về thời gian đóng, hạn nộp và tình trạng việc làm.",
     keywords: ["sa thải", "tự nghỉ", "chấm dứt hđlđ"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Luật Việc làm — TLPL",
-        sourceUrl: LUAT_VIEC_LAM_TLPL,
-        legalArticle: "Điều 52",
-      },
-      { title: "Bộ LĐ-TB&XH", sourceUrl: MOLISA },
-    ],
+    citations: [BHTN_SOURCE],
   },
   {
     slug: "official-bhtn-bao-cao-dinh-ky",
     categorySlug: "bhtn",
     question: "Trong thời gian hưởng trợ cấp thất nghiệp phải làm gì định kỳ?",
     answer:
-      "Người lao động phải đến trung tâm dịch vụ việc làm báo cáo việc tìm việc làm theo lịch (thường 3 tháng/lần). Không báo cáo đúng hạn có thể bị tạm dừng hoặc chấm dứt hưởng trợ cấp theo Luật Việc làm.",
-    keywords: ["báo cáo", "tìm việc", "3 tháng", "trung tâm việc làm"],
+      "Mỗi tháng, bạn cần thông báo tình hình tìm việc cho tổ chức dịch vụ việc làm công nơi mình đang nhận trợ cấp. Bạn nên lưu lịch hẹn ngay khi nhận quyết định để tránh bị tạm dừng chi trả.",
+    keywords: ["báo cáo", "tìm việc", "hằng tháng", "trung tâm việc làm"],
     sourceLabel: "OFFICIAL_LAW",
     citations: [
       {
-        title: "Luật Việc làm — TLPL",
-        sourceUrl: LUAT_VIEC_LAM_TLPL,
-        legalArticle: "Điều 54",
+        title: "Luật Việc làm 2025",
+        sourceUrl:
+          "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/74qh15.signed.pdf#page=19",
+        legalArticle: "Điều 40 và 41",
       },
     ],
   },
 ];
 
 export function countOfficialBhytBhtnFaqs() {
-  const bhyt = OFFICIAL_BHYT_BHTN_FAQS.filter((f) => f.categorySlug === "bhyt").length;
-  const bhtn = OFFICIAL_BHYT_BHTN_FAQS.filter((f) => f.categorySlug === "bhtn").length;
+  const bhyt = OFFICIAL_BHYT_BHTN_FAQS.filter(
+    (f) => f.categorySlug === "bhyt",
+  ).length;
+  const bhtn = OFFICIAL_BHYT_BHTN_FAQS.filter(
+    (f) => f.categorySlug === "bhtn",
+  ).length;
   return { bhyt, bhtn, total: OFFICIAL_BHYT_BHTN_FAQS.length };
 }

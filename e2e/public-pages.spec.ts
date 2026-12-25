@@ -6,7 +6,7 @@ const hasDb = Boolean(process.env.DATABASE_URL);
 
 for (const spec of PUBLIC_ROUTE_SPECS) {
   test(`page ${spec.path} renders without error`, async ({ page }) => {
-    test.skip(spec.requiresDb && !hasDb, "DATABASE_URL not set");
+    test.skip(Boolean(spec.requiresDb) && !hasDb, "DATABASE_URL not set");
 
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));

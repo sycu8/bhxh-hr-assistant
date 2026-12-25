@@ -107,7 +107,7 @@ describe("AiAnswerService", () => {
     expect(card.confidenceLevel).toBe("HIGH");
   });
 
-  it("sets needsHrReview when confidence is MEDIUM or LOW", async () => {
+  it("does not present a weak unrelated document as evidence", async () => {
     const faq = mockFaq({
       question: "Chế độ XYZ rất đặc thù",
       shortAnswer: "Trả lời mẫu.",
@@ -155,8 +155,9 @@ describe("AiAnswerService", () => {
     const { card } = await svc.ask({
       question: "qwzxplmn mocktest scenario alpha beta gamma",
     });
-    expect(card.citations.length).toBeGreaterThan(0);
-    expect(["MEDIUM", "LOW"]).toContain(card.confidenceLevel);
+    expect(card.citations).toHaveLength(0);
+    expect(card.shortAnswer).toBe(INSUFFICIENT_SOURCE_MESSAGE);
+    expect(card.confidenceLevel).toBe("LOW");
     expect(card.needsHrReview).toBe(true);
   });
 

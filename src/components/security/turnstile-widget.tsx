@@ -130,6 +130,7 @@ export const TurnstileWidget = forwardRef<
       })
       .catch(() => {
         if (!cancelled) {
+          onErrorRef.current?.();
           setLoadError("Không tải được xác minh Turnstile.");
         }
       });
