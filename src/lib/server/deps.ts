@@ -1,3 +1,4 @@
+import { catalogLookup } from "@/lib/faq/catalog-lookup";
 import { isDatabaseConfigured } from "@/lib/db/database-configured";
 import { getPg } from "@/lib/db/pg";
 import { DocumentChunkRepository } from "@/lib/repositories/document-chunk.repository";
@@ -37,14 +38,5 @@ export function getServerDeps() {
 /** Public lookup remains usable with the bundled, cited catalog on a standalone site. */
 export function publicLookup() {
   if (isDatabaseConfigured()) return getServerDeps();
-  const aiAnswerService = new AiAnswerService(
-    { searchApproved: async () => [] },
-    { findByIds: async () => [], listApprovedForRetrieval: async () => [] },
-    { search: async () => [] },
-  );
-  return {
-    aiAnswerService,
-    searchService: new SearchService(aiAnswerService),
-    questionLogRepo: null,
-  };
+  return catalogLookup();
 }
