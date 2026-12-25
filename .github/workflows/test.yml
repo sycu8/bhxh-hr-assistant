@@ -28,11 +28,13 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Vitest
-        run: pnpm test
+      # Five HTTP regression tests run against the candidate build in the e2e job.
+      - name: Vitest (isolated)
+        run: pnpm exec vitest run --exclude tests/uat-realistic-scenarios.test.ts
 
   e2e:
-    runs-on: ubuntu-latest
+    # Chromium dependencies for the pinned Playwright version.
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16-alpine
@@ -73,9 +75,18 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/vn_insurance_fti_qa?schema=public
 
-      - name: Playwright E2E
-        run: pnpm test:e2e --project=chromium
+      - name: Build candidate, run HTTP regressions and Playwright
+        run: |
+          node scripts/prepare-e2e-build.mjs
+          node scripts/start-e2e-server.mjs &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --retry 20 --retry-delay 1 --retry-connrefused "$UAT_BASE_URL/login" -o /dev/null
+          pnpm exec vitest run tests/uat-realistic-scenarios.test.ts
+          pnpm test:e2e --project=chromium
         env:
+          UAT_BASE_URL: http://127.0.0.1:3199
+          PLAYWRIGHT_SKIP_WEBSERVER: "1"
           DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/vn_insurance_fti_qa?schema=public
 
       - name: Upload E2E report

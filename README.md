@@ -24,6 +24,8 @@ Repository: [github.com/sycu8/bhxh-hr-assistant](https://github.com/sycu8/bhxh-h
 - Khi chưa cấu hình PostgreSQL, hai API vẫn dùng được bộ câu hỏi có nguồn đi kèm ứng dụng. Không cần dịch vụ AI, biến môi trường, migration hay Cloudflare binding mới. Cấu hình cron giữ nguyên.
 - Kiểm tra hồi quy bằng `pnpm test`, gồm các tình huống tại `tests/insurance-search.test.ts`. Các câu trả lời đã biên tập về thai sản, ốm đau, thử việc, nghỉ không lương và trợ cấp thất nghiệp dẫn tới điều khoản hoặc hướng dẫn cụ thể. Đây chưa phải rà soát pháp lý toàn bộ kho tài liệu.
 
+CI chạy Vitest độc lập trong job `unit`. Job `e2e` chạy cả 5 kiểm thử HTTP của `uat-realistic-scenarios.test.ts` lẫn Playwright trên cùng bản build và PostgreSQL thử nghiệm. Lịch kiểm tra production giữ nguyên. Tra cứu công khai loại dữ liệu mẫu và ghi chú nhập liệu khỏi kết quả.
+
 ## Tính năng chính
 
 ### Cổng HR (nhân viên — đăng nhập OTP `/login`)

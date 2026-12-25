@@ -68,6 +68,27 @@ test.describe("Major capability scenarios (E2E layer)", () => {
     });
   });
 
+  test("search suggestions, repeated lookups and topic changes on mobile", async ({page}) => {
+    await page.setViewportSize({width:390, height:844});
+    await gotoStable(page, "/search");
+    const input = page.getByLabel("Từ khóa tra cứu");
+    await input.fill("ho so thai san");
+    await expect(page.getByRole("option", {name:/Hồ sơ hưởng thai sản khi sinh con/})).toBeVisible();
+    await input.press("ArrowDown");
+    await input.press("Enter");
+    const card = page.getByLabel("Kết quả trả lời");
+    await expect(card).toContainText("giấy khai sinh");
+    await input.fill("nghi ko luong 14 ngay");
+    await input.press("Enter");
+    await expect(card).toContainText("BHXH hay");
+    await page.getByRole("combobox", {name:"Chủ đề"}).selectOption("bhyt");
+    await expect(card.getByRole("link", {name:"Xem câu trả lời đầy đủ"})).toHaveAttribute("href", "/hoi-dap/official-bhyt-nghi-khong-luong");
+    await expect(page).toHaveURL(/category=bhyt/);
+    await page.goBack();
+    await expect(card).toContainText("BHXH hay");
+    await expect(page.locator("body")).not.toContainText("dữ liệu mẫu MVP");
+  });
+
   test.describe("S2 — FAQ hub and topic browsing", () => {
     test("[S2-E1] FAQ list and detail page load", async ({ page }) => {
       await gotoStable(page, "/hoi-dap");

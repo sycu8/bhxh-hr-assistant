@@ -101,6 +101,32 @@ export function relevance(
   }
   if (!titleHits && matched < possible * 0.65) return 0;
   if (terms.includes("loaitru") && !fields.title.has("loaitru")) return 0;
+  // Avoid matching a single shared word such as "hỗ" in "hỗ trợ" for a hồ sơ request.
+  for (const intent of [
+    "ho so",
+    "thai san",
+    "nghi om",
+    "khong luong",
+    "thu viec",
+    "mot lan",
+    "luong huu",
+    "tu nguyen",
+  ]) {
+    if (
+      (" " + phrase + " ").includes(" " + intent + " ") &&
+      !intent
+        .split(" ")
+        .every(
+          (t) =>
+            fields.title.has(t) ||
+            fields.keywords.has(t) ||
+            fields.body.has(t) ||
+            filler.has(t),
+        )
+    ) {
+      return Math.min(0.49, (matched / possible) * 0.5);
+    }
+  }
   const precision = titleHits / Math.max(1, fields.title.size);
   const exactPhrase = (" " + fields.phrase + " ").includes(" " + phrase + " ");
   return Math.min(

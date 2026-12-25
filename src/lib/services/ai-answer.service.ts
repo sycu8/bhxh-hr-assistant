@@ -169,7 +169,10 @@ export class AiAnswerService {
 
     for (const faq of faqs) {
       const body = faq.shortAnswer.trim() || faq.detailedAnswer?.trim();
-      if (!body || !faq.citations.length || faq.status !== "APPROVED") continue;
+      const citations = faqCitationsToDto(faq).filter(
+        (c) => !/mẫu seed|dữ liệu mẫu MVP/i.test(c.title),
+      );
+      if (!body || !citations.length || faq.status !== "APPROVED") continue;
       if (input.categorySlug && input.categorySlug !== faq.category?.slug)
         continue;
       const score = relevance(
@@ -188,7 +191,7 @@ export class AiAnswerService {
           score,
         },
         body,
-        citations: faqCitationsToDto(faq),
+        citations,
       });
     }
     for (const ch of chunks) {
@@ -196,6 +199,8 @@ export class AiAnswerService {
       if (
         score < 0.42 ||
         ch.document.status !== "APPROVED" ||
+        /dữ liệu mẫu MVP/i.test(ch.document.title) ||
+        ch.content.includes("pnpm run pdf:ocr-import") ||
         !ch.content.trim()
       )
         continue;

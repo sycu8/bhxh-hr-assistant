@@ -34,8 +34,81 @@ import {
   BHTN_SOURCE,
 } from "@/lib/data/official-bhyt-bhtn-faqs";
 
+function bhxhLaw(legalArticle: string): CuratedFaqCitation {
+  return {
+    title: "Luật Bảo hiểm xã hội 2024",
+    legalArticle,
+    sourceUrl:
+      "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+  };
+}
+
 /** FAQ do HR soạn tay — ưu tiên khi trùng câu hỏi với nguồn crawl. */
 const HAND_CURATED_FAQS: CuratedFaq[] = [
+  {
+    slug: "ho-so-thai-san-sinh-con",
+    categorySlug: "thai-san",
+    question: "Hồ sơ hưởng thai sản khi sinh con cần giấy tờ gì?",
+    answer:
+      "Thông thường bạn chỉ cần chọn một trong ba giấy tờ của bé để chứng minh việc sinh con. Bạn có thể dùng bản sao giấy khai sinh, trích lục khai sinh hoặc bản sao giấy chứng sinh.\n\nMột số trường hợp cần bổ sung giấy tờ. Ví dụ, nếu bố xin nghỉ vì vợ sinh mổ hoặc sinh con dưới 32 tuần mà giấy chứng sinh chưa ghi rõ, hãy xin thêm xác nhận của cơ sở y tế.",
+    keywords: [
+      "hồ sơ thai sản",
+      "giấy tờ",
+      "chứng sinh",
+      "khai sinh",
+      "thủ tục",
+    ],
+    relatedSlugs: ["dieu-kien-thai-san-sinh-con", "muc-huong-thai-san"],
+    citations: [bhxhLaw("Điều 61")],
+  },
+  {
+    slug: "muc-huong-thai-san",
+    categorySlug: "thai-san",
+    question: "Mức hưởng thai sản khi sinh con được tính thế nào?",
+    answer:
+      "Nếu đủ điều kiện hưởng chế độ thai sản khi sinh con, mỗi tháng bạn nhận 100% mức lương bình quân dùng để đóng BHXH bắt buộc của 6 tháng gần nhất trước khi nghỉ. Ví dụ, nếu mức bình quân là 12 triệu đồng thì trợ cấp cho một tháng nghỉ trọn vẹn là 12 triệu đồng.\n\nNgoài khoản này, người đủ điều kiện còn được nhận trợ cấp một lần cho mỗi con bằng 2 lần mức tham chiếu tại tháng sinh.",
+    keywords: [
+      "tiền thai sản",
+      "trợ cấp thai sản",
+      "bao nhiêu tiền",
+      "cách tính",
+    ],
+    relatedSlugs: ["dieu-kien-thai-san-sinh-con", "ho-so-thai-san-sinh-con"],
+    citations: [bhxhLaw("Điều 58 và 59")],
+  },
+  {
+    slug: "chong-nghi-khi-vo-sinh",
+    categorySlug: "thai-san",
+    question: "Vợ sinh con thì chồng được nghỉ mấy ngày?",
+    answer:
+      "Nếu đang đóng BHXH bắt buộc, khi vợ sinh một con, bạn thường được nghỉ 5 ngày làm việc, hoặc 7 ngày nếu vợ sinh mổ hay bé sinh dưới 32 tuần. Từ 01/07/2026, nếu vợ sinh con thứ hai và đủ điều kiện theo Luật Dân số, bạn được nghỉ 10 ngày làm việc.\n\nNếu vợ sinh đôi, thời gian nghỉ là 10 ngày làm việc, hoặc 14 ngày khi sinh mổ. Với mỗi bé từ bé thứ ba trong cùng lần sinh, bạn được nghỉ thêm 3 ngày làm việc.",
+    keywords: [
+      "nghỉ thai sản nam",
+      "bố",
+      "vợ sinh mổ",
+      "sinh đôi",
+      "chồng nghỉ",
+    ],
+    relatedSlugs: ["nghi-dinh-168-thai-san-con-hai", "ho-so-thai-san-sinh-con"],
+    citations: [
+      bhxhLaw("Điều 53"),
+      {
+        title: "Chế độ khi sinh con thứ hai",
+        sourceUrl:
+          "https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-che-do-thai-san-khi-sinh-con-thu-hai-119260704091055941.htm",
+      },
+    ],
+  },
+  {
+    slug: "nghi-om-bao-nhieu-ngay",
+    categorySlug: "om-dau",
+    question: "Một năm được nghỉ ốm hưởng BHXH bao nhiêu ngày?",
+    answer:
+      "Trong điều kiện làm việc bình thường, số ngày nghỉ ốm tối đa mỗi năm phụ thuộc vào thời gian bạn đã đóng BHXH bắt buộc.\n\n• Dưới 15 năm được nghỉ 30 ngày.\n• Từ đủ 15 đến dưới 30 năm được nghỉ 40 ngày.\n• Từ đủ 30 năm trở lên được nghỉ 60 ngày.\n\nCác mốc trên tính theo ngày làm việc. Một số công việc nặng nhọc, địa bàn đặc biệt khó khăn hoặc bệnh cần chữa trị dài ngày có quy định riêng.",
+    keywords: ["nghỉ bệnh", "mấy ngày", "nghỉ ốm bao lâu"],
+    relatedSlugs: ["nghi-om-benh"],
+    citations: [bhxhLaw("Điều 43")],
+  },
   {
     slug: "dieu-kien-thai-san-sinh-con",
     categorySlug: "thai-san",
@@ -256,6 +329,8 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     relatedSlugs: [
       "dieu-kien-thai-san-sinh-con",
       "nghi-dinh-168-thai-san-con-hai",
+      "muc-huong-thai-san",
+      "ho-so-thai-san-sinh-con",
       "ftel-ho-tro-thai-san-level-2025",
     ],
     citations: [

@@ -41,6 +41,10 @@ describe("Vietnamese insurance lookup", () => {
     ["rút BHXH 1 lần", "rut-bhxh-mot-lan"],
     ["sinh con thu 2 nghi may thang", "nghi-dinh-168-thai-san-con-hai"],
     ["dieu kien huong thai san", "dieu-kien-thai-san-sinh-con"],
+    ["chồng nghỉ khi vợ sinh", "chong-nghi-khi-vo-sinh"],
+    ["hồ sơ thai sản", "ho-so-thai-san-sinh-con"],
+    ["muc huong thai san", "muc-huong-thai-san"],
+    ["nghi om duoc bao nhieu ngay", "nghi-om-bao-nhieu-ngay"],
     ["mức đóng BHXH", "ty-le-dong-bhxh"],
     ["nghi om can giay to gi", "nghi-om-benh"],
     ["nghỉ việc có nhận BHTN không", "dieu-kien-tro-cap-that-nghiep"],
@@ -79,6 +83,23 @@ describe("Vietnamese insurance lookup", () => {
       expect(answer.citations, question).toHaveLength(0);
       expect(answer.needsHrReview).toBe(true);
     }
+  });
+  it("does not surface sample content even when approved", async () => {
+    const { lookup, searchApproved } = setup();
+    searchApproved.mockResolvedValue([
+      {
+        id: "example",
+        status: "APPROVED",
+        question: "Đóng bảo hiểm mẫu thử",
+        shortAnswer: "Dữ liệu mẫu",
+        citations: [{ title: "Căn cứ pháp luật (mẫu seed)" }],
+      },
+    ]);
+    expect(
+      (await lookup("Đóng bảo hiểm mẫu thử")).hits.some(
+        (h) => h.id === "example",
+      ),
+    ).toBe(false);
   });
   it("keeps incomplete sources as links only", async () => {
     const faq = CURATED_FAQS.find((f) => f.answer.endsWith("…"))!;
