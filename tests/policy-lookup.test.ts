@@ -1,3 +1,4 @@
+import { policyReferences } from "@/lib/faq/policy-directory";
 import { publicSource } from "@/lib/faq/public-source";
 import { describe, expect, it } from "vitest";
 import { CURATED_FAQS, getCuratedFaqBySlug } from "@/lib/data/curated-faqs";
@@ -10,6 +11,19 @@ import { resolveFollowUp, topicOf } from "@/lib/faq/conversation";
 const service = catalogLookup().searchService;
 describe("Tra cứu chính sách", () => {
   it.each([
+    ["gtgc nua nam", "giam-tru-nua-nam"],
+    ["ong ba npt", "npt-ong-ba"],
+    ["con rieng npt", "npt-con-rieng"],
+    ["nghi om nua ngay", "om-nua-ngay"],
+    ["nghi viec truoc sinh", "nghi-truoc-sinh"],
+    ["di lam som sau sinh", "di-lam-som-sau-sinh"],
+    ["bhyt gian doan", "bhyt-gian-doan"],
+    ["bhtn 9 thang", "bhtn-chua-du-nam"],
+    ["bhtn hoc phi", "bhtn-hoc-phi"],
+    ["tien an hoc nghe", "bhtn-tien-an"],
+    ["phat di tre", "phat-tien-di-tre"],
+    ["khau tru luong", "khau-tru-luong"],
+    ["nghi chuyen ca", "nghi-chuyen-ca"],
     ["bnn", "benh-nghe-nghiep"],
     ["gtgc 2025", "quyet-toan-thue-2025"],
     ["uy quyen dang ky npt", "uy-quyen-dang-ky-npt"],
@@ -38,6 +52,18 @@ describe("Tra cứu chính sách", () => {
     expect(answer.relatedFaqSlug).toBe(slug);
     expect(hits[0].href).toBe("/hoi-dap/" + slug);
     expect(answer.citations.length).toBeGreaterThan(0);
+  });
+
+  it("maps each public question to its cited document and article", () => {
+    const directory = policyReferences();
+    expect(directory[sources.labour.sourceUrl]).toContainEqual(expect.objectContaining({
+      slug: "nghi-chuyen-ca", article: "Điều 110",
+    }));
+    for (const faq of POLICY_FAQS) {
+      for (const citation of faq.citations) {
+        expect(directory[citation.sourceUrl].some((row) => row.slug === faq.slug)).toBe(true);
+      }
+    }
   });
 
   it("resolves the next tax question without retaining personal data", () => {

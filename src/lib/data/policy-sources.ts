@@ -15,6 +15,12 @@ const safety = "An toàn lao động";
 const other = "Quản lý và nhóm đặc thù";
 
 export const sources = {
+  deductionGuide: source(tax, "Mức giảm trừ từ kỳ thuế 2026", government + "nghi-quyet-110-2025-ubtvqh15-dieu-chinh-muc-giam-tru-gia-canh-cua-thue-thu-nhap-ca-nhan-119251110101313787.htm", "Nghị quyết 110/2025/UBTVQH15, giảm trừ bản thân và người phụ thuộc"),
+  earlyReturn: source(social, "Đi làm trước khi hết thời gian nghỉ thai sản", "https://chinhsachonline.chinhphu.vn/che-do-doi-voi-lao-dong-nu-di-lam-khi-chua-het-thoi-gian-nghi-thai-san-94468.htm", "Đi làm sớm sau sinh, tiền lương và trợ cấp"),
+  socialPdf: source(social, "Luật BHXH hợp nhất · Bản Công báo", "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/5/468972-1772691642_v1_1772691941_signed.pdf", "19/VBHN-VPQH, nghỉ ốm, dưỡng sức và thai sản"),
+  continuous: source(health, "Thời gian tham gia BHYT 5 năm liên tục", government + "nhung-truong-hop-nao-duoc-tinh-huong-tham-gia-bao-hiem-y-te-5-nam-lien-tuc-119261009104417875.htm", "Thẻ gián đoạn, đi học hoặc công tác ở nước ngoài"),
+  jobGuide: source(work, "Các chế độ bảo hiểm thất nghiệp", government + "quy-dinh-cac-che-do-bao-hiem-that-nghiep-11925071117472793.htm", "BHTN, tìm việc mới, học nghề"),
+  training: source(work, "Nghị định 374/2025/NĐ-CP · Toàn văn PDF", files + "01/374-ndcp.signed.pdf", "BHTN, học phí, tiền ăn, tư vấn và giới thiệu việc làm"),
   salaryTax: source(tax, "Luật Thuế thu nhập cá nhân 109/2025/QH15", documentUrl(216495), "Điều 8–10, lương, biểu thuế và giảm trừ"),
   settlement: source(tax, "Quyết toán thuế tiền lương năm 2025", government + "huong-dan-quyet-toan-thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-tien-luong-tien-cong-119260306092819051.htm", "So sánh mức giảm trừ kỳ 2025 và 2026"),
   firstRegistration: source(tax, "Đăng ký thuế lần đầu cho người phụ thuộc", government + "huong-dan-thu-tuc-dang-ky-thue-lan-dau-doi-voi-nguoi-nop-thue-la-ca-nhan-nguoi-phu-thuoc-1192605131808049.htm", "Ủy quyền đăng ký thuế qua công ty"),

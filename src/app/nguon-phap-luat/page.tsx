@@ -1,3 +1,4 @@
+import { policyReferences } from "@/lib/faq/policy-directory";
 import Link from "next/link";
 import { EmployeeJourney } from "@/components/portal/employee-journey";
 import { PolicyDirectory } from "@/components/faq/PolicyDirectory";
@@ -16,13 +17,13 @@ export default function LegalSourceIndexPage() {
             Nguồn pháp luật và hướng dẫn
           </h1>
           <p className="mt-2 max-w-prose text-pretty text-sm leading-relaxed text-muted-foreground">
-            Tìm theo số hiệu như 253/2026 hoặc gõ từ khóa như giảm trừ gia cảnh, BHYT, phép năm.
+            Tìm theo số hiệu, điều luật hoặc tình huống như “nghỉ chuyển ca”. Mở mục hỏi đáp dưới mỗi nguồn để xem cách áp dụng.
             Bạn cũng có thể <Link className="font-medium text-accent underline" href="/hoi-dap">xem hỏi đáp theo tình huống</Link>.
           </p>
         </div>
         <EmployeeJourney current="evidence" compact />
       </header>
-      <PolicyDirectory />
+      <PolicyDirectory references={policyReferences()} />
     </div>
   );
 }
