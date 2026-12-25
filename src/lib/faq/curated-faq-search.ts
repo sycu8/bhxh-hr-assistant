@@ -16,8 +16,13 @@ function rank(
   fields: ReturnType<typeof fieldsFor>,
 ) {
   const score = relevance(query, fields);
+  if (
+    faq.referenceOnly &&
+    query.phrase === searchQuery(faq.keywords[faq.keywords.length - 1]).phrase
+  )
+    return 1;
   // Prefer complete answers over incomplete imports unless the title is exact.
-  return score < 1 && faq.answer.trimEnd().endsWith("…") ? score * 0.82 : score;
+  return score < 1 && faq.referenceOnly ? score * 0.82 : score;
 }
 
 export function scoreCuratedFaqMatch(question: string, faq: CuratedFaq) {

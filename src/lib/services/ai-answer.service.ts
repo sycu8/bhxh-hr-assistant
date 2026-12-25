@@ -1,3 +1,4 @@
+import type { SemanticSearch } from "@/lib/vector/faq-semantic";
 import { INSUFFICIENT_SOURCE_MESSAGE } from "@/lib/ai/constants";
 import {
   formatAnswerForDisplay,
@@ -124,6 +125,7 @@ export class AiAnswerService {
     private readonly faqRepo: IFaqReadRepository,
     private readonly chunkRepo: IDocumentChunkReadRepository,
     private readonly vector: VectorSearchProvider,
+    private readonly semantic?: SemanticSearch,
   ) {}
 
   async ask(input: AskServiceInput) {
@@ -135,7 +137,12 @@ export class AiAnswerService {
     const question = input.question.trim();
     const query = searchQuery(question);
     const take = Math.max(limit, 12);
-    const [faqs, vectors] = await Promise.all([
+    const lexical = searchCuratedFaqs({
+      query: question,
+      categorySlug: input.categorySlug,
+      take,
+    });
+    const [faqs, vectors, semantic] = await Promise.all([
       this.faqRepo.searchApproved({
         query: question,
         categorySlug: input.categorySlug,
@@ -143,29 +150,55 @@ export class AiAnswerService {
       }),
       // Chunks have no category metadata. Never mix them into a filtered answer.
       input.categorySlug ? [] : this.vector.search(question, { limit: take }),
+      this.semantic && (lexical[0]?.score ?? 0) < 0.78
+        ? this.semantic(question, input.categorySlug).catch(
+            () => new Map<string, number>(),
+          )
+        : new Map<string, number>(),
     ]);
     const chunks = vectors.length
       ? await this.chunkRepo.findByIds(vectors.map((v) => v.chunkId))
       : [];
     const scores = new Map(vectors.map((v) => [v.chunkId, v.score]));
-    const rows: Candidate[] = searchCuratedFaqs({
-      query: question,
-      categorySlug: input.categorySlug,
-      take,
-    }).map(({ faq, score }) => ({
-      hit: {
-        id: faq.slug,
-        type: "faq",
-        title: faq.question,
-        categorySlug: faq.categorySlug,
-        href: "/hoi-dap/" + faq.slug,
-        snippet: preview(faq.answer),
-        score,
-      },
-      slug: faq.slug,
-      body: faq.answer,
-      citations: curatedCitationsToDto(faq),
-    }));
+    // Similarity can promote a weak hit to a suggestion. Only a close match
+    // with a clear lead can supply a cited answer, always below HIGH confidence.
+    const ranked = [...semantic].sort((a, b) => b[1] - a[1]);
+    const candidates = new Map(lexical.map((row) => [row.faq.slug, row]));
+    for (const [slug, similarity] of ranked) {
+      const faq = getCuratedFaqBySlug(slug);
+      if (
+        !faq ||
+        (input.categorySlug && input.categorySlug !== faq.categorySlug)
+      )
+        continue;
+      const current = candidates.get(slug)?.score ?? 0;
+      const strong =
+        slug === ranked[0][0] &&
+        similarity >= 0.78 &&
+        similarity - (ranked[1]?.[1] ?? 0) >= 0.035 &&
+        !/\b(loaitru|khong luong)\b/.test(query.phrase) &&
+        !faq.referenceOnly;
+      const score = strong ? 0.71 : Math.min(0.6, similarity * 0.82);
+      candidates.set(slug, { faq, score: Math.max(current, score) });
+    }
+    const rows: Candidate[] = [...candidates.values()].map(
+      ({ faq, score }) => ({
+        hit: {
+          id: faq.slug,
+          referenceOnly: faq.referenceOnly,
+          semantic: semantic.has(faq.slug) || undefined,
+          type: "faq",
+          title: faq.question,
+          categorySlug: faq.categorySlug,
+          href: "/hoi-dap/" + faq.slug,
+          snippet: preview(faq.answer),
+          score,
+        },
+        slug: faq.slug,
+        body: faq.answer,
+        citations: curatedCitationsToDto(faq),
+      }),
+    );
 
     for (const faq of faqs) {
       const body = faq.shortAnswer.trim() || faq.detailedAnswer?.trim();
@@ -222,10 +255,12 @@ export class AiAnswerService {
 
     // An imported excerpt ending mid-sentence cannot establish eligibility.
     for (const row of rows) {
-      if (/(?:…|\.\.\.)\s*$/.test(row.body)) {
+      if (row.hit.referenceOnly || /(?:…|\.\.\.)\s*$/.test(row.body)) {
         row.hit.referenceOnly = true;
         row.hit.snippet =
-          "Bài viết chỉ có bản trích dẫn. Mở nguồn để xem đầy đủ điều kiện và ngoại lệ.";
+          row.hit.referenceOnly && row.slug
+            ? preview(row.body)
+            : "Bài viết chỉ có bản trích dẫn. Mở nguồn để xem đầy đủ điều kiện và ngoại lệ.";
         row.hit.href =
           row.citations.find((c) => c.sourceUrl)?.sourceUrl ?? row.hit.href;
       }
@@ -276,15 +311,16 @@ export class AiAnswerService {
         "Đây là thông tin gần với câu hỏi của bạn. Hãy kiểm tra lại điều kiện trong nguồn bên dưới trước khi áp dụng.",
       );
     }
-    const fallback = !first && !leaveQuestions.length
-      ? INSUFFICIENT_SOURCE_MESSAGE
-      : unpaidLeave
-        ? "Bạn đang hỏi về việc đóng BHXH hay thời hạn sử dụng thẻ BHYT trong tháng nghỉ không lương? Hãy chọn loại bảo hiểm bên dưới."
-        : broad
-          ? "Bạn muốn biết về mức đóng, quyền lợi hay thủ tục? Chọn một câu hỏi bên dưới để xem chi tiết."
-          : first?.hit.referenceOnly
-            ? "Mình tìm thấy bài viết về trường hợp này, nhưng phần trích dẫn chưa đủ để kết luận. Bạn có thể mở bài gốc bên dưới."
-            : "Các tài liệu dưới đây có liên quan, nhưng chưa đủ để trả lời chính xác. Bạn thử thêm loại bảo hiểm hoặc thời điểm xảy ra sự việc nhé.";
+    const fallback =
+      !first && !leaveQuestions.length
+        ? INSUFFICIENT_SOURCE_MESSAGE
+        : unpaidLeave
+          ? "Bạn đang hỏi về việc đóng BHXH hay thời hạn sử dụng thẻ BHYT trong tháng nghỉ không lương? Hãy chọn loại bảo hiểm bên dưới."
+          : broad
+            ? "Bạn muốn biết về mức đóng, quyền lợi hay thủ tục? Chọn một câu hỏi bên dưới để xem chi tiết."
+            : first?.hit.referenceOnly
+              ? "Bài tham khảo bên dưới có tình huống tương tự. Bạn hãy xem điều kiện trong bài gốc trước khi áp dụng nhé."
+              : "Các tài liệu dưới đây có liên quan, nhưng chưa đủ để trả lời chính xác. Bạn thử thêm loại bảo hiểm hoặc thời điểm xảy ra sự việc nhé.";
     const card: AnswerCardDto = {
       matchedTitle: best?.hit.title,
       shortAnswer: best ? formatAnswerForDisplay(best.body) : fallback,

@@ -11,6 +11,22 @@ export function foldText(text: string) {
 
 export function normalizeSearch(text: string) {
   return foldText(text)
+    .replace(
+      /\b(?:baohiem|bao hiemr|bao hien|bao hiemx|bao hiemj|bao he im|bao hie m|bao hiemz|bao heim)\b/g,
+      "bao hiem",
+    )
+    .replace(
+      /\b(?:thaisan|thai sn|thai sarn|thia san|thai sann|thai sanr)\b/g,
+      "thai san",
+    )
+    .replace(
+      /\b(?:that nghiep[jp]|that nghie|that nghip|that nghieo|that nghiepz|that ngiep|thatnghiep)\b/g,
+      "that nghiep",
+    )
+    .replace(/\b(?:bhhx|bxhh|bhxhh|bhx h)\b/g, "bhxh")
+    .replace(/\b(?:bhty|bhyt t|byht)\b/g, "bhyt")
+    .replace(/\b(?:bhntn|bthn)\b/g, "bhtn")
+    .replace(/\b(?:ho so+|hoso|ho swo|ho sor|hso)\b/g, "ho so")
     .replace(/\b(?:bao hiem|bh) xa hoi\b/g, "bhxh")
     .replace(/\b(?:bao hiem|bh) y te\b/g, "bhyt")
     .replace(/\b(?:(?:lay|lanh|nhan) )?tien that nghiep\b/g, "muc bhtn")

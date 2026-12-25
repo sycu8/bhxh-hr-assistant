@@ -1,3 +1,5 @@
+import { referenceGuide } from "./reference-guides";
+
 export type CuratedFaqCitation = {
   title: string;
   sourceUrl: string;
@@ -14,6 +16,7 @@ export type CuratedFaq = {
   question: string;
   /** Trả lời trực tiếp, tách riêng điều kiện và bước tiếp theo khi cần. */
   answer: string;
+  referenceOnly?: boolean;
   citations: CuratedFaqCitation[];
   /** Từ khóa hỗ trợ khớp câu hỏi tự nhiên. */
   keywords: string[];
@@ -266,7 +269,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "bhyt",
     question: "Thẻ BHYT dùng để làm gì và khi đi khám cần lưu ý gì?",
     answer:
-      "Thẻ BHYT dùng để được quỹ BHYT chi trả phần chi phí khám chữa bệnh theo mức hưởng và đúng quy định tuyến, nơi đăng ký khám ban đầu. Khi khám cần mang thẻ BHYT và giấy tờ tùy thân; chuyển tuyến phải đúng quy trình.",
+      "Khi bạn đi khám, bệnh viện dùng thông tin thẻ BHYT để xác định phần chi phí quỹ bảo hiểm chi trả.\n\nBạn hãy kiểm tra hạn thẻ, nơi đăng ký ban đầu và chuẩn bị giấy tờ xác thực. Nếu được chuyển viện, nhớ mang theo giấy chuyển của cơ sở khám bệnh.",
     keywords: ["thẻ bhyt", "khám", "tuyến", "đăng ký"],
     citations: [
       {
@@ -298,9 +301,9 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
   {
     slug: "quy-trinh-thu-bhxh-595",
     categorySlug: "bhxh",
-    question: "Quyết định 595/QĐ-BHXH liên quan gì đến thu BHXH/BHYT/BHTN?",
+    question: "Khi làm thủ tục bảo hiểm, tôi cần xem gì ở Quyết định 595/QĐ-BHXH?",
     answer:
-      "Quyết định 595/QĐ-BHXH ban hành quy trình thu BHXH, BHYT, BHTN và quản lý sổ BHXH, thẻ BHYT. Đây là căn cứ nghiệp vụ khi thực hiện kê khai, điều chỉnh thông tin hoặc chốt sổ.",
+      "Nếu bạn thấy số 595 trên một hướng dẫn cũ, đó là quyết định về thủ tục thu bảo hiểm, quản lý sổ BHXH và thẻ BHYT.\n\nKhi cần điều chỉnh thông tin hoặc chốt sổ, bạn nên kiểm tra quy trình đang áp dụng tại thời điểm nộp.",
     keywords: ["595", "quy trình", "thu", "sổ", "thẻ"],
     citations: [
       {
@@ -355,10 +358,11 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
   },
   {
     slug: "ftel-ho-tro-thai-san-level-2025",
+    sourceLabel: "INTERNAL_POLICY",
     categorySlug: "thai-san",
     question: "FPT hỗ trợ thai sản bao nhiêu theo Level năm 2025?",
     answer:
-      "Chính sách hỗ trợ thai sản FPT (chi một lần khi sinh, 2025): Level 2 — 5 triệu; Level 3 — 15 triệu; Level 4 — 40 triệu đồng. Chi kỳ lương gần nhất sau khi nộp giấy chứng sinh/khai sinh; thu nhập chịu thuế TNCN. Cộng thêm BHXH và chế độ FTEL.",
+      "Theo chính sách FPT năm 2025, mức hỗ trợ một lần khi sinh con là 5 triệu đồng ở Level 2, 15 triệu đồng ở Level 3 và 40 triệu đồng ở Level 4.\n\nBạn nộp giấy chứng sinh hoặc giấy khai sinh để công ty chi vào kỳ lương gần nhất. Khoản này chịu thuế thu nhập cá nhân và được tính riêng với chế độ BHXH và FTEL.",
     keywords: [
       "fpt",
       "ftel",
@@ -378,7 +382,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
   {
     slug: "luong-co-so-2-53-2026",
     categorySlug: "bhxh",
-    question: "Lương cơ sở hiện hành là bao nhiêu và trần đóng BHXH?",
+    question: "Lương cơ sở và trần đóng BHXH hiện nay là bao nhiêu?",
     answer:
       "Từ 01/7/2026 mức lương cơ sở là 2,53 triệu đồng/tháng (Nghị định 161/2026/NĐ-CP). Mức lương làm căn cứ đóng BHXH bắt buộc cao nhất = 20 lần mức tham chiếu = 50,6 triệu đồng/tháng (khoản 13 Điều 141 Luật BHXH). Công cụ tính lương trên cổng đã áp dụng mức mới.",
     keywords: ["lương cơ sở", "2,53", "50,6", "trần", "bhxh", "2026"],
@@ -432,7 +436,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "thai-san",
     question: "Hỗ trợ sàng lọc thai nghén từ 2027 là gì?",
     answer:
-      "Từ 01/01/2027 phụ nữ mang thai được hỗ trợ gói sàng lọc Down, Edwards, Patau, Thalassemia — tối đa 900.000 đồng/trường hợp. Trẻ sơ sinh cũng được hưởng hỗ trợ gói dịch vụ sàng lọc theo quy định.",
+      "Từ 01/01/2027, mức hỗ trợ cho gói sàng lọc khi mang thai tối đa là 900.000 đồng mỗi trường hợp. Gói này gồm sàng lọc Down, Edwards, Patau và Thalassemia.\n\nNếu bạn hỏi cho bé sau khi sinh, hãy xem phần hỗ trợ sàng lọc sơ sinh riêng.",
     keywords: ["sàng lọc", "down", "thalassemia", "900.000", "2027"],
     citations: [
       {
@@ -447,7 +451,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     question:
       "Từ 01/7/2026 doanh nghiệp có bắt buộc dùng hợp đồng lao động điện tử?",
     answer:
-      "Không bắt buộc. Theo Nghị định 337/2025/NĐ-CP, từ 01/7/2026 nền tảng HĐLĐ điện tử vận hành chính thức và NSDLĐ được khuyến khích sử dụng. HĐLĐ giấy hoặc điện tử đã giao kết trước đó vẫn tiếp tục hiệu lực đến hết thời hạn; không cần ký lại toàn bộ.",
+      "Bạn không phải ký lại hợp đồng chỉ vì nền tảng hợp đồng lao động điện tử hoạt động từ 01/07/2026. Hợp đồng giấy hoặc điện tử đã ký vẫn tiếp tục có hiệu lực đến hết thời hạn.\n\nNghị định 337/2025/NĐ-CP khuyến khích doanh nghiệp dùng hợp đồng điện tử.",
     keywords: ["hợp đồng lao động", "điện tử", "337", "01/7/2026", "HĐLĐ"],
     citations: [
       {
@@ -499,9 +503,9 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
   {
     slug: "luat-bhxh-2024-2026",
     categorySlug: "bhxh",
-    question: "Luật BHXH “mới nhất 2026” mà hay nghe là văn bản nào?",
+    question: "Năm 2026, tôi cần tra cứu Luật BHXH nào?",
     answer:
-      "Đó là Luật Bảo hiểm xã hội 2024 (41/2024/QH15) đang áp dụng; các bài “2026” thường gom thêm văn bản hợp nhất và NĐ/TT mới. Luôn đối chiếu số hiệu, ngày ban hành và Công báo trước khi áp dụng.",
+      "Bạn có thể tra theo số 41/2024/QH15 để tìm Luật Bảo hiểm xã hội 2024. Khi đọc hướng dẫn năm 2026, hãy xem thêm ngày hiệu lực của văn bản áp dụng cho thời điểm bạn làm hồ sơ.",
     keywords: ["luật 2024", "2026", "mới nhất", "vbhn"],
     citations: [
       {
@@ -521,7 +525,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "bhxh",
     question: "Phụ cấp nào không tính vào mức đóng BHXH?",
     answer:
-      "Một số khoản phụ cấp, trợ cấp ghi riêng trong HĐLĐ có thể không đóng BHXH theo danh mục hướng dẫn (ví dụ hỗ trợ xăng xe, điện thoại, ăn giữa ca… theo từng công văn). HR cần đối chiếu danh mục hiện hành và hợp đồng thực tế.",
+      "Các khoản hỗ trợ như tiền ăn giữa ca, xăng xe hay điện thoại có thể được loại khỏi lương tính đóng BHXH, tùy cách thỏa thuận và chi trả.\n\nBạn hãy đối chiếu từng dòng trên phiếu lương với hợp đồng và nhờ nhân sự giải thích khoản nào đã được tính vào lương đóng bảo hiểm.",
     keywords: ["phụ cấp", "không đóng", "14 khoản"],
     citations: [
       {
@@ -552,14 +556,14 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "tai-nan",
     question: "Tai nạn lao động được BHXH chi trả những gì?",
     answer:
-      "Người lao động bị tai nạn lao động, bệnh nghề nghiệp có thể được hưởng các chế độ từ quỹ BHXH như chi phí y tế, trợ cấp, phục hồi chức năng… tùy mức độ và hồ sơ giám định. Doanh nghiệp vẫn có trách nhiệm theo luật lao động và bảo hiểm TNLĐ-BNN.",
+      "Bạn nên kiểm tra riêng phần viện phí và phần trợ cấp sau tai nạn. Hãy giữ bảng kê viện phí để đối chiếu phần BHYT đã thanh toán và phần công ty có trách nhiệm chi trả.\n\nQuyền lợi từ quỹ bảo hiểm tai nạn lao động còn phụ thuộc vào điều kiện hưởng và kết quả giám định mức suy giảm khả năng lao động.",
     keywords: ["tai nạn", "tnld", "bệnh nghề nghiệp"],
     citations: [
       {
-        title: "Luật Bảo hiểm xã hội 2024 — TNLĐ, BNN",
+        title: "Luật An toàn, vệ sinh lao động",
         sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-        legalArticle: "Chương V",
+          "https://vanban.chinhphu.vn/?classid=1&docid=180606&pageid=27160",
+        legalArticle: "Điều 38, 45, 48 và 49",
       },
     ],
   },
@@ -568,14 +572,14 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "tu-tang",
     question: "Người thân được hưởng trợ cấp tử tuất khi nào?",
     answer:
-      "Khi người lao động đang tham gia BHXH hoặc đã đóng đủ thời gian mà tử vong, người thân đủ điều kiện có thể được hưởng mai táng phí, trợ cấp tử tuất hàng tháng hoặc trợ cấp một lần theo quy định. Cần nộp hồ sơ đúng thẩm quyền.",
+      "Gia đình có thể đề nghị xem xét trợ cấp mai táng và trợ cấp tuất hằng tháng hoặc một lần khi người thân qua đời.\n\nĐể biết khoản nào phù hợp, hãy kiểm tra thời gian người thân đã đóng BHXH, tình trạng hưởng lương hưu và điều kiện của từng thân nhân.",
     keywords: ["tử tuất", "mai táng", "người thân", "tử vong"],
     citations: [
       {
         title: "Luật Bảo hiểm xã hội 2024 — tử tuất",
         sourceUrl:
           "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-        legalArticle: "Chương VI",
+        legalArticle: "Điều 84 đến 89",
       },
     ],
   },
@@ -584,7 +588,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "nguoi-phu-thuoc",
     question: "Người phụ thuộc có liên quan gì đến BHXH?",
     answer:
-      "Đăng ký người phụ thuộc chủ yếu phục vụ giảm trừ gia cảnh thuế TNCN, không phải đối tượng tham gia BHXH bắt buộc. Tuy nhiên một số chế độ BHXH (ví dụ con nhỏ của lao động nữ) có quy định riêng — cần đối chiếu từng trường hợp.",
+      "Đăng ký người phụ thuộc giúp bạn xét giảm trừ gia cảnh khi tính thuế thu nhập cá nhân. Việc đăng ký này không tự làm phát sinh nghĩa vụ đóng BHXH cho người phụ thuộc.",
     keywords: ["phụ thuộc", "giảm trừ", "gia cảnh"],
     citations: [
       {
@@ -598,7 +602,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "bhxh",
     question: "Quyết định 366/QĐ-BHXH (2026) là gì?",
     answer:
-      "366/QĐ-BHXH ban hành Quy trình thu BHXH, BHYT, BHTN; cấp sổ BHXH và thẻ BHYT theo quy định mới. HR/C&B dùng làm căn cứ khi triển khai kê khai và cập nhật nghiệp vụ thu tại doanh nghiệp.",
+      "Nếu bạn đang làm thủ tục đóng bảo hiểm, cấp sổ BHXH hoặc cấp thẻ BHYT, Quyết định 366/QĐ-BHXH năm 2026 hướng dẫn quy trình tương ứng. Bạn có thể mở tài liệu bên dưới để kiểm tra thủ tục công ty đang thực hiện.",
     keywords: ["366", "quy trình thu", "2026"],
     citations: [
       {
@@ -627,7 +631,7 @@ function mergeCuratedFaqs(...groups: CuratedFaq[][]): CuratedFaq[] {
 export const CURATED_FAQS: CuratedFaq[] = mergeCuratedFaqs(
   HAND_CURATED_FAQS,
   OFFICIAL_BHYT_BHTN_FAQS,
-  LUATVIETNAM_BAO_HIEM_FAQS,
+  LUATVIETNAM_BAO_HIEM_FAQS.map(referenceGuide),
 );
 
 const bySlug = new Map(CURATED_FAQS.map((f) => [f.slug, f]));

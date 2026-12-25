@@ -42,16 +42,12 @@ function HoiDapFaqSectionsView({ entries }: Props) {
             key={faq.slug}
             href={`/hoi-dap/${faq.slug}`}
             question={faq.question}
-            preview={
-              faq.answer.endsWith("…")
-                ? "Mở bài viết để xem đầy đủ nội dung và điều kiện áp dụng."
-                : faq.answer
-            }
+            preview={faq.answer}
             secondaryHref={`/search?q=${encodeURIComponent(faq.question)}`}
             headerExtras={
               <div className="flex flex-wrap gap-2">
                 <Badge variant="secondary">
-                  {faq.answer.endsWith("…") ? "Trích đoạn" : "Hỏi đáp"}
+                  {faq.referenceOnly ? "Bài tham khảo" : "Hỏi đáp"}
                 </Badge>
                 <Badge variant="outline">{faq.topicTitle}</Badge>
               </div>

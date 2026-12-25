@@ -30,6 +30,7 @@ export type SearchHitDto = {
   title: string;
   href?: string;
   referenceOnly?: boolean;
+  semantic?: boolean;
   snippet: string;
   score: number;
   categorySlug?: string | null;

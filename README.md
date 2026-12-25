@@ -16,12 +16,20 @@ Repository: [github.com/sycu8/bhxh-hr-assistant](https://github.com/sycu8/bhxh-h
 
 ---
 
+## Hỏi tiếp và tìm theo nghĩa
+
+- Sau lượt đầu ở /search, dùng ô **Hỏi tiếp**. Ví dụ “điều kiện thai sản” → “hồ sơ gồm những gì?” → “còn chồng thì sao?”. Màn hình hiện câu đã diễn giải. Nút **Hỏi chuyện mới** xóa ngữ cảnh trong tab. Bộ nhớ React giữ tối đa 10 lượt trước. Không lưu hội thoại vào localStorage hoặc Vectorize. Truy vấn đầu có thể nằm trong URL, các API vẫn ghi thống kê từng lượt không nhạy cảm như trước.
+- 48 câu trả lời và 114 bài tham khảo dùng chung danh mục. Bài trích thiếu có lời dẫn theo tình huống trong `reference-guides.ts`, giữ nguyên slug, nguồn và cờ `referenceOnly`. Sau khi nhập thêm nguồn, biên tập lời dẫn theo slug. Không xem lời dẫn là kết luận pháp lý.
+- Hai API dùng từ khóa trước. Với truy vấn chưa khớp rõ, Workers AI (`AI`, @cf/baai/bge-m3) mã hóa câu hiện tại, Vectorize (`FAQ_INDEX`) tìm các tiêu đề gần nghĩa. Không gửi lịch sử, hồ sơ, tài liệu nhân sự hay truy vấn có dấu hiệu nhạy cảm đến mô hình. Kết quả phải có trong danh mục, đúng bộ lọc. Chỉ dùng bài có nguồn để trả lời. Quá 2 giây hoặc có lỗi thì dùng từ khóa. Dịch vụ tính theo mức sử dụng.
+- Tạo một lần bằng `pnpm exec wrangler vectorize create bhxh-faq-vi-v1 --dimensions=1024 --metric=cosine`. Đặt CLOUDFLARE_ACCOUNT_ID và CLOUDFLARE_API_TOKEN trong môi trường bảo mật có quyền Workers AI và Vectorize. Chạy `pnpm exec tsx scripts/index-public-faqs.ts` sau mỗi lần đổi tiêu đề. Kiểm tra `pnpm exec wrangler vectorize info bhxh-faq-vi-v1` sau khi áp dụng xong. Chỉ upsert tiêu đề có nguồn HTTPS, bỏ chính sách nội bộ. Slug cũ bị bỏ qua khi đọc. Muốn xóa hẳn vector cũ, xóa ID SHA-256 của slug tương ứng.
+- Kiểm tra bằng `pnpm exec vitest run tests/insurance-search.test.ts tests/conversation.test.ts` và Playwright. Không thay đổi cron hay cấu trúc PostgreSQL.
+
 ## Tra cứu bảo hiểm bằng tiếng Việt
 
 - Trang chủ và `/search` gợi ý câu hỏi khi gõ. Có thể dùng phím lên, xuống và Enter. Trang `/hoi-dap` lọc ngay trên danh sách hiện có.
 - Thử `nghi ko luong 14 ngay` để chọn giữa BHXH và BHYT, `ho so bao hiem that nghiep` để xem giấy tờ, hoặc `sinh con thu 2 nghi may thang` để xem điều kiện. Có thể lọc theo chủ đề và dùng nút Quay lại của trình duyệt.
 - `POST /api/search` và `POST /api/ask` dùng chung quy trình xếp hạng và ghi lịch sử qua Prisma. Nếu ghi lịch sử bị lỗi, cả hai API vẫn trả lại câu trả lời đã tìm thấy. Kết quả có thể thêm `answer.matchedTitle`, `hits[].href` và `hits[].referenceOnly`. Đoạn trích bị cắt chỉ dẫn đến nguồn. Câu hỏi chung hoặc chưa khớp không tạo kết luận cá nhân. Khi lọc chủ đề, chỉ tìm trong các câu hỏi có chủ đề tương ứng.
-- Nếu mất kết nối sau khi tải trang, máy chủ lỗi hoặc quá 8 giây, trang tra cứu hiển thị câu trả lời từ mục Hỏi đáp công khai kèm thông báo và cho phép thử lại. Khi chưa cấu hình PostgreSQL, hai API vẫn dùng được bộ câu hỏi có nguồn đi kèm ứng dụng. Không cần dịch vụ AI, biến môi trường, migration hay Cloudflare binding mới. Cấu hình cron giữ nguyên.
+- Nếu mất kết nối sau khi tải trang, máy chủ lỗi hoặc quá 8 giây, trang tra cứu hiển thị câu trả lời từ mục Hỏi đáp công khai kèm thông báo và cho phép thử lại. Khi chưa cấu hình PostgreSQL, hai API vẫn dùng được bộ câu hỏi có nguồn đi kèm ứng dụng. Tra cứu từ khóa vẫn hoạt động khi không cấu hình AI. Cấu hình cron giữ nguyên.
 - Kiểm tra hồi quy bằng `pnpm test`, gồm các tình huống tại `tests/insurance-search.test.ts`. Các câu trả lời đã biên tập về thai sản, ốm đau, thử việc, nghỉ không lương và trợ cấp thất nghiệp dẫn tới điều khoản hoặc hướng dẫn cụ thể. Đây chưa phải rà soát pháp lý toàn bộ kho tài liệu.
 
 CI tạo Prisma Client trước khi chạy Vitest độc lập trong job `unit`. Job `e2e` chạy cả 5 kiểm thử HTTP của `uat-realistic-scenarios.test.ts` lẫn Playwright trên cùng bản build và PostgreSQL thử nghiệm. Với PostgreSQL QA trên máy cục bộ, chế độ E2E dùng OTP cố định và địa chỉ gửi mẫu để kiểm tra đăng nhập mà không gửi thư thật. Lịch kiểm tra production giữ nguyên. Tra cứu công khai loại dữ liệu mẫu và ghi chú nhập liệu khỏi kết quả.

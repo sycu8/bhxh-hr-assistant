@@ -6,14 +6,6 @@ import type { CuratedFaq } from "@/lib/data/curated-faqs";
 
 const BHXH_BHYT_PORTAL =
   "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=25518";
-const LUAT_BHYT_TLPL =
-  "https://thuvienphapluat.vn/van-ban/Y-te-Lao-dong-Tien-luong/Luat-Bao-hiem-y-te-2008-so-14-2008-QH12-497.aspx";
-const ND_146_2018_TLPL =
-  "https://thuvienphapluat.vn/van-ban/Y-te-Lao-dong-Tien-luong/Nghi-dinh-146-2018-ND-CP-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-Luat-bao-hiem-y-te-359682.aspx";
-const LUAT_VIEC_LAM_TLPL =
-  "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Luat-Viec-lam-2013-38-2013-QH13-183193.aspx";
-const ND_28_2015_BHTN_TLPL =
-  "https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-28-2015-ND-CP-huong-dan-Luat-Viec-lam-ve-bao-hiem-that-nghiep-282417.aspx";
 const ND_274_2025_TLPL =
   "https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-274-2025-ND-CP-huong-dan-Luat-Bao-hiem-xa-hoi-cham-tron-dong-bao-hiem-xa-hoi-653507.aspx";
 const TY_LE_DONG_2026_TLPL =
@@ -34,75 +26,50 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     question:
       "Tỷ lệ đóng BHYT của người lao động và doanh nghiệp năm 2026 là bao nhiêu?",
     answer:
-      "Theo các bảng tổng hợp tỷ lệ đóng hiện hành, người lao động đóng 1,5% và người sử dụng lao động đóng 3% trên tiền lương làm căn cứ đóng BHYT (trong gói BHXH/BHYT/BHTN). Mức cụ thể phải đối chiếu văn bản hướng dẫn tại thời điểm trích nộp.",
+      "Với người lao động thuộc nhóm đóng BHYT cùng doanh nghiệp, bạn đóng 1,5% và công ty đóng 3% trên tiền lương làm căn cứ đóng BHYT.\n\nKhi xem phiếu lương, bạn chỉ cần đối chiếu phần 1,5% của mình.",
     keywords: ["tỷ lệ", "đóng", "bhyt", "1.5%", "3%", "2026"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      { title: "Tỷ lệ đóng BHXH 2026 — TLPL", sourceUrl: TY_LE_DONG_2026_TLPL },
-      { title: "Luật Bảo hiểm y tế 2008 — TLPL", sourceUrl: LUAT_BHYT_TLPL },
-    ],
+    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
   },
   {
     slug: "official-bhyt-the-dien-tu-2025",
     categorySlug: "bhyt",
     question: "Từ khi nào dừng cấp thẻ BHYT giấy và dùng thẻ điện tử?",
     answer:
-      "Theo hướng dẫn của BHXH Việt Nam (Công văn 168/BHXH-QLT năm 2025), từ 01/6/2025 các trường hợp cấp lại, cấp đổi thẻ BHYT chuyển sang thẻ điện tử/ứng dụng VssID thay cho phôi thẻ giấy. Khi khám vẫn cần xuất trình thẻ điện tử hoặc mã QR hợp lệ cùng giấy tờ tùy thân.",
+      "Từ 01/06/2025, khi đổi hoặc cấp lại thẻ, bạn nên kiểm tra thẻ điện tử trên VssID hoặc VNeID trước. Nếu chưa sử dụng được thẻ điện tử, hãy liên hệ cơ quan BHXH để được hướng dẫn theo trường hợp của bạn.",
     keywords: ["thẻ điện tử", "vssid", "01/6/2025", "cấp đổi"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      { title: "Lĩnh vực BHYT — BHXH Việt Nam", sourceUrl: BHXH_BHYT_PORTAL },
-      { title: "Luật BHYT — TLPL", sourceUrl: LUAT_BHYT_TLPL },
-    ],
+    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
   },
   {
     slug: "official-bhyt-noi-dk-kcb-ban-dau",
     categorySlug: "bhyt",
-    question: "Nơi đăng ký khám chữa bệnh ban đầu (KCB ban đầu) là gì?",
+    question: "Nơi khám chữa bệnh ban đầu ghi trên thẻ BHYT là gì?",
     answer:
-      "Người tham gia BHYT phải đăng ký nơi KCB ban đầu (thường là cơ sở y tế tuyến phù hợp gần nơi cư trú hoặc làm việc). Khi khám đúng nơi đăng ký được hưởng mức chi trả cao hơn; khám trái tuyến/trái nơi đăng ký bị giảm mức hưởng trừ trường hợp cấp cứu hoặc có giấy chuyển tuyến hợp lệ.",
+      "Đó là cơ sở y tế bạn đăng ký để khám BHYT ban đầu. Bạn có thể xem tên cơ sở trên thông tin thẻ.\n\nNếu định khám ở nơi khác, hãy hỏi trước về mức hưởng và giấy tờ cần mang theo.",
     keywords: ["đăng ký", "kcb ban đầu", "nơi khám", "tuyến"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Nghị định 146/2018/NĐ-CP — KCB BHYT",
-        sourceUrl: ND_146_2018_TLPL,
-        legalArticle: "Điều 14–16",
-      },
-      { title: "Lĩnh vực BHYT — BHXH Việt Nam", sourceUrl: BHXH_BHYT_PORTAL },
-    ],
+    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
   },
   {
     slug: "official-bhyt-muc-huong-theo-nhom",
     categorySlug: "bhyt",
     question: "Mức hưởng BHYT khi đi khám phụ thuộc vào điều gì?",
     answer:
-      "Mức chi trả của quỹ BHYT phụ thuộc nhóm đối tượng (ví dụ người lao động, hưu trí, người nghèo…), nơi KCB (đúng tuyến/đúng nơi đăng ký hay không), loại dịch vụ trong danh mục được chi trả và thời gian tham gia BHYT liên tục. Nghị định 146/2018 quy định chi tiết mức đồng chi trả và các trường hợp 100% hoặc 80% chi phí.",
+      "Số tiền BHYT trả phụ thuộc vào nhóm quyền lợi trên thẻ, nơi bạn đi khám và những dịch vụ thuộc phạm vi chi trả.\n\nĐể biết mình còn phải trả bao nhiêu, bạn có thể nhờ bệnh viện tách phần cùng chi trả và các dịch vụ ngoài phạm vi BHYT.",
     keywords: ["mức hưởng", "đồng chi trả", "80%", "100%", "nhóm đối tượng"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Nghị định 146/2018/NĐ-CP",
-        sourceUrl: ND_146_2018_TLPL,
-        legalArticle: "Điều 22–23",
-      },
-    ],
+    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
   },
   {
     slug: "official-bhyt-chuyen-tuyen",
     categorySlug: "bhyt",
     question: "Khi nào cần giấy chuyển tuyến BHYT và tái khám có cần không?",
     answer:
-      "Chuyển tuyến khám chữa bệnh BHYT phải có hồ sơ chuyển tuyến và giấy chuyển tuyến theo mẫu (Nghị định 146/2018). Tái khám theo hẹn của cơ sở tuyến trên thường không cần chuyển tuyến mới nếu còn trong đợt điều trị; trường hợp cụ thể do bác sĩ và cơ sở KCB xác định.",
+      "Nếu được chuyển đến cơ sở khác, bạn hãy hỏi nơi đang điều trị về phiếu chuyển. Nếu quay lại theo lịch hẹn, hãy kiểm tra ngày khám và tên bệnh viện trên phiếu hẹn khám lại.\n\nKhi đổi bệnh viện, khám bệnh khác hoặc lỡ ngày hẹn, bạn nên xác nhận lại giấy tờ cần mang trước khi đi.",
     keywords: ["chuyển tuyến", "tái khám", "giấy chuyển tuyến"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Nghị định 146/2018/NĐ-CP",
-        sourceUrl: ND_146_2018_TLPL,
-        legalArticle: "Điều 15",
-      },
-    ],
+    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
   },
   {
     slug: "official-bhyt-thoi-gian-lien-tuc",
@@ -147,33 +114,20 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     categorySlug: "bhyt",
     question: "Mua BHYT theo hộ gia đình là gì và ai được tham gia?",
     answer:
-      "Nhóm tham gia BHYT theo hộ gia đình gồm các thành viên cùng hộ (theo đăng ký thường trú/tạm trú) không thuộc các nhóm đã được Nhà nước đóng hoặc đóng bắt buộc khác. Mức đóng và mức hưởng theo Luật BHYT; thủ tục đăng ký tại cơ quan BHXH hoặc điểm thu.",
+      "Nếu bạn chưa tham gia BHYT ở công ty và chưa thuộc nhóm khác, bạn có thể kiểm tra diện tham gia theo hộ gia đình tại nơi thường trú hoặc tạm trú.\n\nHãy cho điểm thu biết những ai trong hộ đã có thẻ để họ hướng dẫn phần còn lại.",
     keywords: ["hộ gia đình", "mua bhyt", "thành viên"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Luật BHYT — TLPL",
-        sourceUrl: LUAT_BHYT_TLPL,
-        legalArticle: "Điều 12",
-      },
-    ],
+    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
   },
   {
     slug: "official-bhyt-cap-lai-doi-the",
     categorySlug: "bhyt",
-    question: "Làm thủ tục cấp lại hoặc đổi thẻ BHYT khi mất/hỏng thế nào?",
+    question: "Tôi làm mất hoặc hỏng thẻ BHYT, xin cấp lại thế nào?",
     answer:
-      "Người lao động (hoặc HR thay mặt) nộp hồ sơ đề nghị cấp lại/đổi thẻ tại cơ quan BHXH theo quy trình thu BHXH/BHYT (595/QĐ-BHXH, 366/QĐ-BHXH). Từ 01/6/2025 cấp đổi chuyển sang thẻ điện tử; cần cập nhật thông tin cá nhân chính xác trên VssID.",
+      "Nếu mất hoặc làm hỏng thẻ, bạn hãy kiểm tra thẻ điện tử trên VssID trước. Nếu thông tin chưa đúng, bạn có thể đề nghị cơ quan BHXH điều chỉnh hoặc nhờ nhân sự hỗ trợ làm thủ tục.",
     keywords: ["cấp lại", "đổi thẻ", "mất thẻ", "hỏng thẻ"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      { title: "Lĩnh vực BHYT — BHXH Việt Nam", sourceUrl: BHXH_BHYT_PORTAL },
-      {
-        title: "Mẫu TK1-TS tham gia BHXH, BHYT 2026 — TLPL",
-        sourceUrl:
-          "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/mau-tk1-ts-moi-nhat-2026-mau-to-khai-tham-gia-bhxh-bhyt-18367.html",
-      },
-    ],
+    citations: [{ title: "Nghị định 188/2025/NĐ-CP", sourceUrl: "https://vanban.chinhphu.vn/?docid=214515&pageid=27160" }],
   },
   {
     slug: "official-bhyt-nghi-khong-luong",
@@ -197,18 +151,17 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
     question:
       "Tỷ lệ đóng BHTN của người lao động và doanh nghiệp là bao nhiêu?",
     answer:
-      "Theo bảng tỷ lệ đóng hiện hành, người lao động đóng 1% và người sử dụng lao động đóng 1% trên tiền lương làm căn cứ đóng BHTN. Mức đóng gộp với BHXH/BHYT trên cùng căn cứ lương do HR kê khai hàng tháng.",
+      "Thông thường bạn đóng 1% và công ty đóng thêm 1% trên mức lương làm căn cứ đóng BHTN. Khi xem bảng lương, hãy đối chiếu riêng phần công ty trừ vào lương của bạn.",
     keywords: ["tỷ lệ", "đóng", "bhtn", "1%"],
     sourceLabel: "OFFICIAL_LAW",
     citations: [
       { title: "Tỷ lệ đóng BHXH 2026 — TLPL", sourceUrl: TY_LE_DONG_2026_TLPL },
-      { title: "Luật Việc làm — TLPL", sourceUrl: LUAT_VIEC_LAM_TLPL },
     ],
   },
   {
     slug: "official-bhtn-dieu-kien-huong",
     categorySlug: "bhtn",
-    question: "Điều kiện hưởng trợ cấp thất nghiệp theo Luật Việc làm?",
+    question: "Tôi cần đáp ứng điều kiện nào để nhận trợ cấp thất nghiệp?",
     answer: BHTN_CONDITIONS,
     keywords: ["điều kiện", "12 tháng", "24 tháng", "3 tháng", "hồ sơ"],
     sourceLabel: "OFFICIAL_LAW",
@@ -272,26 +225,19 @@ export const OFFICIAL_BHYT_BHTN_FAQS: CuratedFaq[] = [
   {
     slug: "official-bhtn-hoc-nghe",
     categorySlug: "bhtn",
-    question: "Trợ cấp thất nghiệp có được đi học nghề không?",
+    question: "Đang nhận trợ cấp thất nghiệp, tôi có thể đăng ký học nghề không?",
     answer:
-      "Trong thời gian hưởng trợ cấp, người lao động có thể đăng ký học nghề ngắn hạn; được hỗ trợ học phí và hưởng trợ cấp thất nghiệp theo quy định tại Luật Việc làm và Nghị định 28/2015. Cần đăng ký học nghề tại cơ sở được cơ quan có thẩm quyền công nhận.",
+      "Bạn có thể đăng ký học nghề khi đang nhận trợ cấp thất nghiệp. Hãy hỏi nơi đang giải quyết trợ cấp về khóa học, cơ sở đào tạo và phần chi phí được hỗ trợ trước khi đăng ký.",
     keywords: ["học nghề", "học phí", "đào tạo"],
     sourceLabel: "OFFICIAL_LAW",
-    citations: [
-      {
-        title: "Luật Việc làm — TLPL",
-        sourceUrl: LUAT_VIEC_LAM_TLPL,
-        legalArticle: "Điều 55",
-      },
-      { title: "Nghị định 28/2015/NĐ-CP", sourceUrl: ND_28_2015_BHTN_TLPL },
-    ],
+    citations: [{ title: "Hỗ trợ người lao động tham gia đào tạo nghề", sourceUrl: "https://xaydungchinhsach.chinhphu.vn/huong-dan-tam-thoi-chi-tra-kinh-phi-ho-tro-nguoi-lao-dong-tham-gia-dao-tao-nang-cao-ky-nang-nghe-119260306095039234.htm" }],
   },
   {
     slug: "official-bhtn-cham-dong",
     categorySlug: "bhtn",
-    question: "Doanh nghiệp chậm đóng BHTN bị xử lý thế nào?",
+    question: "Công ty chậm đóng BHTN, tôi cần kiểm tra gì?",
     answer:
-      "Nghị định 274/2025/NĐ-CP (hướng dẫn Luật BHXH) quy định xử lý chậm đóng, trốn đóng BHXH bắt buộc và BHTN, khiếu nại và trách nhiệm của người sử dụng lao động. HR/C&B cần trích nộp đúng hạn để NLĐ không bị gián đoạn quyền lợi khi nghỉ việc.",
+      "Nếu thấy công ty chậm đóng BHTN, bạn hãy lưu bảng lương và đối chiếu những tháng bị thiếu với nhân sự.\n\nViệc xử lý còn tùy vào thời gian và lý do chậm đóng. Bạn có thể xem quy định về trách nhiệm của công ty trong Nghị định 274/2025/NĐ-CP.",
     keywords: ["chậm đóng", "trốn đóng", "phạt", "274/2025"],
     sourceLabel: "OFFICIAL_LAW",
     hrEscalation:
