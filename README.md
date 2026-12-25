@@ -19,7 +19,7 @@ Repository: [github.com/sycu8/bhxh-hr-assistant](https://github.com/sycu8/bhxh-h
 ## Tìm điều luật theo tình huống · 25/12/2026
 
 - Bổ sung 26 câu trả lời và 6 nguồn chính thức. Danh mục có 140 câu trả lời, 114 bài tham khảo và 47 nguồn. Thử “gtgc nửa năm”, “nghỉ ốm nửa ngày”, “BHYT gián đoạn”, “BHTN 9 tháng”, “khấu trừ lương”.
-- Tại `/nguon-phap-luat`, tìm theo tên, số hiệu, điều luật hoặc câu hỏi. Mở danh sách dưới từng văn bản để xem tình huống và điều được trích. Chỉ chuyển tiêu đề, đường dẫn và điều khoản công khai sang trình duyệt.
+- Tại `/nguon-phap-luat`, tìm theo tên, số hiệu, điều luật hoặc câu hỏi. Mở danh sách dưới từng văn bản để xem tình huống và điều được trích. Bộ lọc dùng tiêu đề, đường dẫn, từ khóa và điều khoản công khai. Tìm “Điều 9” khớp cả “Điều 8–10”, tách biệt số điều với số khoản và số hiệu văn bản.
 - Kiểm tra với `pnpm audit:policy-links` và `pnpm exec vitest run tests/policy-lookup.test.ts`. Giữ nguyên cấu hình triển khai, dữ liệu nhân sự và lịch tác vụ.
 
 ## Tra cứu chính sách · 25/12/2026

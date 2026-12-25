@@ -1,3 +1,4 @@
+import { filterPolicies, indexPolicies } from "@/lib/faq/policy-filter";
 import { policyReferences } from "@/lib/faq/policy-directory";
 import { publicSource } from "@/lib/faq/public-source";
 import { describe, expect, it } from "vitest";
@@ -64,6 +65,20 @@ describe("Tra cứu chính sách", () => {
         expect(directory[citation.sourceUrl].some((row) => row.slug === faq.slug)).toBe(true);
       }
     }
+  });
+
+  it("distinguishes cited articles from clauses, document numbers and dates", () => {
+    const index = indexPolicies(policyReferences());
+    const slugs = (query: string, group = "") =>
+      filterPolicies(index, query, group).flatMap((item) => item.questions.map((row) => row.slug));
+    expect(slugs("nghi chuyen ca")).toEqual(["nghi-chuyen-ca"]);
+    expect(slugs("Điều 110")).toEqual(["nghi-chuyen-ca"]);
+    expect(slugs("Điều 9")).toContain("bieu-thue-luy-tien");
+    expect(slugs("dieu 129")).toContain("khau-tru-luong");
+    expect(slugs("Điều 5")).not.toContain("om-nua-ngay");
+    expect(slugs("Điều 18 lao động")).toEqual([]);
+    expect(slugs("Điều 110", sources.health.group)).toEqual([]);
+    expect(filterPolicies(index, "253/2026").map((s) => s.sourceUrl)).toEqual([sources.family.sourceUrl]);
   });
 
   it("resolves the next tax question without retaining personal data", () => {

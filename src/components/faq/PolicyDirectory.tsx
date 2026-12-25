@@ -4,34 +4,15 @@ import type { policyReferences } from "@/lib/faq/policy-directory";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { sources } from "@/lib/data/policy-sources";
-import { normalizeSearch } from "@/lib/faq/search-text";
+import { filterPolicies, indexPolicies } from "@/lib/faq/policy-filter";
 
-const catalog = Object.values(sources).map((item) => ({
-  ...item,
-  text: normalizeSearch([item.group, item.title, item.topics].join(" ")),
-}));
-const groups = [...new Set(catalog.map((item) => item.group))];
+const groups = [...new Set(Object.values(sources).map((item) => item.group))];
 
 export function PolicyDirectory({ references }: { references: ReturnType<typeof policyReferences> }) {
-  const indexed = useMemo(() => catalog.map((item) => ({
-    ...item,
-    questions: references[item.sourceUrl].map((row) => ({
-      ...row, text: normalizeSearch(row.article + " " + row.question),
-    })),
-  })), [references]);
+  const indexed = useMemo(() => indexPolicies(references), [references]);
   const [filter, setFilter] = useState("");
   const [group, setGroup] = useState("");
-  const terms = normalizeSearch(filter).split(" ").filter(Boolean);
-  const matches = indexed.flatMap((item) => {
-    if (group && group !== item.group) return [];
-    const remaining = terms.filter((term) => !item.text.includes(term));
-    if (!remaining.length) return [item];
-    // Require all remaining terms in a single question, not across unrelated topics.
-    const questions = item.questions.filter((row) => remaining.every((term) =>
-      /^\d+$/.test(term) ? row.text.split(" ").includes(term) : row.text.includes(term),
-    ));
-    return questions.length ? [{ ...item, questions }] : [];
-  });
+  const matches = filterPolicies(indexed, filter, group);
 
   return (
     <div className="mt-7">
