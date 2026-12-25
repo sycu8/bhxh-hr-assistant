@@ -1,0 +1,42 @@
+name: Package verified insurance Worker
+on:
+  push:
+    branches: [build/insurance-350be86]
+permissions:
+  contents: read
+concurrency:
+  group: package-insurance-350be86
+  cancel-in-progress: true
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 350be863929cd3b1405a9eb3e712cbd006e5478d
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Package production code and assets without deployment credentials
+        env:
+          OPEN_NEXT_DEPLOY: "true"
+          WRANGLER_SEND_METRICS: "false"
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          node scripts/generate-wrangler-local.mjs
+          pnpm db:generate
+          pnpm exec opennextjs-cloudflare build --config wrangler.local.jsonc
+          pnpm exec wrangler deploy --config wrangler.local.jsonc --dry-run --outdir dist-worker
+          ls -lh dist-worker
+          tar -czf worker-release.tar.gz dist-worker .open-next/assets
+          sha256sum worker-release.tar.gz
+      - uses: actions/upload-artifact@v5
+        with:
+          name: worker-350be86
+          path: worker-release.tar.gz
+          retention-days: 1
+          compression-level: 0
