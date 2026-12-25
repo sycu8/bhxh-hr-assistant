@@ -250,6 +250,11 @@ export class AiAnswerService {
       !input.categorySlug &&
       query.phrase.includes("khong luong") &&
       !/\b(?:bhxh|bhyt|bhtn)\b/.test(query.phrase);
+    const leaveQuestions = unpaidLeave
+      ? ["nghi-khong-luong-14-ngay", "official-bhyt-nghi-khong-luong"]
+          .map(getCuratedFaqBySlug)
+          .flatMap((faq) => (faq?.citations.length ? [faq.question] : []))
+      : [];
     const broad = isBroadQuery(question) || unpaidLeave;
     const best =
       first && !broad && !first.hit.referenceOnly && first.hit.score >= 0.61
@@ -271,13 +276,13 @@ export class AiAnswerService {
         "Đây là thông tin gần với câu hỏi của bạn. Hãy kiểm tra lại điều kiện trong nguồn bên dưới trước khi áp dụng.",
       );
     }
-    const fallback = !first
+    const fallback = !first && !leaveQuestions.length
       ? INSUFFICIENT_SOURCE_MESSAGE
       : unpaidLeave
         ? "Bạn đang hỏi về việc đóng BHXH hay thời hạn sử dụng thẻ BHYT trong tháng nghỉ không lương? Hãy chọn loại bảo hiểm bên dưới."
         : broad
           ? "Bạn muốn biết về mức đóng, quyền lợi hay thủ tục? Chọn một câu hỏi bên dưới để xem chi tiết."
-          : first.hit.referenceOnly
+          : first?.hit.referenceOnly
             ? "Mình tìm thấy bài viết về trường hợp này, nhưng phần trích dẫn chưa đủ để kết luận. Bạn có thể mở bài gốc bên dưới."
             : "Các tài liệu dưới đây có liên quan, nhưng chưa đủ để trả lời chính xác. Bạn thử thêm loại bảo hiểm hoặc thời điểm xảy ra sự việc nhé.";
     const card: AnswerCardDto = {
@@ -288,7 +293,9 @@ export class AiAnswerService {
       confidenceLevel,
       needsHrReview: sensitive || confidenceLevel !== "HIGH",
       warnings,
-      suggestedFollowUpQuestions: followUps(best, results),
+      suggestedFollowUpQuestions: leaveQuestions.length
+        ? leaveQuestions
+        : followUps(best, results),
       relatedFaqSlug: best?.slug ?? null,
       relatedFaqId: best?.hit.type === "faq" && !best.slug ? best.hit.id : null,
     };

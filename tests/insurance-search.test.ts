@@ -43,8 +43,10 @@ describe("Vietnamese insurance lookup", () => {
     ["dieu kien huong thai san", "dieu-kien-thai-san-sinh-con"],
     ["chồng nghỉ khi vợ sinh", "chong-nghi-khi-vo-sinh"],
     ["hồ sơ thai sản", "ho-so-thai-san-sinh-con"],
+    ["sinh em bé được bao nhiêu tiền", "muc-huong-thai-san"],
     ["muc huong thai san", "muc-huong-thai-san"],
     ["nghi om duoc bao nhieu ngay", "nghi-om-bao-nhieu-ngay"],
+    ["Em mới vào làm có đóng bảo hiểm không ạ", "bat-buoc-tham-gia-bhxh"],
     ["mức đóng BHXH", "ty-le-dong-bhxh"],
     ["nghi om can giay to gi", "nghi-om-benh"],
     ["nghỉ việc có nhận BHTN không", "dieu-kien-tro-cap-that-nghiep"],
@@ -82,6 +84,17 @@ describe("Vietnamese insurance lookup", () => {
       const { answer } = await setup().lookup(question);
       expect(answer.citations, question).toHaveLength(0);
       expect(answer.needsHrReview).toBe(true);
+    }
+  });
+  it("offers both insurance questions even with extra conversational wording", async () => {
+    const { lookup } = setup();
+    const { answer } = await lookup(
+      "mình xin nghỉ không lương 1 tháng thì có phải đóng bảo hiểm ko",
+    );
+    expect(answer.citations).toHaveLength(0);
+    expect(answer.suggestedFollowUpQuestions).toHaveLength(2);
+    for (const suggestion of answer.suggestedFollowUpQuestions) {
+      expect((await lookup(suggestion)).answer.matchedTitle).toBe(suggestion);
     }
   });
   it("does not surface sample content even when approved", async () => {

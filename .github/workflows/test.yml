@@ -28,6 +28,9 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
       # Five HTTP regression tests run against the candidate build in the e2e job.
       - name: Vitest (isolated)
         run: pnpm exec vitest run --exclude tests/uat-realistic-scenarios.test.ts

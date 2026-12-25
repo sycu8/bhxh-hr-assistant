@@ -197,11 +197,12 @@ test.describe("Major capability scenarios (E2E layer)", () => {
     test("[S5-E2] primary nav covers search, FAQ, HR, tools", async ({ page }) => {
       await gotoStable(page, "/");
       const nav = mainNav(page);
-      for (const label of ["Tra cứu", "FAQ", "Hỏi HR"]) {
-        await expect(nav.getByRole("link", { name: label })).toBeVisible();
-      }
       await page.setViewportSize({ width: 1280, height: 800 });
+      await expect(nav.getByRole("link", { name: "Tra cứu" })).toBeVisible();
       await expect(nav.getByRole("link", { name: "Công cụ" })).toBeVisible();
+      await nav.getByRole("button", { name: "Khác" }).click();
+      await expect(nav.getByRole("menuitem", { name: "FAQ" })).toHaveAttribute("href", "/hoi-dap");
+      await expect(nav.getByRole("menuitem", { name: "Hỏi HR" })).toHaveAttribute("href", "/ask-hr");
     });
   });
 });

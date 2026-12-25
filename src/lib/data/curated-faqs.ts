@@ -193,7 +193,7 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     question: "Tôi có bắt buộc phải tham gia BHXH, BHYT, BHTN không?",
     answer:
       "Nếu hợp đồng của bạn thuộc diện bắt buộc, bạn và công ty phải tham gia BHXH. Với người lao động Việt Nam, hợp đồng lao động từ đủ 1 tháng thường thuộc diện này.\n\nĐể biết mình có phải đóng cả BHYT và BHTN hay không, bạn hãy kiểm tra loại hợp đồng và nhóm tham gia với bộ phận nhân sự.",
-    keywords: ["bắt buộc", "tham gia", "bhxh", "bhyt", "bhtn", "đóng"],
+    keywords: ["bắt buộc", "tham gia", "bhxh", "bhyt", "bhtn", "đóng", "mới vào làm", "đóng bảo hiểm"],
     sourceLabel: "OFFICIAL_LAW",
     eligibility:
       "Người lao động làm việc theo hợp đồng lao động thuộc phạm vi Luật Lao động (trừ các trường hợp luật quy định khác).",

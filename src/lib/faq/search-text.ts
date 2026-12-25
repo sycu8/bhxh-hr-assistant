@@ -23,6 +23,7 @@ export function normalizeSearch(text: string) {
     .replace(/\b(?:ko|khong huong|khong an|k) luong\b/g, "khong luong")
     .replace(/\bkhong (?:duoc )?huong bhtn\b/g, "loaitru bhtn")
     .replace(/\b(?:giay to|thu tuc)\b/g, "ho so")
+    .replace(/\bsinh (?:em )?be\b/g, "sinh con")
     .replace(/\bnghi sinh\b/g, "nghi thai san")
     .replace(/\b(?:con thu 2|be thu hai|be thu 2)\b/g, "con thu hai")
     .replace(/\b1 lan\b/g, "mot lan")
