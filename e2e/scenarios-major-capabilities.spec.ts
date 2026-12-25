@@ -68,6 +68,17 @@ test.describe("Major capability scenarios (E2E layer)", () => {
     });
   });
 
+  test("ask and search agree with database logging enabled", async ({ request }) => {
+    const query = "ho so thai san";
+    const search = await request.post("/api/search", { data: { query } });
+    const ask = await request.post("/api/ask", { data: { question: query } });
+    expect(search.status()).toBe(200);
+    expect(ask.status()).toBe(200);
+    const expected = (await search.json()).data.answer;
+    expect(expected.relatedFaqSlug).toBe("ho-so-thai-san-sinh-con");
+    expect((await ask.json()).data.answer).toEqual(expected);
+  });
+
   test("search suggestions, repeated lookups and topic changes on mobile", async ({page}) => {
     await page.setViewportSize({width:390, height:844});
     await gotoStable(page, "/search");

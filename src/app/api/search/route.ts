@@ -2,7 +2,7 @@ import { ok, parseJsonBody, withApiHandler } from "@/lib/api/response";
 import { publicLookup } from "@/lib/server/deps";
 import { searchBodySchema } from "@/lib/validators/search.schema";
 import { getEdgeFeatureFlags } from "@/lib/cloudflare/edge-feature-flags";
-import { logSearchQuery } from "@/lib/services/search-analytics.service";
+import { recordLookup } from "@/lib/services/search-analytics.service";
 import {
   assertTurnstileVerified,
   readTurnstileTokenFromBody,
@@ -45,20 +45,6 @@ export const POST = withApiHandler(async (req: Request) => {
     hitLimit: body.hitLimit,
   });
 
-  try {
-    if (serverDeps.questionLogRepo)
-      await logSearchQuery({
-        question: data.query,
-        answer: data.answer.citations.length ? data.answer.shortAnswer : null,
-        confidenceLevel: data.answer.confidenceLevel,
-        needsHrReview: data.answer.needsHrReview,
-        resultCount: data.hits.length,
-        hasAnswer: data.answer.citations.length > 0,
-        categorySlug: body.categorySlug,
-      });
-  } catch (error) {
-    console.error("[search/log]", error);
-  }
-
+  if (serverDeps.questionLogRepo) await recordLookup(data, body.categorySlug);
   return ok(data);
 });

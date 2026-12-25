@@ -33,3 +33,25 @@ export async function logSearchQuery(input: SearchLogInput) {
     },
   });
 }
+
+/** Recording a lookup must never replace a successfully sourced answer with a 500. */
+export async function recordLookup(
+  data: import("@/lib/types/answer-card").SearchResponseDto,
+  categorySlug?: string,
+) {
+  const { query, hits, answer } = data;
+  const hasAnswer = answer.citations.length > 0;
+  try {
+    await logSearchQuery({
+      question: query,
+      answer: hasAnswer ? answer.shortAnswer : null,
+      confidenceLevel: answer.confidenceLevel,
+      needsHrReview: answer.needsHrReview,
+      resultCount: hits.length,
+      hasAnswer,
+      categorySlug,
+    });
+  } catch {
+    console.warn("[search/log] Could not save lookup");
+  }
+}

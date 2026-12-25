@@ -1,3 +1,4 @@
+import { recordLookup } from "@/lib/services/search-analytics.service";
 import { ok, parseJsonBody, withApiHandler } from "@/lib/api/response";
 import { publicLookup } from "@/lib/server/deps";
 import { askBodySchema } from "@/lib/validators/ask.schema";
@@ -14,19 +15,12 @@ export const POST = withApiHandler(async (req: Request) => {
   const body = askBodySchema.parse(raw);
 
   const serverDeps = publicLookup();
-  const { card, prismaConfidence } = await serverDeps.aiAnswerService.ask({
-    question: body.question,
+  const data = await serverDeps.searchService.search({
+    query: body.question,
     employeeGroup: body.employeeGroup,
     categorySlug: body.categorySlug,
+    hitLimit: 12,
   });
-
-  await serverDeps.questionLogRepo?.create({
-    question: body.question,
-    normalizedQuestion: body.question.toLowerCase().replace(/\s+/g, " "),
-    answer: card.shortAnswer,
-    confidenceLevel: prismaConfidence,
-    needsHrReview: card.needsHrReview,
-  });
-
-  return ok({ answer: card });
+  if (serverDeps.questionLogRepo) await recordLookup(data, body.categorySlug);
+  return ok({ answer: data.answer });
 });
