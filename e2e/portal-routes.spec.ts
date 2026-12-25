@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type BrowserContext } from "@playwright/test";
 import { hasDb, loginEmployeeViaUi, QA_ADMIN_EMAIL, QA_ADMIN_PASSWORD } from "./auth-helpers";
 import { gotoStable } from "./helpers";
 
@@ -13,9 +13,20 @@ const EMPLOYEE_ROUTES = [
 ] as const;
 
 test.describe("Employee portal pages (authenticated)", () => {
-  test.beforeEach(async ({ page }) => {
-    test.skip(!hasDb, "DATABASE_URL not set");
-    await loginEmployeeViaUi(page);
+  test.skip(!hasDb, "DATABASE_URL not set");
+  // One real UI login per worker. Each page gets an isolated copy of the session.
+  let cookies: Awaited<ReturnType<BrowserContext["cookies"]>>;
+  test.beforeAll(async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL });
+    try {
+      await loginEmployeeViaUi(await context.newPage());
+      cookies = await context.cookies();
+    } finally {
+      await context.close();
+    }
+  });
+  test.beforeEach(async ({ context }) => {
+    await context.addCookies(cookies);
   });
 
   for (const spec of EMPLOYEE_ROUTES) {

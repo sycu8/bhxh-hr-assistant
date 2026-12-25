@@ -1,3 +1,4 @@
+import { suggestions } from "@/lib/faq/suggestions";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -38,16 +39,19 @@ export default function SearchPage() {
           Tra cứu bảo hiểm BHXH, BHYT, BHTN
         </h1>
         <p className="mt-2 max-w-prose text-pretty text-sm leading-relaxed text-muted-foreground">
-          Chọn câu hỏi phổ biến hoặc nhập tình huống — hệ thống trả lời ngắn
-          gọn kèm nguồn căn cứ.
+          Bạn muốn biết mình được hưởng gì, cần giấy tờ nào hay phải nộp khi
+          nào?
         </p>
       </header>
+      <Suspense fallback={<SearchFallback />}>
+        <SearchClient suggestions={suggestions} />
+      </Suspense>
       <section
         aria-label="Câu hỏi phổ biến"
-        className="mx-auto max-w-4xl px-4 pt-8 sm:px-6 lg:max-w-5xl"
+        className="pb-10 mx-auto max-w-4xl px-4 pt-8 sm:px-6 lg:max-w-5xl"
       >
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Câu hỏi phổ biến — trả lời sẵn
+          Câu hỏi thường gặp
         </h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {PRIORITY_QUERIES.map((q) => (
@@ -56,15 +60,12 @@ export default function SearchPage() {
                 href={priorityQueryPath(q.expectedSlug)}
                 className="block rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-medium leading-snug shadow-sm transition hover:border-primary/30 hover:bg-muted/40"
               >
-                {q.query}
+                {q.query.charAt(0).toUpperCase() + q.query.slice(1)}?
               </Link>
             </li>
           ))}
         </ul>
       </section>
-      <Suspense fallback={<SearchFallback />}>
-        <SearchClient />
-      </Suspense>
     </>
   );
 }

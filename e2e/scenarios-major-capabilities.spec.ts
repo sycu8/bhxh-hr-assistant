@@ -63,9 +63,30 @@ test.describe("Major capability scenarios (E2E layer)", () => {
       await expect(page.getByText(/BHXH, BHYT, BHTN/i).first()).toBeVisible({
         timeout: 15_000,
       });
-      await expect(page.getByText(/Tin cậy cao|Cần đối chiếu|Cần HR/i).first()).toBeVisible();
+      await expect(page.getByText(/Khớp với câu hỏi|Cần đối chiếu|Cần HR/i).first()).toBeVisible();
       await expect(page.locator("body")).not.toContainText("Application error");
     });
+  });
+
+  test("search suggestions, repeated lookups and topic changes on mobile", async ({page}) => {
+    await page.setViewportSize({width:390, height:844});
+    await gotoStable(page, "/search");
+    const input = page.getByLabel("Từ khóa tra cứu");
+    await input.fill("ho so thai san");
+    await expect(page.getByRole("option", {name:/Hồ sơ hưởng thai sản khi sinh con/})).toBeVisible();
+    await input.press("ArrowDown");
+    await input.press("Enter");
+    const card = page.getByLabel("Kết quả trả lời");
+    await expect(card).toContainText("giấy khai sinh");
+    await input.fill("nghi ko luong 14 ngay");
+    await input.press("Enter");
+    await expect(card).toContainText("BHXH hay");
+    await page.getByRole("combobox", {name:"Chủ đề"}).selectOption("bhyt");
+    await expect(card.getByRole("link", {name:"Xem câu trả lời đầy đủ"})).toHaveAttribute("href", "/hoi-dap/official-bhyt-nghi-khong-luong");
+    await expect(page).toHaveURL(/category=bhyt/);
+    await page.goBack();
+    await expect(card).toContainText("BHXH hay");
+    await expect(page.locator("body")).not.toContainText("dữ liệu mẫu MVP");
   });
 
   test.describe("S2 — FAQ hub and topic browsing", () => {
@@ -176,11 +197,12 @@ test.describe("Major capability scenarios (E2E layer)", () => {
     test("[S5-E2] primary nav covers search, FAQ, HR, tools", async ({ page }) => {
       await gotoStable(page, "/");
       const nav = mainNav(page);
-      for (const label of ["Tra cứu", "FAQ", "Hỏi HR"]) {
-        await expect(nav.getByRole("link", { name: label })).toBeVisible();
-      }
       await page.setViewportSize({ width: 1280, height: 800 });
+      await expect(nav.getByRole("link", { name: "Tra cứu" })).toBeVisible();
       await expect(nav.getByRole("link", { name: "Công cụ" })).toBeVisible();
+      await nav.getByRole("button", { name: "Khác" }).click();
+      await expect(nav.getByRole("menuitem", { name: "FAQ" })).toHaveAttribute("href", "/hoi-dap");
+      await expect(nav.getByRole("menuitem", { name: "Hỏi HR" })).toHaveAttribute("href", "/ask-hr");
     });
   });
 });

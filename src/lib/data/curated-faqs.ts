@@ -6,16 +6,13 @@ export type CuratedFaqCitation = {
 };
 
 export type CuratedSourceLabel =
-  | "OFFICIAL_LAW"
-  | "INTERNAL_POLICY"
-  | "REFERENCE_ARTICLE"
-  | "HR_APPROVED";
+  "OFFICIAL_LAW" | "INTERNAL_POLICY" | "REFERENCE_ARTICLE" | "HR_APPROVED";
 
 export type CuratedFaq = {
   slug: string;
   categorySlug: string;
   question: string;
-  /** Một đoạn trả lời đủ ý, ngắn gọn — không tách phần giải thích dài. */
+  /** Trả lời trực tiếp, tách riêng điều kiện và bước tiếp theo khi cần. */
   answer: string;
   citations: CuratedFaqCitation[];
   /** Từ khóa hỗ trợ khớp câu hỏi tự nhiên. */
@@ -31,17 +28,172 @@ export type CuratedFaq = {
 };
 
 import { LUATVIETNAM_BAO_HIEM_FAQS } from "@/lib/data/luatvietnam-bao-hiem-faqs";
-import { OFFICIAL_BHYT_BHTN_FAQS } from "@/lib/data/official-bhyt-bhtn-faqs";
+import {
+  OFFICIAL_BHYT_BHTN_FAQS,
+  BHTN_CONDITIONS,
+  BHTN_SOURCE,
+} from "@/lib/data/official-bhyt-bhtn-faqs";
+
+function bhxhLaw(legalArticle: string): CuratedFaqCitation {
+  return {
+    title: "Luật Bảo hiểm xã hội 2024",
+    legalArticle,
+    sourceUrl:
+      "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+  };
+}
 
 /** FAQ do HR soạn tay — ưu tiên khi trùng câu hỏi với nguồn crawl. */
 const HAND_CURATED_FAQS: CuratedFaq[] = [
+  {
+    slug: "ho-so-thai-san-sinh-con",
+    categorySlug: "thai-san",
+    question: "Hồ sơ hưởng thai sản khi sinh con cần giấy tờ gì?",
+    answer:
+      "Thông thường bạn chỉ cần chọn một trong ba giấy tờ của bé để chứng minh việc sinh con. Bạn có thể dùng bản sao giấy khai sinh, trích lục khai sinh hoặc bản sao giấy chứng sinh.\n\nMột số trường hợp cần bổ sung giấy tờ. Ví dụ, nếu bố xin nghỉ vì vợ sinh mổ hoặc sinh con dưới 32 tuần mà giấy chứng sinh chưa ghi rõ, hãy xin thêm xác nhận của cơ sở y tế.",
+    keywords: [
+      "hồ sơ thai sản",
+      "giấy tờ",
+      "chứng sinh",
+      "khai sinh",
+      "thủ tục",
+    ],
+    relatedSlugs: ["dieu-kien-thai-san-sinh-con", "muc-huong-thai-san"],
+    citations: [bhxhLaw("Điều 61")],
+  },
+  {
+    slug: "muc-huong-thai-san",
+    categorySlug: "thai-san",
+    question: "Mức hưởng thai sản khi sinh con được tính thế nào?",
+    answer:
+      "Nếu đủ điều kiện hưởng chế độ thai sản khi sinh con, mỗi tháng bạn nhận 100% mức lương bình quân dùng để đóng BHXH bắt buộc của 6 tháng gần nhất trước khi nghỉ. Ví dụ, nếu mức bình quân là 12 triệu đồng thì trợ cấp cho một tháng nghỉ trọn vẹn là 12 triệu đồng.\n\nNgoài khoản này, người đủ điều kiện còn được nhận trợ cấp một lần cho mỗi con bằng 2 lần mức tham chiếu tại tháng sinh.",
+    keywords: [
+      "tiền thai sản",
+      "trợ cấp thai sản",
+      "bao nhiêu tiền",
+      "cách tính",
+    ],
+    relatedSlugs: ["dieu-kien-thai-san-sinh-con", "ho-so-thai-san-sinh-con"],
+    citations: [bhxhLaw("Điều 58 và 59")],
+  },
+  {
+    slug: "chong-nghi-khi-vo-sinh",
+    categorySlug: "thai-san",
+    question: "Vợ sinh con thì chồng được nghỉ mấy ngày?",
+    answer:
+      "Nếu đang đóng BHXH bắt buộc, khi vợ sinh một con, bạn thường được nghỉ 5 ngày làm việc, hoặc 7 ngày nếu vợ sinh mổ hay bé sinh dưới 32 tuần. Từ 01/07/2026, nếu vợ sinh con thứ hai và đủ điều kiện theo Luật Dân số, bạn được nghỉ 10 ngày làm việc.\n\nNếu vợ sinh đôi, thời gian nghỉ là 10 ngày làm việc, hoặc 14 ngày khi sinh mổ. Với mỗi bé từ bé thứ ba trong cùng lần sinh, bạn được nghỉ thêm 3 ngày làm việc.",
+    keywords: [
+      "nghỉ thai sản nam",
+      "bố",
+      "vợ sinh mổ",
+      "sinh đôi",
+      "chồng nghỉ",
+    ],
+    relatedSlugs: ["nghi-dinh-168-thai-san-con-hai", "ho-so-thai-san-sinh-con"],
+    citations: [
+      bhxhLaw("Điều 53"),
+      {
+        title: "Chế độ khi sinh con thứ hai",
+        sourceUrl:
+          "https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-che-do-thai-san-khi-sinh-con-thu-hai-119260704091055941.htm",
+      },
+    ],
+  },
+  {
+    slug: "nghi-om-bao-nhieu-ngay",
+    categorySlug: "om-dau",
+    question: "Một năm được nghỉ ốm hưởng BHXH bao nhiêu ngày?",
+    answer:
+      "Trong điều kiện làm việc bình thường, số ngày nghỉ ốm tối đa mỗi năm phụ thuộc vào thời gian bạn đã đóng BHXH bắt buộc.\n\n• Dưới 15 năm được nghỉ 30 ngày.\n• Từ đủ 15 đến dưới 30 năm được nghỉ 40 ngày.\n• Từ đủ 30 năm trở lên được nghỉ 60 ngày.\n\nCác mốc trên tính theo ngày làm việc. Một số công việc nặng nhọc, địa bàn đặc biệt khó khăn hoặc bệnh cần chữa trị dài ngày có quy định riêng.",
+    keywords: ["nghỉ bệnh", "mấy ngày", "nghỉ ốm bao lâu"],
+    relatedSlugs: ["nghi-om-benh"],
+    citations: [bhxhLaw("Điều 43")],
+  },
+  {
+    slug: "dieu-kien-thai-san-sinh-con",
+    categorySlug: "thai-san",
+    question: "Điều kiện hưởng thai sản khi sinh con là gì?",
+    answer:
+      "Nếu bạn là lao động nữ sinh con, thông thường bạn cần đóng BHXH bắt buộc đủ 6 tháng trong 12 tháng liền kề trước khi sinh. Nếu đã đủ điều kiện, bạn vẫn có thể hưởng chế độ dù đã nghỉ việc trước khi sinh.\n\nNếu phải nghỉ dưỡng thai theo chỉ định và đã đóng BHXH bắt buộc từ đủ 12 tháng, mốc cần xét là 3 tháng đóng trong 12 tháng trước khi sinh. Nếu phải nghỉ để điều trị vô sinh, mốc cần xét là 6 tháng đóng trong 24 tháng trước khi sinh.",
+    keywords: [
+      "đóng BHXH",
+      "bao lâu",
+      "mấy tháng",
+      "điều kiện",
+      "nghỉ việc trước khi sinh",
+    ],
+    relatedSlugs: ["che-do-thai-san-tom-tat", "nghi-dinh-168-thai-san-con-hai"],
+    citations: [
+      {
+        title: "Luật BHXH 2024",
+        legalArticle: "Điều 50",
+        sourceUrl:
+          "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+      },
+    ],
+  },
+  {
+    slug: "ty-le-dong-bhxh",
+    categorySlug: "bhxh",
+    question: "Mức đóng BHXH của người lao động là bao nhiêu?",
+    answer:
+      "Nếu bạn làm việc theo hợp đồng lao động thuộc diện đóng BHXH bắt buộc, thông thường phần bạn đóng vào quỹ hưu trí và tử tuất là 8% tiền lương làm căn cứ đóng.\n\nVí dụ, nếu lương làm căn cứ đóng là 10 triệu đồng mỗi tháng, phần BHXH của bạn là 800.000 đồng. BHYT và BHTN được tính riêng.",
+    keywords: ["tỷ lệ đóng", "phần trăm", "trừ lương"],
+    relatedSlugs: ["muc-dong-bhxh-bhyt-bhtn", "phu-cap-khong-dong-bhxh"],
+    citations: [
+      {
+        title: "Luật BHXH 2024",
+        legalArticle: "Điều 33",
+        sourceUrl:
+          "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+      },
+    ],
+  },
+  {
+    slug: "thu-viec-dong-bhxh",
+    categorySlug: "bhxh",
+    question: "Thử việc có được đóng BHXH không?",
+    answer:
+      "Bạn xem lại loại hợp đồng mình đã ký nhé. Nếu chỉ ký hợp đồng thử việc riêng, bạn không thuộc diện đóng BHXH bắt buộc theo hợp đồng đó.\n\nNếu thời gian thử việc được ghi trong hợp đồng lao động, việc đóng BHXH sẽ căn cứ vào hợp đồng lao động này. Với người lao động Việt Nam, hợp đồng từ đủ 1 tháng thường thuộc diện tham gia.",
+    keywords: ["thử việc", "hợp đồng thử việc", "đóng BHXH"],
+    relatedSlugs: ["bat-buoc-tham-gia-bhxh", "muc-dong-bhxh-bhyt-bhtn"],
+    citations: [
+      {
+        title: "BHXH Việt Nam – Đóng BHXH trong thời gian thử việc",
+        sourceUrl:
+          "https://chinhsachonline.chinhphu.vn/quy-dinh-ve-dong-bhxh-bat-buoc-trong-thoi-gian-thu-viec-93239.htm",
+      },
+    ],
+  },
+  {
+    slug: "rut-bhxh-mot-lan",
+    categorySlug: "bhxh",
+    question: "Nghỉ việc bao lâu thì được rút BHXH một lần?",
+    answer:
+      "Mốc 12 tháng phụ thuộc vào thời điểm bạn bắt đầu đóng BHXH. Nếu còn thời gian đóng trước ngày 01/07/2025 và tổng thời gian đóng chưa đủ 20 năm, bạn có thể đề nghị hưởng một lần sau 12 tháng không thuộc diện đóng BHXH bắt buộc và cũng không đóng BHXH tự nguyện.\n\nNếu bắt đầu đóng từ ngày 01/07/2025, chỉ nghỉ việc đủ 12 tháng thì chưa đủ điều kiện. Luật có quy định riêng cho các trường hợp khác, chẳng hạn ra nước ngoài định cư.",
+    keywords: [
+      "rút sổ",
+      "lãnh BHXH 1 lần",
+      "BHXH một lần",
+      "nhận BHXH",
+      "sau 1 năm",
+    ],
+    citations: [
+      {
+        title: "Luật Bảo hiểm xã hội 2024",
+        legalArticle: "Điều 70",
+        sourceUrl:
+          "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+      },
+    ],
+  },
   {
     slug: "bat-buoc-tham-gia-bhxh",
     categorySlug: "bhxh",
     question: "Tôi có bắt buộc phải tham gia BHXH, BHYT, BHTN không?",
     answer:
-      "Trong quan hệ lao động thuộc phạm vi Luật Lao động, người sử dụng lao động và người lao động phải tham gia BHXH, BHYT, BHTN theo quy định. Các trường hợp miễn hoặc không thuộc đối tượng phải căn cứ luật chuyên ngành và hợp đồng cụ thể.",
-    keywords: ["bắt buộc", "tham gia", "bhxh", "bhyt", "bhtn", "đóng"],
+      "Nếu hợp đồng của bạn thuộc diện bắt buộc, bạn và công ty phải tham gia BHXH. Với người lao động Việt Nam, hợp đồng lao động từ đủ 1 tháng thường thuộc diện này.\n\nĐể biết mình có phải đóng cả BHYT và BHTN hay không, bạn hãy kiểm tra loại hợp đồng và nhóm tham gia với bộ phận nhân sự.",
+    keywords: ["bắt buộc", "tham gia", "bhxh", "bhyt", "bhtn", "đóng", "mới vào làm", "đóng bảo hiểm"],
     sourceLabel: "OFFICIAL_LAW",
     eligibility:
       "Người lao động làm việc theo hợp đồng lao động thuộc phạm vi Luật Lao động (trừ các trường hợp luật quy định khác).",
@@ -75,13 +227,15 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     question:
       "Nghỉ không hưởng lương từ 14 ngày làm việc trở lên thì tháng đó có đóng BHXH không?",
     answer:
-      "Thông thường, nếu trong tháng người lao động không hưởng tiền lương từ 14 ngày làm việc trở lên thì không phải đóng BHXH tháng đó, trừ các ngoại lệ theo văn bản hướng dẫn. Trường hợp nghỉ ốm, thai sản, tháng đầu vào làm hoặc quay lại làm cần HR/C&B đối chiếu hồ sơ.",
+      "Nếu trong cùng một tháng bạn có từ 14 ngày làm việc không hưởng lương, thông thường bạn và công ty không phải đóng BHXH tháng đó. Bạn hãy đếm theo ngày làm việc trên bảng công.\n\nHai bên vẫn có thể thỏa thuận tiếp tục đóng theo mức làm căn cứ của tháng gần nhất. Nếu bạn nghỉ ốm hoặc nghỉ thai sản, hãy kiểm tra theo chế độ tương ứng.",
     keywords: ["nghỉ không lương", "14 ngày", "đóng bhxh", "tháng"],
+    relatedSlugs: ["muc-dong-bhxh-bhyt-bhtn"],
     citations: [
       {
-        title: "Xác định đóng BHXH theo số ngày không hưởng lương — Chính sách online",
+        title: "BHXH TP.HCM – Cách tính số ngày không hưởng lương",
+        legalArticle: "Khoản 5 Điều 33 Luật BHXH 2024",
         sourceUrl:
-          "http://www.chinhsachonline.chinhphu.vn/xac-dinh-dong-bhxh-can-cu-so-ngay-khong-huong-luong-trong-thang-84744.htm",
+          "https://chinhsachonline.chinhphu.vn/xac-dinh-dong-bhxh-can-cu-so-ngay-khong-huong-luong-trong-thang-84744.htm",
       },
     ],
   },
@@ -90,9 +244,16 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "bhxh",
     question: "BHXH, BHYT, BHTN được tính trên khoản lương nào?",
     answer:
-      "Mức đóng BHXH, BHYT, BHTN tính trên tiền lương làm căn cứ đóng bảo hiểm (gồm lương, phụ cấp và các khoản bổ sung theo quy định, trừ các khoản không đóng). Tỷ lệ đóng của người lao động và người sử dụng lao động do Chính phủ quy định theo từng thời kỳ.",
+      "Bạn hãy tìm dòng “lương làm căn cứ đóng bảo hiểm” trên phiếu lương. Số tiền này có thể khác với lương thực nhận.\n\nVới lương do doanh nghiệp quyết định, căn cứ đóng BHXH gồm lương theo công việc hoặc chức danh, phụ cấp lương và các khoản bổ sung đã thỏa thuận trả đều đặn, ổn định mỗi kỳ. Bạn có thể nhờ nhân sự tách riêng từng khoản và mức trần áp dụng cho mỗi loại bảo hiểm.",
     keywords: ["mức đóng", "lương", "căn cứ", "tỷ lệ", "phụ cấp"],
+    relatedSlugs: ["phu-cap-khong-dong-bhxh", "luong-co-so-2-53-2026"],
     citations: [
+      {
+        title: "Cách xác định tiền lương đóng BHXH",
+        legalArticle: "Điều 31 Luật BHXH 2024",
+        sourceUrl:
+          "https://xaydungchinhsach.chinhphu.vn/quy-dinh-can-cu-ty-le-dong-bhxh-119240726084122076.htm",
+      },
       {
         title: "Tỷ lệ đóng BHXH 2026 theo đối tượng — TLPL",
         sourceUrl:
@@ -118,18 +279,21 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
   {
     slug: "dieu-kien-tro-cap-that-nghiep",
     categorySlug: "bhtn",
-    question: "Điều kiện để hưởng trợ cấp thất nghiệp (BHTN) là gì?",
-    answer:
-      "Cần chấm dứt hợp đồng lao động đúng quy định, đã đóng BHTN đủ thời gian tối thiểu (thường 12 tháng trong 24 tháng trước khi nghỉ) và nộp hồ sơ tại trung tâm dịch vụ việc làm trong thời hạn luật định (thường 3 tháng kể từ ngày chấm dứt HĐLĐ).",
-    keywords: ["bhtn", "thất nghiệp", "trợ cấp", "điều kiện", "nghỉ việc"],
-    citations: [
-      {
-        title: "VBHN Luật Việc làm — hướng dẫn BHTN (Công báo)",
-        sourceUrl:
-          "https://congbao.chinhphu.vn/tai-ve-van-ban-so-3305-vbhn-bldtbxh-42445-51195?format=pdf",
-        legalArticle: "Điều 52 Luật Việc làm",
-      },
+    question: "Điều kiện hưởng trợ cấp thất nghiệp (BHTN) là gì?",
+    answer: BHTN_CONDITIONS,
+    keywords: [
+      "hưởng",
+      "nhận",
+      "nghỉ việc hưởng bhtn",
+      "hạn nộp",
+      "bhtn",
+      "thất nghiệp",
+      "trợ cấp",
+      "điều kiện",
+      "nghỉ việc",
     ],
+    relatedSlugs: ["official-bhtn-ho-so", "official-bhtn-muc-tro-cap"],
+    citations: [BHTN_SOURCE],
   },
   {
     slug: "quy-trinh-thu-bhxh-595",
@@ -141,7 +305,8 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     citations: [
       {
         title: "Quyết định 595/QĐ-BHXH — Quy trình thu BHXH, BHYT, BHTN",
-        sourceUrl: "https://tthc.hue.gov.vn/Content/Vanban/chitiet?iVanBan=3536",
+        sourceUrl:
+          "https://tthc.hue.gov.vn/Content/Vanban/chitiet?iVanBan=3536",
       },
     ],
   },
@@ -150,16 +315,40 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "thai-san",
     question: "Nghỉ thai sản được hưởng chế độ như thế nào?",
     answer:
-      "Theo Luật Dân số 2025 (có hiệu lực từ 01/7/2026): lao động nữ nghỉ 7 tháng, nam nghỉ 10 ngày làm việc khi vợ sinh. Trợ cấp thai sản từ BHXH nếu đủ điều kiện đóng. CBNV FPT Telecom còn được hưởng thêm chính sách hỗ trợ sinh con và trợ cấp bổ sung Công ty (1069/QĐ-FTEL) — xem trang Chế độ thai sản.",
-    keywords: ["thai sản", "nghỉ sinh", "trợ cấp", "sinh con", "7 tháng"],
+      "Khi sinh một con, mẹ thường được nghỉ thai sản 6 tháng. Từ 01/07/2026, nếu sinh con thứ hai và đủ điều kiện, mẹ được nghỉ 7 tháng, còn bố được nghỉ 10 ngày làm việc.\n\nĐể biết mình có được nhận trợ cấp BHXH hay không, bạn cần kiểm tra thời gian đã đóng bảo hiểm. Nếu làm tại FPT Telecom, bạn có thể xem riêng phần hỗ trợ của công ty.",
+    keywords: [
+      "bao lâu",
+      "mấy tháng",
+      "quyền lợi",
+      "thai sản",
+      "nghỉ sinh",
+      "trợ cấp",
+      "sinh con",
+      "7 tháng",
+    ],
+    relatedSlugs: [
+      "dieu-kien-thai-san-sinh-con",
+      "nghi-dinh-168-thai-san-con-hai",
+      "muc-huong-thai-san",
+      "ho-so-thai-san-sinh-con",
+      "ftel-ho-tro-thai-san-level-2025",
+    ],
     citations: [
       {
-        title: "Luật Dân số 2025 (113/2025/QH15)",
+        title: "BHXH Việt Nam – Chế độ khi sinh con thứ hai",
         sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Van-hoa-Xa-hoi/Luat-dan-so-2025-so-113-2025-QH15-443680.aspx",
+          "https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-che-do-thai-san-khi-sinh-con-thu-hai-119260704091055941.htm",
+        legalArticle:
+          "Điều 14 Luật Dân số 2025 và Điều 2 Nghị định 168/2026/NĐ-CP",
       },
       {
-        title: "Chế độ thai sản — công cụ FPT Telecom",
+        title: "Luật BHXH 2024",
+        sourceUrl:
+          "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+        legalArticle: "Điều 50 và 53",
+      },
+      {
+        title: "Công cụ thai sản FPT Telecom",
         sourceUrl: "/calculators/che-do-thai-san",
       },
     ],
@@ -170,7 +359,15 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     question: "FPT hỗ trợ thai sản bao nhiêu theo Level năm 2025?",
     answer:
       "Chính sách hỗ trợ thai sản FPT (chi một lần khi sinh, 2025): Level 2 — 5 triệu; Level 3 — 15 triệu; Level 4 — 40 triệu đồng. Chi kỳ lương gần nhất sau khi nộp giấy chứng sinh/khai sinh; thu nhập chịu thuế TNCN. Cộng thêm BHXH và chế độ FTEL.",
-    keywords: ["fpt", "ftel", "level", "hỗ trợ thai sản", "5 triệu", "15 triệu", "40 triệu"],
+    keywords: [
+      "fpt",
+      "ftel",
+      "level",
+      "hỗ trợ thai sản",
+      "5 triệu",
+      "15 triệu",
+      "40 triệu",
+    ],
     citations: [
       {
         title: "Chính sách hỗ trợ thai sản FPT 2025",
@@ -201,12 +398,32 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "thai-san",
     question: "Sinh con thứ hai được nghỉ thai sản khi nào (Nghị định 168)?",
     answer:
-      "Từ 01/7/2026 (Nghị định 168/2026, đã có hiệu lực): lao động nữ khi sinh con mà tại thời điểm sinh có một con đẻ còn sống; lao động nam khi vợ sinh và vợ có một con đẻ còn sống. Không áp dụng sảy thai/phá thai/thai chết từ đủ 22 tuần. Thủ tục hưởng theo quy định BHXH.",
-    keywords: ["con thứ hai", "nghị định 168", "luật dân số", "sinh con hai"],
+      "Từ 01/07/2026, khi sinh con thứ hai, mẹ đủ điều kiện được nghỉ 7 tháng. Bố đang tham gia BHXH bắt buộc và đủ điều kiện được nghỉ 10 ngày làm việc.\n\nĐể áp dụng mốc này, tại thời điểm sinh, người mẹ phải đang có một con đẻ còn sống. Bạn cần kiểm tra thêm điều kiện hưởng thai sản theo quy định BHXH.",
+    keywords: [
+      "mấy tháng",
+      "vợ sinh",
+      "nghỉ bao lâu",
+      "10 ngày",
+      "7 tháng",
+      "con thứ hai",
+      "nghị định 168",
+      "luật dân số",
+      "sinh con hai",
+    ],
+    relatedSlugs: ["che-do-thai-san-tom-tat"],
     citations: [
       {
-        title: "Nghị định 168/2026/NĐ-CP",
-        sourceUrl: "/legal-updates/nghi-dinh-168-2026-nd-cp-luat-dan-so",
+        title: "BHXH Việt Nam – Chế độ khi sinh con thứ hai",
+        sourceUrl:
+          "https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-che-do-thai-san-khi-sinh-con-thu-hai-119260704091055941.htm",
+        legalArticle:
+          "Điều 14 Luật Dân số 2025 và Điều 2 Nghị định 168/2026/NĐ-CP",
+      },
+      {
+        title: "Luật BHXH 2024",
+        sourceUrl:
+          "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+        legalArticle: "Điều 50 và 53",
       },
     ],
   },
@@ -227,7 +444,8 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
   {
     slug: "hop-dong-lao-dong-dien-tu-2026",
     categorySlug: "bhxh",
-    question: "Từ 01/7/2026 doanh nghiệp có bắt buộc dùng hợp đồng lao động điện tử?",
+    question:
+      "Từ 01/7/2026 doanh nghiệp có bắt buộc dùng hợp đồng lao động điện tử?",
     answer:
       "Không bắt buộc. Theo Nghị định 337/2025/NĐ-CP, từ 01/7/2026 nền tảng HĐLĐ điện tử vận hành chính thức và NSDLĐ được khuyến khích sử dụng. HĐLĐ giấy hoặc điện tử đã giao kết trước đó vẫn tiếp tục hiệu lực đến hết thời hạn; không cần ký lại toàn bộ.",
     keywords: ["hợp đồng lao động", "điện tử", "337", "01/7/2026", "HĐLĐ"],
@@ -243,23 +461,32 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "om-dau",
     question: "Nghỉ ốm có được hưởng BHXH không?",
     answer:
-      "Người lao động nghỉ việc hưởng chế độ ốm đau do bệnh thông thường có thể được hưởng trợ cấp từ quỹ BHXH nếu đủ điều kiện đóng và có giấy chứng nhận nghỉ việc hưởng BHXH hợp lệ. Mức hưởng phụ thuộc thời gian đóng và quy định hiện hành.",
-    keywords: ["ốm", "nghỉ bệnh", "chứng nhận", "trợ cấp"],
+      "Bạn có thể hưởng chế độ ốm đau nếu phải nghỉ làm để điều trị bệnh thông thường và đáp ứng điều kiện của BHXH.\n\nNếu khám ngoại trú, bạn có thể dùng giấy chứng nhận nghỉ việc hưởng BHXH. Nếu nằm viện, giấy ra viện là một trong những giấy tờ có thể dùng. Bạn gửi giấy tờ phù hợp cho nhân sự để làm hồ sơ.",
+    keywords: [
+      "hồ sơ",
+      "chế độ",
+      "giấy tờ",
+      "ốm đau",
+      "ốm",
+      "nghỉ bệnh",
+      "chứng nhận",
+      "trợ cấp",
+    ],
     citations: [
       {
-        title: "Luật Bảo hiểm xã hội 2024 — ốm đau",
+        title: "Luật BHXH 2024 – Chế độ ốm đau",
         sourceUrl:
-          "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-        legalArticle: "Điều 27",
+          "https://congbao.chinhphu.vn/tai-ve-van-ban-so-41-2024-qh15-42576-51466?format=pdf",
+        legalArticle: "Điều 42 và 47",
       },
     ],
   },
   {
     slug: "nghi-viec-chot-bhxh",
     categorySlug: "nghi-viec",
-    question: "Khi nghỉ việc, quyền lợi BHXH cần làm gì?",
+    question: "Khi nghỉ việc, tôi cần làm gì để chốt sổ BHXH?",
     answer:
-      "Khi chấm dứt HĐLĐ, cần chốt sổ BHXH, xác nhận thời gian đóng, kiểm tra quyền lợi một lần (nếu đủ điều kiện) hoặc bảo lưu để hưởng sau. Đồng thời xử lý thẻ BHYT và hồ sơ BHTN nếu có nhu cầu hưởng trợ cấp thất nghiệp.",
+      "Khi nghỉ việc, bạn hãy nhờ công ty xác nhận quá trình đóng BHXH và kiểm tra xem có tháng nào còn thiếu. Bạn cũng nên hỏi thẻ BHYT còn dùng được đến ngày nào.\n\nNếu muốn nhận trợ cấp thất nghiệp, hãy kiểm tra điều kiện và hạn nộp hồ sơ ngay khi có quyết định nghỉ việc.",
     keywords: ["nghỉ việc", "chốt sổ", "một lần", "bảo lưu"],
     citations: [
       {
@@ -309,14 +536,14 @@ const HAND_CURATED_FAQS: CuratedFaq[] = [
     categorySlug: "huu-tri",
     question: "Điều kiện hưởng lương hưu là gì?",
     answer:
-      "Được hưởng lương hưu khi đủ tuổi nghỉ hưu và đủ thời gian đóng BHXH theo quy định (hoặc các trường hợp nghỉ hưu trước tuổi theo luật). Mức lương hưu căn cứ thời gian đóng, mức lương đóng và quy tắc tính tại thời điểm nghỉ hưu.",
+      "Bạn cần kiểm tra hai mốc là tuổi nghỉ hưu và tổng thời gian đã đóng BHXH. Nếu muốn nghỉ sớm, bạn cần đối chiếu thêm điều kiện nghỉ hưu trước tuổi.\n\nSố tiền nhận mỗi tháng còn phụ thuộc vào thời gian đóng và mức lương dùng để đóng BHXH.",
     keywords: ["hưu trí", "lương hưu", "tuổi nghỉ"],
     citations: [
       {
         title: "Luật Bảo hiểm xã hội 2024 — lương hưu",
         sourceUrl:
           "https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx",
-        legalArticle: "Chương III",
+        legalArticle: "Điều 64 và 65",
       },
     ],
   },

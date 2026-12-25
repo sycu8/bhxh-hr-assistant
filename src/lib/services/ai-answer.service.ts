@@ -1,13 +1,11 @@
 import { INSUFFICIENT_SOURCE_MESSAGE } from "@/lib/ai/constants";
 import {
-  appendLegalHint,
-  composeConciseAnswer,
-  emptyDetailedAnswer,
+  formatAnswerForDisplay,
   extractRelevantExcerpt,
 } from "@/lib/ai/answer-composer";
 import { questionLikelyNeedsHrContext } from "@/lib/ai/sensitivity";
 import type { CuratedFaq } from "@/lib/data/curated-faqs";
-import { searchCuratedFaqs, isStrongCuratedMatch } from "@/lib/faq/curated-faq-search";
+import { searchCuratedFaqs } from "@/lib/faq/curated-faq-search";
 import type {
   ChunkWithDocument,
   FaqWithCitations,
@@ -17,10 +15,18 @@ import type {
 import type {
   AnswerCardDto,
   CitationDto,
-  ConfidenceLevelDto,
+  SearchHitDto,
 } from "@/lib/types/answer-card";
 import type { VectorSearchProvider } from "@/lib/vector/vector-search.types";
-import { ConfidenceLevel } from "@prisma/client";
+import type { ConfidenceLevel } from "@prisma/client";
+import {
+  foldText,
+  isBroadQuery,
+  relevance,
+  searchFields,
+  searchQuery,
+} from "@/lib/faq/search-text";
+import { getCuratedFaqBySlug } from "@/lib/data/curated-faqs";
 
 export type AskServiceInput = {
   question: string;
@@ -71,7 +77,7 @@ function syntheticCitationFromChunk(chunk: ChunkWithDocument): CitationDto {
 
 function mergeCitations(list: CitationDto[]): CitationDto[] {
   const key = (c: CitationDto) =>
-    `${c.faqId ?? ""}|${c.documentChunkId ?? ""}|${c.title}|${c.sourceUrl ?? ""}`;
+    `${c.faqId ?? ""}|${c.documentChunkId ?? ""}|${c.title}|${c.sourceUrl ?? ""}|${c.legalArticle}|${c.legalClause}`;
   const map = new Map<string, CitationDto>();
   for (const c of list) {
     if (!map.has(key(c))) map.set(key(c), c);
@@ -79,39 +85,38 @@ function mergeCitations(list: CitationDto[]): CitationDto[] {
   return [...map.values()];
 }
 
-function lexicalFaqScore(question: string, faq: FaqWithCitations): number {
-  const q = question.toLowerCase();
-  const hay = `${faq.question} ${faq.shortAnswer}`.toLowerCase();
-  if (hay.includes(q)) return 1;
-  const words = q.split(/\s+/).filter((w) => w.length > 2);
-  if (words.length === 0) return 0;
-  let hit = 0;
-  for (const w of words) {
-    if (hay.includes(w)) hit++;
-  }
-  return hit / words.length;
+type Candidate = {
+  hit: SearchHitDto;
+  body: string;
+  citations: CitationDto[];
+  slug?: string;
+};
+
+function preview(body: string) {
+  const clean = body.replace(/\s+/g, " ").trim();
+  if (clean.length <= 210) return clean;
+  const head = clean.slice(0, 210);
+  const end = head.lastIndexOf(". ");
+  return end > 60 ? head.slice(0, end + 1) : head.replace(/\s+\S*$/, "") + "…";
 }
 
-function confidenceFromScores(params: {
-  faqScore: number;
-  vectorScore: number;
-  fromCurated: boolean;
-}): ConfidenceLevelDto {
-  const best = Math.max(params.faqScore, params.vectorScore);
-  if (params.fromCurated && best >= 0.45) return "HIGH";
-  if (best >= 0.55) return "HIGH";
-  if (best >= 0.22) return "MEDIUM";
-  return "LOW";
-}
-
-function needsHrReviewFromConfidence(c: ConfidenceLevelDto): boolean {
-  return c === "LOW" || c === "MEDIUM";
-}
-
-function toPrismaConfidence(
-  c: ConfidenceLevelDto,
-): (typeof ConfidenceLevel)[keyof typeof ConfidenceLevel] {
-  return c as (typeof ConfidenceLevel)[keyof typeof ConfidenceLevel];
+function followUps(best: Candidate | undefined, results: Candidate[]) {
+  const faq = best?.slug ? getCuratedFaqBySlug(best.slug) : undefined;
+  const related = (faq?.relatedSlugs ?? [])
+    .map(getCuratedFaqBySlug)
+    .filter((f) => f && f.categorySlug === best?.hit.categorySlug)
+    .map((f) => f!.question);
+  const other = results
+    .filter(
+      (r) =>
+        r.hit.score >= 0.55 &&
+        r !== best &&
+        r.hit.type === "faq" &&
+        !r.hit.referenceOnly &&
+        (!best || r.hit.categorySlug === best.hit.categorySlug),
+    )
+    .map((r) => r.hit.title);
+  return [...new Set([...related, ...other])].slice(0, 3);
 }
 
 export class AiAnswerService {
@@ -121,182 +126,179 @@ export class AiAnswerService {
     private readonly vector: VectorSearchProvider,
   ) {}
 
-  async ask(input: AskServiceInput): Promise<{
-    card: AnswerCardDto;
-    prismaConfidence: (typeof ConfidenceLevel)[keyof typeof ConfidenceLevel];
-  }> {
-    const question = input.question.trim();
-    void input.employeeGroup;
-    const sensitive = questionLikelyNeedsHrContext(question);
+  async ask(input: AskServiceInput) {
+    const { card } = await this.lookup(input);
+    return { card, prismaConfidence: card.confidenceLevel as ConfidenceLevel };
+  }
 
-    const [curatedHits, faqsRaw, vectorHits] = await Promise.all([
-      Promise.resolve(
-        searchCuratedFaqs({
-          query: question,
-          categorySlug: input.categorySlug,
-          take: 5,
-        }),
-      ),
+  async lookup(input: AskServiceInput, limit = 12) {
+    const question = input.question.trim();
+    const query = searchQuery(question);
+    const take = Math.max(limit, 12);
+    const [faqs, vectors] = await Promise.all([
       this.faqRepo.searchApproved({
         query: question,
         categorySlug: input.categorySlug,
-        take: 12,
+        take,
       }),
-      this.vector.search(question, { limit: 10 }),
+      // Chunks have no category metadata. Never mix them into a filtered answer.
+      input.categorySlug ? [] : this.vector.search(question, { limit: take }),
     ]);
+    const chunks = vectors.length
+      ? await this.chunkRepo.findByIds(vectors.map((v) => v.chunkId))
+      : [];
+    const scores = new Map(vectors.map((v) => [v.chunkId, v.score]));
+    const rows: Candidate[] = searchCuratedFaqs({
+      query: question,
+      categorySlug: input.categorySlug,
+      take,
+    }).map(({ faq, score }) => ({
+      hit: {
+        id: faq.slug,
+        type: "faq",
+        title: faq.question,
+        categorySlug: faq.categorySlug,
+        href: "/hoi-dap/" + faq.slug,
+        snippet: preview(faq.answer),
+        score,
+      },
+      slug: faq.slug,
+      body: faq.answer,
+      citations: curatedCitationsToDto(faq),
+    }));
 
-    const bestCurated = curatedHits[0];
-    const faqsGrounded = faqsRaw.filter((f) => f.citations.length > 0);
-
-    let bestFaq: FaqWithCitations | undefined;
-    let bestFaqScore = 0;
-    for (const f of faqsGrounded) {
-      const sc = lexicalFaqScore(question, f);
-      if (sc > bestFaqScore) {
-        bestFaqScore = sc;
-        bestFaq = f;
-      }
-    }
-
-    const chunkIds = vectorHits.map((h) => h.chunkId);
-    const chunks = await this.chunkRepo.findByIds(chunkIds);
-    const scoreByChunk = new Map(vectorHits.map((h) => [h.chunkId, h.score]));
-
-    let bestChunk: ChunkWithDocument | undefined;
-    let bestVector = 0;
-    for (const ch of chunks) {
-      const sc = scoreByChunk.get(ch.id) ?? 0;
-      if (sc > bestVector) {
-        bestVector = sc;
-        bestChunk = ch;
-      }
-    }
-
-    const citations: CitationDto[] = [];
-    let shortAnswer = "";
-    let relatedFaqSlug: string | null = null;
-    let relatedFaqId: string | null = null;
-    let fromCurated = false;
-    let matchScore = 0;
-
-    const curatedScore = bestCurated?.score ?? 0;
-    const useCurated =
-      bestCurated &&
-      isStrongCuratedMatch(question, bestCurated.faq, curatedScore) &&
-      (curatedScore >= bestFaqScore || curatedScore >= 0.4 || !bestFaq);
-
-    const useFaq =
-      !useCurated &&
-      bestFaq &&
-      (bestFaqScore >= bestVector || bestFaqScore >= 0.35 || !bestChunk);
-
-    if (useCurated && bestCurated) {
-      fromCurated = true;
-      matchScore = curatedScore;
-      relatedFaqSlug = bestCurated.faq.slug;
-      citations.push(...curatedCitationsToDto(bestCurated.faq));
-      shortAnswer = appendLegalHint(
-        bestCurated.faq.answer,
-        citations,
+    for (const faq of faqs) {
+      const body = faq.shortAnswer.trim() || faq.detailedAnswer?.trim();
+      const citations = faqCitationsToDto(faq).filter(
+        (c) => !/mẫu seed|dữ liệu mẫu MVP/i.test(c.title),
       );
-    } else if (useFaq && bestFaq) {
-      matchScore = bestFaqScore;
-      relatedFaqId = bestFaq.id;
-      citations.push(...faqCitationsToDto(bestFaq));
-      const body =
-        bestFaq.shortAnswer.trim() ||
-        bestFaq.detailedAnswer?.trim() ||
-        INSUFFICIENT_SOURCE_MESSAGE;
-      shortAnswer = composeConciseAnswer({
+      if (!body || !citations.length || faq.status !== "APPROVED") continue;
+      if (input.categorySlug && input.categorySlug !== faq.category?.slug)
+        continue;
+      const score = relevance(
+        query,
+        searchFields(faq.question, body, [faq.category?.slug ?? ""]),
+      );
+      if (score < 0.42) continue;
+      rows.push({
+        hit: {
+          id: faq.id,
+          type: "faq",
+          title: faq.question,
+          categorySlug: faq.category?.slug,
+          href: "/faq/" + encodeURIComponent(faq.id),
+          snippet: preview(body),
+          score,
+        },
         body,
         citations,
-        question,
-      });
-    } else if (bestChunk && bestVector > 0) {
-      matchScore = bestVector;
-      citations.push(syntheticCitationFromChunk(bestChunk));
-      const excerpt = extractRelevantExcerpt(bestChunk.content, question);
-      shortAnswer = composeConciseAnswer({
-        body: excerpt,
-        citations,
-        question,
       });
     }
-
-    const mergedCitations = mergeCitations(citations);
-
-    if (mergedCitations.length === 0) {
-      const card: AnswerCardDto = {
-        shortAnswer: INSUFFICIENT_SOURCE_MESSAGE,
-        detailedAnswer: emptyDetailedAnswer(),
-        citations: [],
-        confidenceLevel: "LOW",
-        needsHrReview: true,
-        warnings: [
-          "Không tìm thấy FAQ hoặc đoạn văn bản đã duyệt phù hợp đủ mạnh với câu hỏi.",
-        ],
-        suggestedFollowUpQuestions: [
-          "Tôi cần chuẩn bị giấy tờ gì để HR xác nhận quyền lợi bảo hiểm?",
-          "Mức đóng BHXH của tôi được tính trên khoản lương nào?",
-        ],
-        relatedFaqSlug: null,
-        relatedFaqId: null,
-      };
-      return { card, prismaConfidence: ConfidenceLevel.LOW };
+    for (const ch of chunks) {
+      const score = scores.get(ch.id) ?? 0;
+      if (
+        score < 0.42 ||
+        ch.document.status !== "APPROVED" ||
+        /dữ liệu mẫu MVP/i.test(ch.document.title) ||
+        ch.content.includes("pnpm run pdf:ocr-import") ||
+        !ch.content.trim()
+      )
+        continue;
+      const citation = syntheticCitationFromChunk(ch);
+      const body = extractRelevantExcerpt(ch.content, question);
+      rows.push({
+        hit: {
+          id: ch.id,
+          type: "document_chunk",
+          title: ch.document.title,
+          score,
+          snippet: preview(body),
+          href: citation.sourceUrl ?? undefined,
+        },
+        body,
+        citations: [citation],
+      });
     }
 
-    const confidenceLevel = confidenceFromScores({
-      faqScore: matchScore,
-      vectorScore: bestVector,
-      fromCurated,
-    });
+    // An imported excerpt ending mid-sentence cannot establish eligibility.
+    for (const row of rows) {
+      if (/(?:…|\.\.\.)\s*$/.test(row.body)) {
+        row.hit.referenceOnly = true;
+        row.hit.snippet =
+          "Bài viết chỉ có bản trích dẫn. Mở nguồn để xem đầy đủ điều kiện và ngoại lệ.";
+        row.hit.href =
+          row.citations.find((c) => c.sourceUrl)?.sourceUrl ?? row.hit.href;
+      }
+    }
+    const seen = new Set<string>();
+    const results = rows
+      .sort(
+        (a, b) =>
+          b.hit.score - a.hit.score ||
+          Number(!!a.hit.referenceOnly) - Number(!!b.hit.referenceOnly),
+      )
+      .filter(({ hit, body }) => {
+        const key = foldText(hit.title);
+        if (hit.score < 0.5 || seen.has(key) || seen.has(body)) return false;
+        seen.add(body);
+        seen.add(key);
+        return true;
+      });
 
-    const warnings: string[] = [];
-    if (needsHrReviewFromConfidence(confidenceLevel)) {
+    const first = results[0];
+    const unpaidLeave =
+      !input.categorySlug &&
+      query.phrase.includes("khong luong") &&
+      !/\b(?:bhxh|bhyt|bhtn)\b/.test(query.phrase);
+    const leaveQuestions = unpaidLeave
+      ? ["nghi-khong-luong-14-ngay", "official-bhyt-nghi-khong-luong"]
+          .map(getCuratedFaqBySlug)
+          .flatMap((faq) => (faq?.citations.length ? [faq.question] : []))
+      : [];
+    const broad = isBroadQuery(question) || unpaidLeave;
+    const best =
+      first && !broad && !first.hit.referenceOnly && first.hit.score >= 0.61
+        ? first
+        : undefined;
+    const sensitive = questionLikelyNeedsHrContext(question);
+    const warnings = sensitive
+      ? [
+          "Để kiểm tra hồ sơ cá nhân, bạn hãy trao đổi riêng với nhân sự. Đừng nhập số giấy tờ hoặc tài khoản tại đây.",
+        ]
+      : [];
+    const confidenceLevel = !best
+      ? "LOW"
+      : best.hit.score >= 0.78 && best.hit.type === "faq"
+        ? "HIGH"
+        : "MEDIUM";
+    if (best && confidenceLevel === "MEDIUM") {
       warnings.push(
-        "Mức độ tin cậy chưa cao: nên để HR/C&B xác minh trước khi áp dụng cho trường hợp cụ thể.",
+        "Đây là thông tin gần với câu hỏi của bạn. Hãy kiểm tra lại điều kiện trong nguồn bên dưới trước khi áp dụng.",
       );
     }
-    if (sensitive) {
-      warnings.push(
-        "Câu hỏi có thể liên quan dữ liệu cá nhân — không nhập thông tin nhạy cảm; vui lòng liên hệ HR/C&B.",
-      );
-    }
-
-    const needsHrReview =
-      needsHrReviewFromConfidence(confidenceLevel) || sensitive;
-
+    const fallback = !first && !leaveQuestions.length
+      ? INSUFFICIENT_SOURCE_MESSAGE
+      : unpaidLeave
+        ? "Bạn đang hỏi về việc đóng BHXH hay thời hạn sử dụng thẻ BHYT trong tháng nghỉ không lương? Hãy chọn loại bảo hiểm bên dưới."
+        : broad
+          ? "Bạn muốn biết về mức đóng, quyền lợi hay thủ tục? Chọn một câu hỏi bên dưới để xem chi tiết."
+          : first?.hit.referenceOnly
+            ? "Mình tìm thấy bài viết về trường hợp này, nhưng phần trích dẫn chưa đủ để kết luận. Bạn có thể mở bài gốc bên dưới."
+            : "Các tài liệu dưới đây có liên quan, nhưng chưa đủ để trả lời chính xác. Bạn thử thêm loại bảo hiểm hoặc thời điểm xảy ra sự việc nhé.";
     const card: AnswerCardDto = {
-      shortAnswer,
-      detailedAnswer: emptyDetailedAnswer(),
-      citations: mergedCitations,
+      matchedTitle: best?.hit.title,
+      shortAnswer: best ? formatAnswerForDisplay(best.body) : fallback,
+      detailedAnswer: "",
+      citations: best ? mergeCitations(best.citations) : [],
       confidenceLevel,
-      needsHrReview,
+      needsHrReview: sensitive || confidenceLevel !== "HIGH",
       warnings,
-      suggestedFollowUpQuestions: relatedFaqSlug
-        ? [
-            `Xem thêm: ${bestCurated?.faq.question ?? "FAQ liên quan"}`,
-            "Trường hợp của tôi có được hưởng trợ cấp thất nghiệp không?",
-          ]
-        : [
-            "Trường hợp của tôi có được hưởng trợ cấp thất nghiệp không?",
-            "Khi nghỉ việc, quyền lợi BHXH một lần được xử lý thế nào?",
-          ],
-      relatedFaqSlug,
-      relatedFaqId,
+      suggestedFollowUpQuestions: leaveQuestions.length
+        ? leaveQuestions
+        : followUps(best, results),
+      relatedFaqSlug: best?.slug ?? null,
+      relatedFaqId: best?.hit.type === "faq" && !best.slug ? best.hit.id : null,
     };
-
-    return {
-      card,
-      prismaConfidence: toPrismaConfidence(confidenceLevel),
-    };
+    return { card, hits: results.slice(0, limit).map((r) => r.hit) };
   }
-}
-
-export function createAiAnswerService(deps: {
-  faqRepo: IFaqReadRepository;
-  chunkRepo: IDocumentChunkReadRepository;
-  vector: VectorSearchProvider;
-}) {
-  return new AiAnswerService(deps.faqRepo, deps.chunkRepo, deps.vector);
 }

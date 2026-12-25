@@ -1,5 +1,9 @@
+import { foldText, searchQuery, searchTerms } from "@/lib/faq/search-text";
 import type { FaqWithCitations, IFaqReadRepository } from "./contracts";
 import type { PgDb } from "@/lib/db/pg";
+
+// PostgreSQL translate keeps this portable without requiring the unaccent extension.
+const vietnamese = "àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ";
 
 type CitationJson = {
   id: string;
@@ -21,7 +25,9 @@ export class FaqRepository implements IFaqReadRepository {
     categorySlug?: string;
     take: number;
   }): Promise<FaqWithCitations[]> {
-    const q = params.query.trim();
+    const q = foldText(params.query);
+    const terms = [...new Set([...searchQuery(params.query).terms, ...searchTerms(q)])].slice(0, 12);
+    if (!terms.length) return [];
     const take = params.take;
 
     const rows = await this.db.query<{
@@ -69,22 +75,31 @@ export class FaqRepository implements IFaqReadRepository {
           ) filter (where ct.id is not null),
           '[]'::json
         ) as citations
-      from "FAQ" f
+      from (
+        select source.*,
+          case when trim(folded.title) = $1 then 100 else 0 end +
+          (select count(*) from unnest($4::text[]) as word
+             where word = any(string_to_array(folded.title, ' '))) as matches
+        from "FAQ" source
+        cross join lateral (
+          select regexp_replace(translate(lower(source.question), $5, $6), '[^a-z0-9]+', ' ', 'g') as title
+        ) folded
+        where source.status = 'APPROVED'
+          and exists (select 1 from "Citation" c where c."faqId" = source.id)
+          and ($2::text is null or source."categoryId" in (select id from "Category" where slug = $2))
+          and (string_to_array(folded.title, ' ') && $4::text[]
+            or position($1 in translate(lower(source."shortAnswer"), $5, $6)) > 0)
+        order by matches desc, source."updatedAt" desc
+        limit $3
+      ) f
       left join "Category" c on c.id = f."categoryId"
       left join "Citation" ct on ct."faqId" = f.id
-      where
-        f.status = 'APPROVED'
-        and (
-          f.question ilike '%' || $1 || '%'
-          or f."shortAnswer" ilike '%' || $1 || '%'
-          or coalesce(f."detailedAnswer",'') ilike '%' || $1 || '%'
-        )
-        and ($2::text is null or c.slug = $2::text)
-      group by f.id, c.slug, c.name
-      order by f."updatedAt" desc
-      limit $3
+      group by f.id, f.question, f."shortAnswer", f."detailedAnswer", f."categoryId",
+        f.status, f."employeeGroup", f."confidenceLevel", f."createdAt", f."updatedAt",
+        f.matches, c.slug, c.name
+      order by f.matches desc, f."updatedAt" desc
       `,
-      [q, params.categorySlug ?? null, take],
+      [q, params.categorySlug ?? null, take, terms, vietnamese, foldText(vietnamese)],
     );
 
     return rows.rows.map((r) => ({

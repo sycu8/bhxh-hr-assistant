@@ -4,7 +4,6 @@ import { HoiDapFaqSections } from "@/components/faq/HoiDapFaqSections";
 import { EmployeeJourney } from "@/components/portal/employee-journey";
 import { CURATED_FAQS } from "@/lib/data/curated-faqs";
 import { TOPICS } from "@/lib/data/topics";
-import { FAQ_PAGE_SIZE } from "@/lib/pagination/constants";
 
 export const metadata: Metadata = {
   title: "Câu hỏi thường gặp",
@@ -28,9 +27,7 @@ export default function HoiDapListPage() {
             Câu hỏi thường gặp
           </h1>
           <p className="mt-2 max-w-prose text-pretty text-sm leading-relaxed text-muted-foreground">
-            Nhấn vào <span className="font-medium text-foreground">câu hỏi</span> để mở trang
-            trả lời đầy đủ và nguồn tham chiếu ({FAQ_PAGE_SIZE} câu/trang, thuận tiện trên
-            mobile). Bạn cũng có thể{" "}
+            Chọn một câu hỏi để xem nội dung và nguồn tham khảo. Bạn cũng có thể{" "}
             <Link href="/search" className="font-medium text-accent hover:underline">
               tra cứu bằng câu hỏi tự nhiên
             </Link>

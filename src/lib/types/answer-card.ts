@@ -11,6 +11,7 @@ export type CitationDto = {
 };
 
 export type AnswerCardDto = {
+  matchedTitle?: string;
   shortAnswer: string;
   /** Luôn để trống — UI chỉ hiển thị một khối câu trả lời ngắn gọn. */
   detailedAnswer: string;
@@ -27,6 +28,8 @@ export type SearchHitDto = {
   type: "faq" | "document_chunk";
   id: string;
   title: string;
+  href?: string;
+  referenceOnly?: boolean;
   snippet: string;
   score: number;
   categorySlug?: string | null;

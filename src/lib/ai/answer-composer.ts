@@ -1,3 +1,4 @@
+import { normalizeSearch, searchQuery } from "@/lib/faq/search-text";
 import type { CitationDto } from "@/lib/types/answer-card";
 
 const MAX_ANSWER_CHARS = 520;
@@ -59,7 +60,7 @@ function splitSentences(text: string): string[] {
   return normalizeWhitespace(text)
     .split(/(?<=[.!?…])\s+/u)
     .map((s) => s.trim())
-    .filter((s) => s.length > 12);
+    .filter(Boolean);
 }
 
 export function extractRelevantExcerpt(
@@ -72,41 +73,26 @@ export function extractRelevantExcerpt(
     return normalizeWhitespace(content).slice(0, maxChars);
   }
 
-  const terms = question
-    .toLocaleLowerCase("vi-VN")
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((w) => w.length > 2);
-
+  const { terms } = searchQuery(question);
   const scored = sentences.map((sentence, index) => {
-    const hay = sentence.toLocaleLowerCase("vi-VN");
+    const hay = new Set(normalizeSearch(sentence).split(" "));
     let score = index === 0 ? 0.05 : 0;
     for (const term of terms) {
-      if (hay.includes(term)) score += 1;
+      if (hay.has(term)) score += 1;
     }
-    return { sentence, score };
+    return { sentence, score, index };
   });
 
   scored.sort((a, b) => b.score - a.score);
-  const picked: string[] = [];
-  let length = 0;
-
-  for (const row of scored) {
-    if (row.score <= 0 && picked.length > 0) continue;
-    if (length + row.sentence.length > maxChars) break;
-    if (!picked.includes(row.sentence)) {
-      picked.push(row.sentence);
-      length += row.sentence.length;
-    }
-    if (picked.length >= 3) break;
+  // Preserve adjacent conditions and exceptions in the order in which they appear.
+  const start = scored[0].index;
+  let excerpt = sentences[start];
+  if (excerpt.length > maxChars) return excerpt.slice(0, maxChars - 1).trimEnd() + "…";
+  for (const sentence of sentences.slice(start + 1, start + 3)) {
+    if (excerpt.length + 1 + sentence.length > maxChars) break;
+    excerpt += " " + sentence;
   }
-
-  if (picked.length === 0) {
-    return formatAnswerForDisplay(
-      sentences.slice(0, 2).join(" ").slice(0, maxChars),
-    );
-  }
-
-  return formatAnswerForDisplay(picked.join(" "));
+  return formatAnswerForDisplay(excerpt);
 }
 
 export function appendLegalHint(
