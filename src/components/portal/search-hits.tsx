@@ -36,6 +36,7 @@ export function SearchHits({
                     ? "Hỏi đáp"
                     : "Tài liệu"}
                 {topic && " · " + topic}
+                {h.semantic && " · Gần nghĩa"}
               </p>
               <h3 className="text-sm font-semibold leading-relaxed [overflow-wrap:anywhere]">
                 {href ? (

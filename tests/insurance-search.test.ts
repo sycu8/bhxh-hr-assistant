@@ -115,7 +115,7 @@ describe("Vietnamese insurance lookup", () => {
     ).toBe(false);
   });
   it("keeps incomplete sources as links only", async () => {
-    const faq = CURATED_FAQS.find((f) => f.answer.endsWith("…"))!;
+    const faq = CURATED_FAQS.find((f) => f.referenceOnly)!;
     const { answer, hits } = await setup().lookup(faq.question);
     expect(hits[0].referenceOnly).toBe(true);
     expect(hits[0].href).toBe(faq.citations[0].sourceUrl);

@@ -76,6 +76,8 @@ const config = {
   main: "cloudflare/worker-entry.ts",
   compatibility_date: "2026-05-11",
   compatibility_flags: ["nodejs_compat"],
+  ai: { binding: "AI" },
+  vectorize: [{ binding: "FAQ_INDEX", index_name: "bhxh-faq-vi-v1" }],
   assets: {
     directory: ".open-next/assets",
     binding: "ASSETS",

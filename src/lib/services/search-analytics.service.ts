@@ -1,3 +1,4 @@
+import { questionLikelyNeedsHrContext } from "@/lib/ai/sensitivity";
 import { getDb } from "@/lib/db/prisma";
 import type { ConfidenceLevel } from "@prisma/client";
 
@@ -40,6 +41,7 @@ export async function recordLookup(
   categorySlug?: string,
 ) {
   const { query, hits, answer } = data;
+  if (questionLikelyNeedsHrContext(query)) return;
   const hasAnswer = answer.citations.length > 0;
   try {
     await logSearchQuery({

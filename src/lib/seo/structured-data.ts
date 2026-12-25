@@ -37,7 +37,7 @@ export function buildFaqPageJsonLd(params: {
         name: params.faq.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: params.faq.answer,
+          text: params.faq.referenceOnly ? "Gợi ý đối chiếu, cần xem bài gốc. " + params.faq.answer : params.faq.answer,
           ...(citations.length > 0 ? { citation: citations } : {}),
         },
       },

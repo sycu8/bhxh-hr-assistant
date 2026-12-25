@@ -11,5 +11,5 @@ export function questionLikelyNeedsHrContext(question: string): boolean {
 }
 
 export function containsPrivateValue(question: string) {
-  return /(?:\d[.-]?){9,}|\S+@\S+\.\S+/.test(question);
+  return /(?:\d[.\s-]?){9,}|\S+@\S+\.\S+/.test(question);
 }

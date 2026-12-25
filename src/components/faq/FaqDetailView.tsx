@@ -31,7 +31,7 @@ function Section({
 }
 
 export function FaqDetailView({ faq, topicTitle }: Props) {
-  const excerpt = faq.answer.trimEnd().endsWith("…");
+  const excerpt = faq.referenceOnly;
   const sourceLabel =
     faq.sourceLabel ?? (excerpt ? "REFERENCE_ARTICLE" : "HR_APPROVED");
   const related = faq.relatedSlugs ?? [];
@@ -41,7 +41,7 @@ export function FaqDetailView({ faq, topicTitle }: Props) {
       <header className="space-y-3">
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary">
-            {excerpt ? "Trích đoạn" : "Hỏi đáp"}
+            {excerpt ? "Bài tham khảo" : "Hỏi đáp"}
           </Badge>
           <Badge variant="outline">{SOURCE_LABEL_COPY[sourceLabel]}</Badge>
           {topicTitle ? <Badge variant="outline">{topicTitle}</Badge> : null}
@@ -54,13 +54,13 @@ export function FaqDetailView({ faq, topicTitle }: Props) {
       <Card className="border-sky-100 bg-sky-50/60 shadow-sm">
         <CardHeader className="pb-2">
           <CardTitle className="text-base text-sky-950">
-            {excerpt ? "Trích từ bài viết" : "Trả lời ngắn"}
+            {excerpt ? "Bạn cần kiểm tra gì?" : "Trả lời ngắn"}
           </CardTitle>
         </CardHeader>
         <CardContent>
           {excerpt && faq.citations[0] && (
             <p className="mb-3 text-sm">
-              Đoạn trích này chưa đầy đủ.{" "}
+              Đây là gợi ý để bạn đối chiếu.{" "}
               <a
                 href={faq.citations[0].sourceUrl}
                 className="font-medium text-accent underline"

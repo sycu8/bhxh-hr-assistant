@@ -1,5 +1,6 @@
 "use client";
 
+import { resolveFollowUp, topicOf } from "@/lib/faq/conversation";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -53,6 +54,11 @@ function Lookup({
     "Hãy bỏ thông tin cá nhân trước khi tra cứu. Nếu cần kiểm tra hồ sơ, bạn có thể hỏi nhân sự.";
   const [error, setError] = useState(privateQuery ? privacyHint : "");
   const [data, setData] = useState<SearchResponseDto | null>(null);
+  const [history, setHistory] = useState<
+    Array<{ message: string; result: SearchResponseDto }>
+  >([]);
+  const [message, setMessage] = useState(initial);
+  const [reply, setReply] = useState("");
   const [token, setToken] = useState("");
   const turnstile = useRef<TurnstileWidgetHandle>(null);
   const needsToken = isTurnstileRequiredOnClient();
@@ -121,7 +127,14 @@ function Lookup({
     return () => controller.abort();
   }, [pending, category, token, waiting, needsToken]);
 
-  function search(value: string, filter = category) {
+  const topic =
+    (data && topicOf(data.query, data.answer.relatedFaqSlug)) ??
+    [...history]
+      .reverse()
+      .map(({ result }) => topicOf(result.query, result.answer.relatedFaqSlug))
+      .find(Boolean);
+
+  function search(value: string, filter = category, followUp = false) {
     const query = value.trim();
     if (containsPrivateValue(query)) {
       setError(privacyHint);
@@ -132,6 +145,17 @@ function Lookup({
       return;
     }
     setError("");
+    const resolved = resolveFollowUp(query, topic ?? undefined);
+    if (data && filter === category && (followUp || resolved !== query)) {
+      setHistory((prev) => [...prev.slice(-9), { message, result: data }]);
+      setMessage(query);
+      setReply("");
+      setData(null);
+      setQ(resolved);
+      setPending(resolved);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const params = new URLSearchParams();
     if (filter) params.set("category", filter);
     if (query.length >= 2) params.set("q", query);
@@ -142,6 +166,7 @@ function Lookup({
         params.size ? "/search?" + params : "/search",
       );
     } else {
+      setMessage(query);
       setQ(query);
       setData(null);
       setPending(query);
@@ -228,6 +253,65 @@ function Lookup({
           className="mt-3 flex justify-center sm:justify-start"
         />
       </form>
+      {(data || history.length > 0) && (
+        <div className="mt-5 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold">Cuộc trò chuyện</h2>
+            <button
+              type="button"
+              className="rounded-lg border bg-card px-3 py-2 text-sm font-medium text-accent"
+              onClick={() => {
+                setHistory([]);
+                setMessage("");
+                setPending("");
+                setQ("");
+                setReply("");
+                setData(null);
+                setError("");
+                window.history.replaceState(null, "", "/search");
+              }}
+            >
+              Hỏi chuyện mới
+            </button>
+          </div>
+          {history.length > 0 && (
+            <details className="rounded-xl border bg-card p-3 text-sm">
+              <summary className="cursor-pointer font-medium text-accent">
+                Xem {history.length} lượt trước
+              </summary>
+              {history.map(({ message: previous, result }, i) => (
+                <div
+                  key={i}
+                  className="mt-3 space-y-2 border-t pt-3 [overflow-wrap:anywhere]"
+                >
+                  <p className="font-medium">{previous}</p>
+                  <p className="whitespace-pre-line leading-relaxed">
+                    {result.answer.shortAnswer}
+                  </p>
+                  {result.answer.warnings.map((w) => (
+                    <p key={w} className="text-muted-foreground">
+                      {w}
+                    </p>
+                  ))}
+                  {result.answer.relatedFaqSlug && (
+                    <Link
+                      className="text-accent underline"
+                      href={"/hoi-dap/" + result.answer.relatedFaqSlug}
+                    >
+                      Xem bài và nguồn
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </details>
+          )}
+          {message && (
+            <p className="ml-auto w-fit max-w-[92%] rounded-2xl rounded-tr-sm bg-sky-100 px-4 py-2 text-sm text-sky-950 [overflow-wrap:anywhere]">
+              {message}
+            </p>
+          )}
+        </div>
+      )}
       {error && (
         <p
           role="alert"
@@ -269,7 +353,47 @@ function Lookup({
       {data && answer && (
         <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
           <div className="min-w-0 space-y-5">
+            {message !== data.query && (
+              <p className="text-sm text-muted-foreground">
+                Đang tra cứu theo câu hỏi “{data.query}”
+              </p>
+            )}
             <AnswerCard answer={answer} />
+            <form
+              className="rounded-2xl border bg-card p-3 shadow-sm"
+              onSubmit={(event) => {
+                event.preventDefault();
+                search(reply, category, true);
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <input
+                  className="min-w-0 flex-1 rounded-lg border bg-background px-3 py-3 text-base"
+                  aria-label="Hỏi tiếp"
+                  value={reply}
+                  maxLength={2000}
+                  placeholder="Hỏi tiếp về trường hợp này…"
+                  autoComplete="off"
+                  enterKeyHint="send"
+                  onChange={(event) => {
+                    setReply(event.target.value);
+                    setError("");
+                  }}
+                />
+                <Button
+                  type="submit"
+                  variant="cta"
+                  size="touch"
+                  disabled={!reply.trim() || !!pending}
+                >
+                  Gửi
+                </Button>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                Giữ tối đa 10 lượt trước trong tab này. Tải lại trang để bỏ ngữ
+                cảnh. Đừng gửi thông tin cá nhân.
+              </p>
+            </form>
             {!answer.citations.length && category && (
               <button
                 type="button"
@@ -295,7 +419,7 @@ function Lookup({
                       type="button"
                       key={v}
                       onClick={() => {
-                        search(v);
+                        search(v, category, true);
                         window.scrollTo({ top: 0 });
                       }}
                       className="flex w-full items-center justify-between gap-3 py-3 text-left text-sm leading-relaxed text-accent hover:underline"
